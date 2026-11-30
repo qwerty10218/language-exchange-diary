@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "last_updated_on": "2026-11-27",
+  "last_updated_on": "2026-11-30",
   "scope": "使用者每日教朋友的日文單字；不是朋友所有已知日文的完整清單。",
   "status_definitions": {
     "friend_knows": "朋友已經學過，使用者明確轉述；不能因此推定是使用者教的。",
@@ -200,6 +200,18 @@
       "confirmed_on": null,
       "actually_taught_on": null,
       "evidence": "2026-11-27 每日推薦「つき（月）」；複習已確認教過的 くつ 中的 つ，新增候選假名 き。詞庫與歷史查無重複；尚未確認實際教授。",
+      "in_ja_word_bank": false
+    },
+    {
+      "kana": "みみ",
+      "meaning_zh": "耳朵",
+      "status": "recommended_only",
+      "recommendation_dates": [
+        "2026-11-30"
+      ],
+      "confirmed_on": null,
+      "actually_taught_on": null,
+      "evidence": "2026-11-30 每日推薦「みみ（耳）」，兩假名均為先前日文詞庫 みず 的 み，練習重複組合。已查現有詞庫及歷史紀錄無重複；尚未確認教過。",
       "in_ja_word_bank": false
     }
   ]
