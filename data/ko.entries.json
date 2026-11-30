@@ -1398,5 +1398,33 @@
     "notes": "2026-11-27 朋友教的單字；原始記音 Him dier da 完整保留。原始中文釋義：累、疲憊。",
     "review_status": "needs_review",
     "audio": null
+  },
+  {
+    "id": "ko-dal",
+    "language": "ko",
+    "kind": "word",
+    "text": "달",
+    "meaning_zh": "月亮；月（月份、期間）",
+    "reading": null,
+    "romaji": "dal",
+    "personal_mnemonic": null,
+    "examples": [],
+    "notes": "2026-11-30 使用者要求補入月亮的韓文。未提供朋友原始記音，暫留空。",
+    "review_status": "needs_review",
+    "audio": null
+  },
+  {
+    "id": "ko-sigan",
+    "language": "ko",
+    "kind": "word",
+    "text": "시간",
+    "meaning_zh": "時間",
+    "reading": null,
+    "romaji": "sigan",
+    "personal_mnemonic": null,
+    "examples": [],
+    "notes": "2026-11-30 使用者要求補入時間的韓文。未提供朋友原始記音，暫留空。",
+    "review_status": "needs_review",
+    "audio": null
   }
 ]
