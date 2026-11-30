@@ -1426,5 +1426,33 @@
     "notes": "2026-11-30 使用者要求補入時間的韓文。未提供朋友原始記音，暫留空。",
     "review_status": "needs_review",
     "audio": null
+  },
+  {
+    "id": "ko-syabeusyabeu",
+    "language": "ko",
+    "kind": "word",
+    "text": "샤브샤브",
+    "meaning_zh": "日式火鍋、涮涮鍋",
+    "reading": null,
+    "romaji": "syabeusyabeu",
+    "personal_mnemonic": "Sha bu sha bu",
+    "examples": [],
+    "notes": "2026-11-30 收錄。保留朋友原始記音 Sha bu sha bu；源自日語 しゃぶしゃぶ。",
+    "review_status": "needs_review",
+    "audio": null
+  },
+  {
+    "id": "ko-hwogwo",
+    "language": "ko",
+    "kind": "word",
+    "text": "훠궈",
+    "meaning_zh": "中式火鍋",
+    "reading": null,
+    "romaji": "hwogwo",
+    "personal_mnemonic": null,
+    "examples": [],
+    "notes": "2026-11-30 收錄。源自中文「火鍋」；未提供個人記音，暫留空。",
+    "review_status": "needs_review",
+    "audio": null
   }
 ]
