@@ -24,12 +24,6 @@ export function checkBlock(character){
 const results=displays.map(display=>{const character=composeSyllable(display,characters);const checks=character?checkBlock(character):{available:false};return {display,technicalStatus:Object.values(checks).every(Boolean)?'passed':'failed',checks};});
 const report={version:1,signature,humanStatus:'pending',characters:results};
 const output=new URL('../data/hangul-block-qa.json',import.meta.url),json=JSON.stringify(report,null,2)+'\n';
-if(fs.existsSync(output) && fs.readFileSync(output,'utf8')!==json){
-  const previous=JSON.parse(fs.readFileSync(output,'utf8'));
-  const oldByDisplay=new Map(previous.characters.map(c=>[c.display,JSON.stringify(c)]));
-  console.log('QA_REPORT_METADATA '+JSON.stringify({version:report.version,signature:report.signature,humanStatus:report.humanStatus,count:results.length,sha256:createHash('sha256').update(json).digest('hex'),displays:results.map(c=>c.display).join('')}));
-  for(const c of results) if(oldByDisplay.get(c.display)!==JSON.stringify(c)) console.log('QA_REPORT_CHANGED '+JSON.stringify(c));
-}
 if(process.argv.includes('--write'))fs.writeFileSync(output,json);
 else if(!fs.existsSync(output)||fs.readFileSync(output,'utf8')!==json)throw Error('Hangul block QA is stale; run npm run writing:blocks -- --write and review results.');
 console.log(JSON.stringify({syllables:results.length,passed:results.filter(c=>c.technicalStatus==='passed').length,failed:results.filter(c=>c.technicalStatus==='failed').map(c=>c.display)}));
