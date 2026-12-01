@@ -68,3 +68,10 @@
   - 整合 `AGENTS.md` 第 13 條（日文每日推薦排重記憶庫）與第 14 條（雙 AI 協作交接）。
   - 執行 `npm run writing:blocks -- --write` 更新 `data/hangul-block-qa.json`（韓文字塊擴充至 **117／117 全數通過**）。
 - **驗證結果**：依使用者授權執行全套 `npm run check` 通過後推送至官方 `origin/main` 觸發 GitHub Pages 自動部署；隨後修補 `speech.mjs` 於 Windows Chromium 閒置時呼叫 `cancel()` 砍掉語音的競態與無 `onstart` 自動備援語音／視窗限制提示，並升級 `sw.js` 快取版本至 `led-pwa-v2`。
+
+### 2026-12-01｜執行 AI：ChatGPT｜PR #6 日韓詞庫更新與 Pages 發布準備
+- **分支與基底**：`data/vocab-20261125-hashi-eoryeopda`，基底 `ddd9d23`；使用 GitHub 遠端 PR 檔案，未接觸本機未提交修改。
+- **變更範圍**：日文新增 `はし／みみ／やま`（42 筆）；韓文新增 `어렵다／힘들다／달／시간／샤브샤브／훠궈／배터리`（105 筆）；更新教學排重紀錄及 `data/hangul-block-qa.json`。
+- **契約檢查**：既有詞條未修改或移除，朋友原始記音保留，localStorage、書寫引擎、色票、部署工作流程未變更。以 CI 實際產生的 QA 報告差異更新九個字塊，暫時診斷程式已完全還原。
+- **驗證結果**：GitHub Actions #46645860421 對 `e7d3cbf` 執行 `npm run check` 成功，558/558 測試通過、126/126 韓文字塊技術通過、production build 成功。既有假名 `う／や／ネ` 的技術限制與教師／真機驗收狀態維持不變。
+- **Next Handoff**：依使用者授權合併 PR #6 並由 main 既有 GitHub Pages workflow 部署；此紀錄本身不代表部署已完成，以實際發布結果為準。
