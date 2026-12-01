@@ -5,17 +5,17 @@
 .writing-live-bar>span{display:block;height:100%;width:100%;transform-origin:left center;background:var(--focus);transition:transform 60ms linear}
 .writing-live-bar[data-state="recovering"]>span{background:var(--error)}
 .writing-live-bar[data-state="ready"]>span{background:var(--success)}
-.writing[data-recovering="true"] .writing-track{stroke:var(--error);opacity:.26}
-.writing[data-ready="true"] .writing-track{stroke:var(--success);opacity:.24}
+.writing[data-recovering="true"] .writing-track{stroke:var(--error);opacity:.32}
+.writing[data-ready="true"] .writing-track{stroke:var(--success);opacity:.28}
 .writing-endpoint-ready{pointer-events:none}
-.writing-endpoint-ready circle{fill:var(--success-bg);stroke:var(--success);stroke-width:12;animation:endpoint-pulse .9s ease-in-out infinite}
-@keyframes endpoint-pulse{50%{r:38;opacity:.7}}
+.writing-endpoint-ready circle{fill:var(--success-bg);stroke:var(--success);stroke-width:8;animation:endpoint-pulse .9s ease-in-out infinite}
+@keyframes endpoint-pulse{50%{r:24;opacity:.7}}
 @media(prefers-reduced-motion:reduce){.writing-live-bar>span{transition:none}.writing-endpoint-ready circle{animation:none}}
 .tuning{margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:12px}.tuning summary{cursor:pointer;min-height:44px}.tuning label{display:block;margin:12px 0}.tuning input{display:block;width:100%;min-height:44px;accent-color:var(--accent)}.tuning p{font-size:.85rem}
 
-/* Visible corridor matches the screen-space recognizer, including composed blocks. */
-.writing-track{fill:none;stroke:var(--focus);stroke-width:70px;stroke-linecap:round;stroke-linejoin:round;opacity:.12;pointer-events:none}
-.writing[data-phase="drawing"] .writing-track{opacity:.18}
+/* Slim visual guide halo; underlying screen-space hit corridor stays forgiving (70px+). */
+.writing-track{fill:none;stroke:var(--focus);stroke-width:14px;stroke-linecap:round;stroke-linejoin:round;opacity:.1;pointer-events:none}
+.writing[data-phase="drawing"] .writing-track{opacity:.16}
 .writing[data-phase="drawing"] .writing-start circle{animation:writing-touch .35s ease-out}
 @keyframes writing-touch{50%{r:32;opacity:.7}}
 @media(prefers-reduced-motion:reduce){.writing[data-phase="drawing"] .writing-start circle{animation:none}}

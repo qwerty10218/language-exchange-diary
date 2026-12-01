@@ -68,3 +68,10 @@
   - 整合 `AGENTS.md` 第 13 條（日文每日推薦排重記憶庫）與第 14 條（雙 AI 協作交接）。
   - 執行 `npm run writing:blocks -- --write` 更新 `data/hangul-block-qa.json`（韓文字塊擴充至 **117／117 全數通過**）。
 - **驗證結果**：依使用者授權執行全套 `npm run check` 通過後推送至官方 `origin/main` 觸發 GitHub Pages 自動部署；隨後修補 `speech.mjs` 於 Windows Chromium 閒置時呼叫 `cancel()` 砍掉語音的競態與無 `onstart` 自動備援語音／視窗限制提示，並升級 `sw.js` 快取版本至 `led-pwa-v2`。
+
+### 2026-12-01｜執行 AI：Antigravity｜調鬆快速揮筆判定、消除終點停留並縮小視覺軌道外框
+- **分支與基底**：`main`（接續 `ddd9d23`）
+- **變更範圍**：
+  - [screen-tracing.mjs](file:///d:/Users/Gary/Desktop/日韓語言交換網站/src/screen-tracing.mjs)、[pointer-tracing.mjs](file:///d:/Users/Gary/Desktop/日韓語言交換網站/src/pointer-tracing.mjs)：起筆落在箭頭處即計入起始進度、取消快速拖曳游標落後上限、完成門檻放寬至 72% 進度／52% 有效行程／76% 即視為到終點，徹底消除尾端必須按住等待才能過關的卡頓。
+  - [Phase0.tsx](file:///d:/Users/Gary/Desktop/日韓語言交換網站/src/Phase0.tsx)、[style.css](file:///d:/Users/Gary/Desktop/日韓語言交換網站/src/style.css)：將原本 70px 超粗膠囊視覺外框（`.writing-track`）縮小為清爽的 14px 細筆刷底襯（底層隱形判定寬容區仍保留 70px+），字塊完成自動前進延遲縮短至 320ms；`sw.js` 升至 `led-pwa-v3`。
+  - [screen-tracing.test.mjs](file:///d:/Users/Gary/Desktop/日韓語言交換網站/tests/screen-tracing.test.mjs)：新增快速 3～4 取樣揮筆起拉箭頭並於 80% 提早放開零延遲通過之回歸測試。

@@ -3,7 +3,7 @@ import React, { useEffect, useLayoutEffect, useId, useRef, useState } from 'reac
 import { writingCharacters, canPractice } from './writing';
 import type {WritingCharacter} from './writing';
 import {createBlockStroke} from './block-tracing.mjs';
-import {TRACK_RADIUS_PX} from './screen-tracing.mjs';
+import {VISUAL_TRACK_WIDTH_PX} from './screen-tracing.mjs';
 import {insideDrawingArea} from './pointer-tracing.mjs';
 import {recordWritingDiagnostic} from './writing-diagnostics.mjs';
 import { WRITING_SETTINGS, strokeOptions } from './writing-config.mjs';
@@ -70,7 +70,7 @@ export default function Phase0({initialCharacterId, qa = false, config = WRITING
   const completeCallback=useRef(onComplete);completeCallback.current=onComplete;
   const [foreground,setForeground]=useState(()=>typeof document==='undefined'||!document.hidden);
   useEffect(()=>{const update=()=>setForeground(!document.hidden);document.addEventListener('visibilitychange',update);return()=>document.removeEventListener('visibilitychange',update);},[]);
-  useEffect(()=>{if(phase!=='completed'||!visible||!foreground||qa)return;const timer=window.setTimeout(()=>completeCallback.current?.(),650);return()=>window.clearTimeout(timer);},[phase,visible,foreground,qa]);
+  useEffect(()=>{if(phase!=='completed'||!visible||!foreground||qa)return;const timer=window.setTimeout(()=>completeCallback.current?.(),320);return()=>window.clearTimeout(timer);},[phase,visible,foreground,qa]);
   useEffect(()=>{if(visible&&foreground||acceptedStroke===null)return;window.clearTimeout(acceptanceTimer.current);if(pendingRaw.current===null){setAcceptedStroke(null);return;}const next=[...ink,character.paths[acceptedStroke]];if(pendingRaw.current)rawInk.current=[...rawInk.current,pendingRaw.current];pendingRaw.current=null;setInk(next);setAcceptedStroke(null);setPhase(next.length===character.paths.length?'completed':'waiting');},[visible,foreground,acceptedStroke]);
   const diagnose=(event:string,current:NonNullable<typeof active.current>,client?:Point,result?:{ok:boolean;reason:string})=>{
     if(!import.meta.env.DEV||new URLSearchParams(window.location.search).get('writingDebug')!=='1')return;
@@ -278,14 +278,14 @@ export default function Phase0({initialCharacterId, qa = false, config = WRITING
         <g clipPath={`url(#${clipId})`}>
         <path className="grid" d="M512 0V1024 M0 512H1024"/>
         {character.paths.map((d, i) => <path key={`${character.id}-${i}`} ref={el => { paths.current[i] = el; }} d={d} className="guide" style={{ opacity: demo || (mode === 'guided' && playback.showGuides) ? .22 : showAnswer ? 1 : 0 }}/>) }
-        {mode === 'guided' && !demo && <path d={character.paths[ink.length]??''} className="writing-track" style={{strokeWidth:TRACK_RADIUS_PX*2}} vectorEffect="non-scaling-stroke"/>}
+        {mode === 'guided' && !demo && <path d={character.paths[ink.length]??''} className="writing-track" style={{strokeWidth:VISUAL_TRACK_WIDTH_PX}} vectorEffect="non-scaling-stroke"/>}
         {mode==='guided'&&!demo&&<path d={character.paths[ink.length]??''} className="active-route"/>}
         {ink.map((d, i) => <path key={i} d={d} className="ink completed-ink" data-stroke-index={i}/>)}
         {acceptedStroke !== null && <path d={character.paths[acceptedStroke]} pathLength="1" className="demo accepted-animation" style={{animationDuration: `${playback.acceptanceMs}ms`}}/>}
         {mode === 'guided' ? <path d={character.paths[ink.length] ?? ''} pathLength="1" strokeDasharray="1" strokeDashoffset={1 - liveProgress} opacity={liveProgress > 0 ? 1 : 0} style={{strokeWidth:8*unitsPerPx}} className="ink live-ink"/> : <path d={pathFrom(live)} className="ink live-ink"/>}
         {demo && character.paths.slice(0, step + 1).map((d, i) => <path key={`${character.id}-${i}`} d={d} pathLength="1" className={i === step ? 'demo animated' : 'demo'} style={{ strokeWidth:(i===step?8:6)*unitsPerPx,animationPlayState: paused ? 'paused' : 'running', animationDuration: `${playback.animationMs}ms` }}/>) }
         {mode === 'guided' && character.starts.map((p, i) => i === (demo?step:ink.length) && <g key={i} className="writing-start"><circle cx={p[0]} cy={p[1]} r="24" fill="var(--focus)"/><text x={p[0]} y={p[1] + 9} textAnchor="middle" fill="var(--canvas)" fontSize="28">{i + 1}</text><path d={`M${p[0]} ${p[1]}l${p[2]} ${p[3]}`} className="direction" markerEnd={`url(#${arrowId})`}/></g>)}
-        {!demo&&phase==='drawing'&&liveReady&&endTarget&&<g className="writing-endpoint-ready" transform={`translate(${endTarget.x} ${endTarget.y})`} aria-hidden="true"><circle r="30"/></g>}
+        {!demo&&phase==='drawing'&&liveReady&&endTarget&&<g className="writing-endpoint-ready" transform={`translate(${endTarget.x} ${endTarget.y})`} aria-hidden="true"><circle r="18"/></g>}
         {!demo&&phase==='drawing'&&liveHead&&liveProgress>0&&<g className="writing-head" transform={`translate(${liveHead.x} ${liveHead.y}) scale(${liveHead.scale}) rotate(${liveHead.angle})`} aria-hidden="true"><circle r="7"/><path d="M-3 -4 L2 0 L-3 4"/></g>}
         </g>
       </svg>

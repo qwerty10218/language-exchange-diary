@@ -152,3 +152,23 @@ test('fast desktop mouse drag with 10px offset and same-frame coalesced timestam
  const result=run(trace,input);
  assert.equal(result.ok,true,result.reason);
 });
+
+test('quick 4-sample human swipe starting on arrow tip and lifting at ~80% passes with zero hold delay',()=>{
+ const c=characters.find(x=>x.display==='ㅏ'),strokes=c.paths.map(points),s=space(340);
+ // Stroke 1: start 24px down on arrow tip, quick 4-event flick (~80ms total), lift at 80% without holding at tip
+ const st1=strokes[0];
+ const quick1=[0.08,0.32,0.58,0.81].map((t,i)=>{
+  const p=st1[Math.round((st1.length-1)*t)];
+  return {x:p.x+14,y:p.y,time:i*24};
+ });
+ const t1=createTracingStroke(strokes,0,{},s);
+ assert.equal(run(t1,quick1).ok,true,t1.result.reason);
+ // Stroke 2 (short horizontal tick): quick 3-event flick (down -> mid -> up) passes immediately
+ const st2=strokes[1];
+ const quick2=[0.05,0.48,0.82].map((t,i)=>{
+  const p=st2[Math.round((st2.length-1)*t)];
+  return {x:p.x,y:p.y-10,time:i*20};
+ });
+ const t2=createTracingStroke(strokes,1,{},s);
+ assert.equal(run(t2,quick2).ok,true,t2.result.reason);
+});
