@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "last_updated_on": "2026-11-30",
+  "last_updated_on": "2026-12-01",
   "scope": "使用者每日教朋友的日文單字；不是朋友所有已知日文的完整清單。",
   "status_definitions": {
     "friend_knows": "朋友已經學過，使用者明確轉述；不能因此推定是使用者教的。",
@@ -212,6 +212,18 @@
       "confirmed_on": null,
       "actually_taught_on": null,
       "evidence": "2026-11-30 每日推薦「みみ（耳）」，兩假名均為先前日文詞庫 みず 的 み，練習重複組合。已查現有詞庫及歷史紀錄無重複；尚未確認教過。 2026-11-30 使用者要求「順便みみ補一下」，視為可能已教並收錄詞庫，未明確確認實際教授日期。",
+      "in_ja_word_bank": true
+    },
+    {
+      "kana": "やま",
+      "meaning_zh": "山",
+      "status": "recommended_only",
+      "recommendation_dates": [
+        "2026-12-01"
+      ],
+      "confirmed_on": null,
+      "actually_taught_on": null,
+      "evidence": "2026-12-01 使用者提供韓文 배터리 並要求推薦當日日文、順便補上。推薦 やま（山），先收錄詞庫；未確認實際教學。已比對現有詞庫與教學紀錄無重複。",
       "in_ja_word_bank": true
     }
   ]
