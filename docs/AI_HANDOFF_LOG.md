@@ -69,9 +69,16 @@
   - 執行 `npm run writing:blocks -- --write` 更新 `data/hangul-block-qa.json`（韓文字塊擴充至 **117／117 全數通過**）。
 - **驗證結果**：依使用者授權執行全套 `npm run check` 通過後推送至官方 `origin/main` 觸發 GitHub Pages 自動部署；隨後修補 `speech.mjs` 於 Windows Chromium 閒置時呼叫 `cancel()` 砍掉語音的競態與無 `onstart` 自動備援語音／視窗限制提示，並升級 `sw.js` 快取版本至 `led-pwa-v2`。
 
+### 2026-12-01｜執行 AI：ChatGPT｜PR #6 日韓詞庫更新與 Pages 發布準備
+- **分支與基底**：`data/vocab-20261125-hashi-eoryeopda`，基底 `ddd9d23`；使用 GitHub 遠端 PR 檔案，未接觸本機未提交修改。
+- **變更範圍**：日文新增 `はし／みみ／やま`（42 筆）；韓文新增 `어렵다／힘들다／달／시간／샤브샤브／훠궈／배터리`（105 筆）；更新教學排重紀錄及 `data/hangul-block-qa.json`。
+- **契約檢查**：既有詞條未修改或移除，朋友原始記音保留，localStorage、書寫引擎、色票、部署工作流程未變更。以 CI 實際產生的 QA 報告差異更新九個字塊，暫時診斷程式已完全還原。
+- **驗證結果**：GitHub Actions #46645860421 對 `e7d3cbf` 執行 `npm run check` 成功，558/558 測試通過、126/126 韓文字塊技術通過、production build 成功。既有假名 `う／や／ネ` 的技術限制與教師／真機驗收狀態維持不變。
+- **Next Handoff**：依使用者授權合併 PR #6 並由 main 既有 GitHub Pages workflow 部署；此紀錄本身不代表部署已完成，以實際發布結果為準。
+
 ### 2026-12-01｜執行 AI：Antigravity｜調鬆快速揮筆判定、消除終點停留並縮小視覺軌道外框
-- **分支與基底**：`main`（接續 `ddd9d23`）
+- **分支與基底**：`main`（整合 PR #6 `1d5a8e9` 最新 105 韓／42 日詞庫）
 - **變更範圍**：
   - [screen-tracing.mjs](file:///d:/Users/Gary/Desktop/日韓語言交換網站/src/screen-tracing.mjs)、[pointer-tracing.mjs](file:///d:/Users/Gary/Desktop/日韓語言交換網站/src/pointer-tracing.mjs)：起筆落在箭頭處即計入起始進度、取消快速拖曳游標落後上限、完成門檻放寬至 72% 進度／52% 有效行程／76% 即視為到終點，徹底消除尾端必須按住等待才能過關的卡頓。
   - [Phase0.tsx](file:///d:/Users/Gary/Desktop/日韓語言交換網站/src/Phase0.tsx)、[style.css](file:///d:/Users/Gary/Desktop/日韓語言交換網站/src/style.css)：將原本 70px 超粗膠囊視覺外框（`.writing-track`）縮小為清爽的 14px 細筆刷底襯（底層隱形判定寬容區仍保留 70px+），字塊完成自動前進延遲縮短至 320ms；`sw.js` 升至 `led-pwa-v3`。
-  - [screen-tracing.test.mjs](file:///d:/Users/Gary/Desktop/日韓語言交換網站/tests/screen-tracing.test.mjs)：新增快速 3～4 取樣揮筆起拉箭頭並於 80% 提早放開零延遲通過之回歸測試。
+  - [screen-tracing.test.mjs](file:///d:/Users/Gary/Desktop/日韓語言交換網站/tests/screen-tracing.test.mjs)：新增快速 3～4 取樣揮筆起拉箭頭並於 80% 提早放開零延遲通過之回歸測試；更新 `data/hangul-block-qa.json`（126／126 字塊全數通過）。
