@@ -11,7 +11,7 @@ export function createScreenStroke(strokes,index,space){
   const samples=resample(expected,Math.max(2,Math.ceil(expected.slice(1).reduce((n,p,i)=>n+distance(expected[i],p),0)/2)+1));
   const lengths=[0];for(let i=1;i<samples.length;i++)lengths.push(lengths[i-1]+distance(samples[i-1],samples[i]));
   const length=lengths.at(-1),radius=space.radiusPx??TRACK_RADIUS_PX;
-  const startRadius=radius+8;
+  const startRadius=radius+15;
   const trace={phase:'waiting',progress:0,arc:0,invalid:'',recovering:false,rawPoints:[],snappedPoints:[],travel:0,validTravel:0,observed:0,directionArc:0,peak:0,reverse:0,offset:{x:0,y:0},last:null,observedMiddle:false,bridgedSamples:0,terminal:false,
     result:{ok:false,reason:'尚未書寫。'},
     start(raw){

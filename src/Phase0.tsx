@@ -226,7 +226,7 @@ export default function Phase0({initialCharacterId, qa = false, config = WRITING
         e.preventDefault();
         lastCanvasSize.current = { width: e.currentTarget.getBoundingClientRect().width, scale: window.visualViewport?.scale ?? 1 };
         const matrix=e.currentTarget.getScreenCTM();
-        const padding=matrix?Math.min(1024*.08,24/Math.hypot(matrix.a,matrix.b)):0;
+        const padding=matrix?Math.min(1024*.14,44/Math.hypot(matrix.a,matrix.b)):0;
         const space={contains:(p:Point)=>insideDrawingArea(p,padding),strokes:character.paths.map((_,n)=>expected(n)),index:ink.length,toScreen:matrix?((p:Point)=>({x:matrix.a*p.x+matrix.c*p.y+matrix.e,y:matrix.b*p.x+matrix.d*p.y+matrix.f})):undefined};
         point.time=e.timeStamp;
         const overrides=import.meta.env.DEV?Object.fromEntries(tuningFields.map(field=>[field.key,tuning[field.key]])):{};
@@ -254,8 +254,12 @@ export default function Phase0({initialCharacterId, qa = false, config = WRITING
           const point:Point|null = screenToSvg(e.currentTarget, event.clientX, event.clientY);
           if (!point) { cancel(); return; }
           point.time=event.timeStamp;
+          const alreadyDone = Boolean(current.guide && 'readyToRelease' in current.guide && current.guide.readyToRelease);
+          if (!insideDrawingArea(point, current.padding)) {
+            if (alreadyDone) continue;
+            current.outside = true;
+          }
           current.rawPoints.push({x:point.x,y:point.y}); current.guide?.add(point);
-          if (!insideDrawingArea(point,current.padding)) current.outside = true;
           diagnose('pointermove',current,{x:event.clientX,y:event.clientY});
           // Validate on release, requiring a separate actual gesture for each stroke.
         }
@@ -266,8 +270,15 @@ export default function Phase0({initialCharacterId, qa = false, config = WRITING
         const point:Point|null = screenToSvg(e.currentTarget, e.clientX, e.clientY);
         if (!point) { cancel(); return; }
         point.time=e.timeStamp;
-        current.rawPoints.push({x:point.x,y:point.y}); current.guide?.add(point);
-        if (!insideDrawingArea(point,current.padding)) current.outside = true;
+        const alreadyDone = Boolean(current.guide && 'readyToRelease' in current.guide && current.guide.readyToRelease);
+        if (!insideDrawingArea(point, current.padding)) {
+          if (!alreadyDone) {
+            current.outside = true;
+            current.rawPoints.push({x:point.x,y:point.y}); current.guide?.add(point);
+          }
+        } else {
+          current.rawPoints.push({x:point.x,y:point.y}); current.guide?.add(point);
+        }
         diagnose('pointerup',current,{x:e.clientX,y:e.clientY});
         if (current.guide && !current.outside) { completeGuided(current); return; }
         active.current = null; e.currentTarget.releasePointerCapture(e.pointerId); setLive([]); setLiveProgress(0); setLiveRecovering(false); setLiveReady(false); setEndTarget(null);

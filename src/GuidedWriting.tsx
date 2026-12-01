@@ -16,6 +16,8 @@ export default function GuidedWriting({
   visible,
   onBack,
   onUnitCompleted,
+  onNext,
+  nextLabel,
   hub,
 }: {
   entry?: Entry;
@@ -23,6 +25,8 @@ export default function GuidedWriting({
   visible: boolean;
   onBack: () => void;
   onUnitCompleted?: (id: string, isWordComplete: boolean) => void;
+  onNext?: () => void;
+  nextLabel?: string;
   hub?: ReactNode;
 }) {
   const {t}=useChinese();
@@ -56,7 +60,8 @@ export default function GuidedWriting({
       <h2>{!supported.length?t(unit==='字塊'?'目前沒有可練習的字塊':'目前沒有可練習的字母'):missing.length?t(unit==='字塊'?'已支援的字塊練習完成':'已支援的字母練習完成'):t('練習完成！')}</h2>
       {supported.length>0&&<p className="guided-reward-note">{t('已寫完並累積本次手寫印章，繼續保持手感！')}</p>}
       <div className="guided-finish-actions">
-        {supported.length>0&&<button className="primary-button" onClick={()=>{snapshots.current.clear();setAttempt(a=>a+1);setPosition(0);}}>{t('再練一次')}</button>}
+        {onNext&&<button className="primary-button" onClick={onNext}>{nextLabel?t`下一個：${nextLabel} →`:t('下一個練習 →')}</button>}
+        {supported.length>0&&<button className={onNext?undefined:'primary-button'} onClick={()=>{snapshots.current.clear();setAttempt(a=>a+1);setPosition(0);}}>{t('再練一次')}</button>}
         <button onClick={onBack}>{entry?t('返回單字'):t('返回字母表')}</button>
       </div>
     </section>:<Phase0 practiceCharacter={supported[position]} key={`${position}-${attempt}`} initialCharacterId={supported[position]!.id} visible={visible} snapshot={snapshots.current.get(position)} onSnapshot={value=>snapshots.current.set(position,value)} onComplete={()=>{

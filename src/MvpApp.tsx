@@ -20,6 +20,7 @@ import { gradeWord, learningState, loadLearning, saveLearning } from './quiz-mod
 import { wordLetters } from './word-letters.mjs';
 import { loadProgress, recordReview, saveProgress, searchEntries } from './learning.mjs';
 import { awardActivity, dailyQuestList, loadGameState, saveGameState, setGamePrefs, weekStamps } from './game-state.mjs';
+import { writingCharacters, canPractice } from './writing';
 import { setFeedbackPrefs } from './sound-fx.mjs';
 import type { Entry, Language } from './types';
 import './mvp.css';
@@ -185,6 +186,12 @@ function MvpContent({chineseScript,changeScript}:{chineseScript:ChineseScript;ch
     {!filtered.length && <section className="empty-state"><h3>{t("沒有找到這個詞")}</h3><p>{t("可以試著輸入原文、中文或朋友的記音。")}</p><button onClick={resetFilters}>{t('重設搜尋與篩選')}</button></section>}
   </>;
   const activeWritingLang: Language = writingWord ? writingWord.language : (writingId.startsWith('ko-') ? 'ko' : 'ja');
+  const nextPracticeCharacter = useMemo(() => {
+    const pool = writingCharacters.filter(c => c.language === activeWritingLang && canPractice(c));
+    if (!pool.length) return null;
+    const currentIdx = pool.findIndex(c => c.id === writingId);
+    return pool[(currentIdx + 1) % pool.length];
+  }, [activeWritingLang, writingId]);
   return <div className="mvp-shell">
     <a className="skip-link" href="#main-content" onClick={e=>{e.preventDefault();(page==='writing'?document.querySelector<HTMLElement>('[data-active-writing] h1'):heading.current)?.focus();}}>{t("跳至主要內容")}</a>
     <header className="mvp-topbar"><a className="brand" href="#home" onClick={()=>navigate('home')}><span className="brand-mark" aria-hidden="true">{t("言")}</span><span>{t("言語交換日記")}<small>LANGUAGE EXCHANGE DIARY</small></span></a>
@@ -192,7 +199,7 @@ function MvpContent({chineseScript,changeScript}:{chineseScript:ChineseScript;ch
       <nav aria-label={t("主導覽")}>{pages.map(item => <a key={item.id} href={`#${item.id}`} aria-current={page===item.id||(page==='flashcards'||page==='challenge')&&item.id==='review'||page==='word'&&item.id==='library'?'page':undefined} onClick={()=>navigate(item.id)}><Icon name={item.icon}/><span>{t(item.label)}</span></a>)}</nav>
     </header>
     <PwaBanner/>
-    {(writingStarted||page==='writing') && <div className="phase0-host" id="writing-content" hidden={page!=='writing'}><Suspense fallback={<p role="status">{t("載入書寫練習…")}</p>}>{[...new Set([...writingKeys,writingKey])].map(key=>{const word=key.startsWith('word:')?Object.values(entries).flat().find(e=>e.id===key.slice(5)):undefined;const isActive=key===writingKey;return <div key={key} data-active-writing={isActive?true:undefined} hidden={!isActive}><GuidedWriting entry={word} characterId={key.startsWith('letter:')?key.slice(7):'ko-a'} visible={page==='writing'&&isActive} onUnitCompleted={(unitId,isLast)=>onActivity({xp:isLast?8:4,strokes:1,writingId:unitId})} hub={isActive?<WritingHub language={activeWritingLang} entries={entries[activeWritingLang]} activeId={writingId} activeWordId={writingWord?.id} writingCounts={gameState.writingCounts} onSwitchLanguage={lang=>openWriting(lang==='ko'?'ko-a':'ja-a-hiragana')} onSelectCharacter={openWriting} onSelectWord={openWordWriting} onOpenAlphabet={()=>{switchLanguage(activeWritingLang);navigate('alphabet');}}/>:undefined} onBack={()=>{if(word){switchLanguage(word.language);setSelectedWords(current=>({...current,[word.language]:word.id}));navigate('word');}else{switchLanguage(key.slice(7).startsWith('ko-')?'ko':'ja');navigate('alphabet');}}}/></div>;})}</Suspense></div>}
+    {(writingStarted||page==='writing') && <div className="phase0-host" id="writing-content" hidden={page!=='writing'}><Suspense fallback={<p role="status">{t("載入書寫練習…")}</p>}>{[...new Set([...writingKeys,writingKey])].map(key=>{const word=key.startsWith('word:')?Object.values(entries).flat().find(e=>e.id===key.slice(5)):undefined;const isActive=key===writingKey;return <div key={key} data-active-writing={isActive?true:undefined} hidden={!isActive}><GuidedWriting entry={word} characterId={key.startsWith('letter:')?key.slice(7):'ko-a'} visible={page==='writing'&&isActive} onUnitCompleted={(unitId,isLast)=>onActivity({xp:isLast?8:4,strokes:1,writingId:unitId})} onNext={!word&&nextPracticeCharacter?()=>openWriting(nextPracticeCharacter.id):undefined} nextLabel={!word&&nextPracticeCharacter?nextPracticeCharacter.display:undefined} hub={isActive?<WritingHub language={activeWritingLang} entries={entries[activeWritingLang]} activeId={writingId} activeWordId={writingWord?.id} writingCounts={gameState.writingCounts} onSwitchLanguage={lang=>openWriting(lang==='ko'?'ko-a':'ja-a-hiragana')} onSelectCharacter={openWriting} onSelectWord={openWordWriting} onOpenAlphabet={()=>{switchLanguage(activeWritingLang);navigate('alphabet');}}/>:undefined} onBack={()=>{if(word){switchLanguage(word.language);setSelectedWords(current=>({...current,[word.language]:word.id}));navigate('word');}else{switchLanguage(key.slice(7).startsWith('ko-')?'ko':'ja');navigate('alphabet');}}}/></div>;})}</Suspense></div>}
     {page==='lab'&&WritingLab&&<Suspense fallback={<p>{t("載入調校室…")}</p>}><WritingLab/></Suspense>}
     <main id="main-content" tabIndex={-1} className="mvp-body" hidden={page==='writing'||page==='lab'}>
       {page==='home'
