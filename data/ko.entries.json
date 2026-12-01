@@ -1454,5 +1454,19 @@
     "notes": "2026-11-30 收錄。源自中文「火鍋」；未提供個人記音，暫留空。",
     "review_status": "needs_review",
     "audio": null
+  },
+  {
+    "id": "ko-baeteori",
+    "language": "ko",
+    "kind": "word",
+    "text": "배터리",
+    "meaning_zh": "電池；口語也指電量",
+    "reading": null,
+    "romaji": "baeteori",
+    "personal_mnemonic": "Bei tou li",
+    "examples": [],
+    "notes": "2026-12-01 收錄。保留朋友原始記音 Bei tou li；原始中文釋義：电池电量。源自英語 battery；若特指剩餘電量，可說 배터리 잔량。",
+    "review_status": "needs_review",
+    "audio": null
   }
 ]
