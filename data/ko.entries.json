@@ -1468,5 +1468,19 @@
     "notes": "2026-12-01 收錄。保留朋友原始記音 Bei tou li；原始中文釋義：电池电量。源自英語 battery；若特指剩餘電量，可說 배터리 잔량。",
     "review_status": "needs_review",
     "audio": null
+  },
+  {
+    "id": "ko-namu",
+    "language": "ko",
+    "kind": "word",
+    "text": "나무",
+    "meaning_zh": "樹、樹木；木材",
+    "reading": null,
+    "romaji": "namu",
+    "personal_mnemonic": "Na mu",
+    "examples": [],
+    "notes": "2026-12-02 收錄。保留朋友原始記音 Na mu；原始中文釋義：大树。特指大樹可說 큰 나무。",
+    "review_status": "needs_review",
+    "audio": null
   }
 ]
