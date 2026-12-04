@@ -1482,5 +1482,33 @@
     "notes": "2026-12-02 收錄。保留朋友原始記音 Na mu；原始中文釋義：大树。特指大樹可說 큰 나무。",
     "review_status": "needs_review",
     "audio": null
+  },
+  {
+    "id": "ko-soju",
+    "language": "ko",
+    "kind": "word",
+    "text": "소주",
+    "meaning_zh": "韓式燒酒、燒酒",
+    "reading": null,
+    "romaji": "soju",
+    "personal_mnemonic": "Sou ju",
+    "examples": [],
+    "notes": "2026-12-04 收錄。保留朋友原始記音 Sou ju；原始中文釋義：燒酒。",
+    "review_status": "needs_review",
+    "audio": null
+  },
+  {
+    "id": "ko-sul",
+    "language": "ko",
+    "kind": "word",
+    "text": "술",
+    "meaning_zh": "酒、酒類",
+    "reading": null,
+    "romaji": "sul",
+    "personal_mnemonic": "Sul",
+    "examples": [],
+    "notes": "2026-12-04 收錄。保留朋友原始記音 Sul；原始中文釋義：酒。",
+    "review_status": "needs_review",
+    "audio": null
   }
 ]
