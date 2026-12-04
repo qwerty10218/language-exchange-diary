@@ -600,5 +600,19 @@
     "notes": "漢字：木。2026-12-02 使用者表示打算教朋友，與韓文 나무 對照；尚未確認實際教過。",
     "review_status": "needs_review",
     "audio": null
+  },
+  {
+    "id": "ja-hoshi",
+    "language": "ja",
+    "kind": "word",
+    "text": "ほし",
+    "meaning_zh": "星星",
+    "reading": "ほし",
+    "romaji": "hoshi",
+    "personal_mnemonic": null,
+    "examples": [],
+    "notes": "漢字：星。2026-12-04 自動每日推薦並依使用者長期授權直接收錄。新增候選假名 ほ，複習 し；尚未確認實際教過。",
+    "review_status": "needs_review",
+    "audio": null
   }
 ]
