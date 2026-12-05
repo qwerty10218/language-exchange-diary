@@ -1510,5 +1510,19 @@
     "notes": "2026-12-04 收錄。保留朋友原始記音 Sul；原始中文釋義：酒。",
     "review_status": "needs_review",
     "audio": null
+  },
+  {
+    "id": "ko-beoseu",
+    "language": "ko",
+    "kind": "word",
+    "text": "버스",
+    "meaning_zh": "公車、巴士",
+    "reading": null,
+    "romaji": "beoseu",
+    "personal_mnemonic": "Bow si",
+    "examples": [],
+    "notes": "2026-12-05 收錄。保留朋友原始記音 Bow si；原始中文釋義：公交车。源自英語 bus。",
+    "review_status": "needs_review",
+    "audio": null
   }
 ]
