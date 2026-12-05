@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "last_updated_on": "2026-12-04",
+  "last_updated_on": "2026-12-05",
   "scope": "使用者每日教朋友的日文單字；不是朋友所有已知日文的完整清單。",
   "status_definitions": {
     "friend_knows": "朋友已經學過，使用者明確轉述；不能因此推定是使用者教的。",
@@ -246,6 +246,18 @@
       "confirmed_on": null,
       "actually_taught_on": null,
       "evidence": "2026-12-04 使用者提供韓文 소주、술，並明確授權日後只給韓文時自動準備每日一個日文單字且直接上傳詞庫；查重後推薦ほし（星），新增候選假名ほ，複習し。尚未確認實際教授。",
+      "in_ja_word_bank": true
+    },
+    {
+      "kana": "みち",
+      "meaning_zh": "道路、路",
+      "status": "recommended_only",
+      "recommendation_dates": [
+        "2026-12-05"
+      ],
+      "confirmed_on": null,
+      "actually_taught_on": null,
+      "evidence": "2026-12-05 使用者提供韓文 버스，依每日自動收錄規則查重並選定 みち（道）。兩個假名均曾在詞庫出現（みみ、ちょうしにのるな）；不推定已掌握。已收錄詞庫，尚未確認實際教授。",
       "in_ja_word_bank": true
     }
   ]
