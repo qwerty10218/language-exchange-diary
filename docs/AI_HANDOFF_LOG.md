@@ -83,3 +83,17 @@
   - [Phase0.tsx](file:///d:/Users/Gary/Desktop/日韓語言交換網站/src/Phase0.tsx)、[style.css](file:///d:/Users/Gary/Desktop/日韓語言交換網站/src/style.css)：將原本 70px 超粗膠囊視覺外框（`.writing-track`）縮小為清爽的 14px 細筆刷底襯（底層隱形判定寬容區仍保留 70px+），字塊完成自動前進延遲縮短至 320ms；`sw.js` 升至 `led-pwa-v3`。
   - [screen-tracing.test.mjs](file:///d:/Users/Gary/Desktop/日韓語言交換網站/tests/screen-tracing.test.mjs)：新增快速 3～4 取樣揮筆起拉箭頭並於 80% 提早放開零延遲通過之回歸測試；更新 `data/hangul-block-qa.json`（126／126 字塊全數通過）。
   - **iPhone 實機錄影補丁（`ㄸ`／`ㅆ`）**：[Phase0.tsx](file:///d:/Users/Gary/Desktop/日韓語言交換網站/src/Phase0.tsx) 畫布外緣緩衝由 24px 擴大至 44px（14%），且筆畫已達 `readyToRelease` 後的尾端順勢滑出不再誤殺重畫；[screen-tracing.mjs](file:///d:/Users/Gary/Desktop/日韓語言交換網站/src/screen-tracing.mjs) 拇指起筆容許半徑微增至 50px；[GuidedWriting.tsx](file:///d:/Users/Gary/Desktop/日韓語言交換網站/src/GuidedWriting.tsx) 與 [MvpApp.tsx](file:///d:/Users/Gary/Desktop/日韓語言交換網站/src/MvpApp.tsx) 完成畫面新增一鍵「下一個：X →」按鈕；`sw.js` 升至 `led-pwa-v4`。
+
+### 2026-12-02｜執行 AI：ChatGPT｜日韓詞庫新增 나무／き
+- **變更範圍**：新增韓文 `나무`（原始記音 `Na mu`）與日文 `き（木）`，更新日文教學記憶庫；日文為使用者計畫教授，未標為已教。
+- **契約檢查**：既有詞條及程式不變；`나`、`무` 已有技術通過的字塊 QA，不需增加字塊。
+- **驗證與 Next Handoff**：遠端分支資料查重；完整 CI 由 PR 執行。本次先累積於 Draft PR，未合併、未部署；未接觸本機未提交修改。
+
+### 2026-12-04｜執行 AI：ChatGPT｜每日自動日文收錄規則與詞庫更新
+- **分支與基底**：既有 Draft PR #7；僅遠端檔案操作，不接觸本機未提交修改。
+- **變更範圍**：韓文新增 `소주／술`，原始記音 `Sou ju／Sul` 保留；日文新增 `ほし（星）` 並標為僅推薦。更新 `AGENTS.md` 與教學記憶庫規則：只收到韓文即自動查重、每日安排一個日文並直接收錄，同日不重複安排，使用者指定優先。
+- **驗證與 Next Handoff**：新增字塊 `주／술` 尚未重新產生 QA，合併前需執行 `npm run writing:blocks -- --write` 及 `npm run check`；本次不改書寫引擎、不合併、不部署。
+
+### 2026-12-05｜執行 AI：ChatGPT｜每日單字 버스／みち
+- **變更範圍**：Draft PR #7 新增韓文 `버스`（原始記音 `Bow si`、原始釋義 `公交车`），依每日自動收錄授權新增日文 `みち（道）` 並記為僅推薦；既有資料不變。
+- **驗證與 Next Handoff**：詞庫及教學記憶庫已查重；`버／스` 尚缺字塊 QA，連同上次的 `주／술` 於發布前執行 `npm run writing:blocks -- --write` 並確認 `npm run check`。本次未接觸本機修改，不合併、不部署。
