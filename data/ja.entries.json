@@ -614,5 +614,19 @@
     "notes": "漢字：星。2026-12-04 自動每日推薦並依使用者長期授權直接收錄。新增候選假名 ほ，複習 し；尚未確認實際教過。",
     "review_status": "needs_review",
     "audio": null
+  },
+  {
+    "id": "ja-michi",
+    "language": "ja",
+    "kind": "word",
+    "text": "みち",
+    "meaning_zh": "道路、路",
+    "reading": "みち",
+    "romaji": "michi",
+    "personal_mnemonic": null,
+    "examples": [],
+    "notes": "漢字：道。2026-12-05 每日推薦並依長期授權直接收錄。複習曾接觸的 み、ち，與當日韓文公車主題相關；尚未確認實際教過。",
+    "review_status": "needs_review",
+    "audio": null
   }
 ]
