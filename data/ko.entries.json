@@ -1524,5 +1524,19 @@
     "notes": "2026-12-05 收錄。保留朋友原始記音 Bow si；原始中文釋義：公交车。源自英語 bus。",
     "review_status": "needs_review",
     "audio": null
+  },
+  {
+    "id": "ko-bappeuda",
+    "language": "ko",
+    "kind": "word",
+    "text": "바쁘다",
+    "meaning_zh": "忙碌的、忙",
+    "reading": null,
+    "romaji": "bappeuda",
+    "personal_mnemonic": "Pa bu da",
+    "examples": [],
+    "notes": "2026-12-07 收錄。保留朋友原始記音 Pa bu da；原始中文釋義：忙碌的。形容詞原形。",
+    "review_status": "needs_review",
+    "audio": null
   }
 ]
