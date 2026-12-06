@@ -628,5 +628,19 @@
     "notes": "漢字：道。2026-12-05 每日推薦並依長期授權直接收錄。複習曾接觸的 み、ち，與當日韓文公車主題相關；尚未確認實際教過。",
     "review_status": "needs_review",
     "audio": null
+  },
+  {
+    "id": "ja-kuma",
+    "language": "ja",
+    "kind": "word",
+    "text": "くま",
+    "meaning_zh": "熊",
+    "reading": "くま",
+    "romaji": "kuma",
+    "personal_mnemonic": null,
+    "examples": [],
+    "notes": "漢字：熊。2026-12-07 每日推薦並依長期授權直接收錄。く 曾於 11/24 確認教授的 くつ 中出現；ま 曾出現在 やま，但尚無實際教學確認，保守視為新假名。尚未確認教過本詞。",
+    "review_status": "needs_review",
+    "audio": null
   }
 ]
