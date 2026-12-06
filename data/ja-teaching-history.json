@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "last_updated_on": "2026-12-05",
+  "last_updated_on": "2026-12-07",
   "scope": "使用者每日教朋友的日文單字；不是朋友所有已知日文的完整清單。",
   "status_definitions": {
     "friend_knows": "朋友已經學過，使用者明確轉述；不能因此推定是使用者教的。",
@@ -258,6 +258,18 @@
       "confirmed_on": null,
       "actually_taught_on": null,
       "evidence": "2026-12-05 使用者提供韓文 버스，依每日自動收錄規則查重並選定 みち（道）。兩個假名均曾在詞庫出現（みみ、ちょうしにのるな）；不推定已掌握。已收錄詞庫，尚未確認實際教授。",
+      "in_ja_word_bank": true
+    },
+    {
+      "kana": "くま",
+      "meaning_zh": "熊",
+      "status": "recommended_only",
+      "recommendation_dates": [
+        "2026-12-07"
+      ],
+      "confirmed_on": null,
+      "actually_taught_on": null,
+      "evidence": "2026-12-07 使用者提供韓文 바쁘다，依每日自動收錄規則查重選定 くま（熊）。く 有 2026-11-24 くつ 已教確認作為依據；ま 曾在 やま 出現，未確認已教，視作當日新假名。已收錄詞庫，尚未確認實際教授。",
       "in_ja_word_bank": true
     }
   ]
