@@ -1538,5 +1538,47 @@
     "notes": "2026-12-07 收錄。保留朋友原始記音 Pa bu da；原始中文釋義：忙碌的。形容詞原形。",
     "review_status": "needs_review",
     "audio": null
+  },
+  {
+    "id": "ko-yak",
+    "language": "ko",
+    "kind": "word",
+    "text": "약",
+    "meaning_zh": "藥、藥物",
+    "reading": null,
+    "romaji": "yak",
+    "personal_mnemonic": "yak",
+    "examples": [],
+    "notes": "2026-12-08 收錄，使用者提供 12/7～12/8 單字，未逐詞指定學習日期。 原始中文釋義：药。漢字：藥。",
+    "review_status": "needs_review",
+    "audio": null
+  },
+  {
+    "id": "ko-chiyak",
+    "language": "ko",
+    "kind": "word",
+    "text": "치약",
+    "meaning_zh": "牙膏",
+    "reading": null,
+    "romaji": "chiyak",
+    "personal_mnemonic": "qi yak",
+    "examples": [],
+    "notes": "2026-12-08 收錄，使用者提供 12/7～12/8 單字，未逐詞指定學習日期。 原始中文釋義：牙膏。朋友補充：치是漢字的齒。漢字：齒藥（치＋약）。",
+    "review_status": "needs_review",
+    "audio": null
+  },
+  {
+    "id": "ko-chitsol",
+    "language": "ko",
+    "kind": "word",
+    "text": "칫솔",
+    "meaning_zh": "牙刷",
+    "reading": null,
+    "romaji": "chitsol",
+    "personal_mnemonic": null,
+    "examples": [],
+    "notes": "2026-12-08 收錄，使用者提供 12/7～12/8 單字，未逐詞指定學習日期。 構詞：치（齒）＋ 사이시옷（ㅅ）＋ 솔（刷子）。未提供個人記音，留空。",
+    "review_status": "needs_review",
+    "audio": null
   }
 ]
