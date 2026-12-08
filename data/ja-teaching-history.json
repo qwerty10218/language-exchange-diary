@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "last_updated_on": "2026-12-07",
+  "last_updated_on": "2026-12-08",
   "scope": "使用者每日教朋友的日文單字；不是朋友所有已知日文的完整清單。",
   "status_definitions": {
     "friend_knows": "朋友已經學過，使用者明確轉述；不能因此推定是使用者教的。",
@@ -270,6 +270,30 @@
       "confirmed_on": null,
       "actually_taught_on": null,
       "evidence": "2026-12-07 使用者提供韓文 바쁘다，依每日自動收錄規則查重選定 くま（熊）。く 有 2026-11-24 くつ 已教確認作為依據；ま 曾在 やま 出現，未確認已教，視作當日新假名。已收錄詞庫，尚未確認實際教授。",
+      "in_ja_word_bank": true
+    },
+    {
+      "kana": "くち",
+      "meaning_zh": "嘴巴、口",
+      "status": "recommended_only",
+      "recommendation_dates": [
+        "2026-12-08"
+      ],
+      "confirmed_on": null,
+      "actually_taught_on": null,
+      "evidence": "2026-12-08 使用者提供昨日與今日韓文並要求準備兩個日文詞。12/7 已有 くま，依本次明確要求另推薦 くち（口）及另一新詞；查重，く 來自已確認教過的 くつ，ち 尚未確認教過，作新假名；分開教，未推定實際教授日期。",
+      "in_ja_word_bank": true
+    },
+    {
+      "kana": "つめ",
+      "meaning_zh": "指甲、爪",
+      "status": "recommended_only",
+      "recommendation_dates": [
+        "2026-12-08"
+      ],
+      "confirmed_on": null,
+      "actually_taught_on": null,
+      "evidence": "2026-12-08 使用者提供昨日與今日韓文並要求準備兩個日文詞。12/7 已有 くま，依本次明確要求另推薦 つめ（爪）及另一新詞；查重，つ 來自已確認教過的 くつ，め 尚未確認教過，作新假名；分開教，未推定實際教授日期。",
       "in_ja_word_bank": true
     }
   ]
