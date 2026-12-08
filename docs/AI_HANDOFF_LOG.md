@@ -105,3 +105,8 @@
 ### 2026-12-08｜執行 AI：ChatGPT｜補收兩日單字 약／치약／칫솔 與日文 くち／つめ
 - **變更範圍**：Draft PR #7 新增韓文三筆，保留 yak、qi yak 原始記音及齒字備註；칫솔 未提供記音留空。依使用者明確要求另收錄兩個日文推薦，保留 12/7 既有 くま，不推定已教或實際教學日。
 - **契約檢查與 Next Handoff**：查重後僅追加詞條及歷史，不改既有詞或書寫引擎；新增字塊 약／치／칫／솔 待 QA，發布前執行 npm run writing:blocks -- --write 與 npm run check。遠端操作，未接觸本機未提交修改；本次不合併、不部署。
+
+### 2026-12-08｜Codex｜Draft PR #7 本機 CI 修復
+- Run 47999466137 在 writing:blocks 偵測到韓文字塊 QA 報告過期。用既有產生器更新 data/hangul-block-qa.json，增加九個音節至 135/135 通過。
+- Node 22.23.5 執行 npm ci、npm run check 成功，559/559 測試通過，production build 成功。既有假名技術結果 129/132。
+- Next Handoff：修復留在 data/vocab-20261202-namu-ki 工作樹，基底 6ed9372。等 Gary 核准提交與推送，再以新遠端 CI 結果決定合併。
