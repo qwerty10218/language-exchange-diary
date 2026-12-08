@@ -642,5 +642,33 @@
     "notes": "漢字：熊。2026-12-07 每日推薦並依長期授權直接收錄。く 曾於 11/24 確認教授的 くつ 中出現；ま 曾出現在 やま，但尚無實際教學確認，保守視為新假名。尚未確認教過本詞。",
     "review_status": "needs_review",
     "audio": null
+  },
+  {
+    "id": "ja-kuchi",
+    "language": "ja",
+    "kind": "word",
+    "text": "くち",
+    "meaning_zh": "嘴巴、口",
+    "reading": "くち",
+    "romaji": "kuchi",
+    "personal_mnemonic": null,
+    "examples": [],
+    "notes": "漢字：口。2026-12-08 依使用者明確要求補兩個新推薦並直接收錄；く 有已教過的 くつ 作為依據，ち 尚未確認教過，作新假名；建議分開教授。",
+    "review_status": "needs_review",
+    "audio": null
+  },
+  {
+    "id": "ja-tsume",
+    "language": "ja",
+    "kind": "word",
+    "text": "つめ",
+    "meaning_zh": "指甲、爪",
+    "reading": "つめ",
+    "romaji": "tsume",
+    "personal_mnemonic": null,
+    "examples": [],
+    "notes": "漢字：爪。2026-12-08 依使用者明確要求補兩個新推薦並直接收錄；つ 有已教過的 くつ 作為依據，め 尚未確認教過，作新假名；建議分開教授。",
+    "review_status": "needs_review",
+    "audio": null
   }
 ]
