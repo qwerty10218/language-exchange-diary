@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "last_updated_on": "2026-12-01",
+  "last_updated_on": "2026-12-08",
   "scope": "使用者每日教朋友的日文單字；不是朋友所有已知日文的完整清單。",
   "status_definitions": {
     "friend_knows": "朋友已經學過，使用者明確轉述；不能因此推定是使用者教的。",
@@ -11,7 +11,7 @@
     "likely_taught": "使用者概括回憶：先前推薦的單字應該都有教過；屬概括性回憶而非逐詞確認，日期不可推定。"
   },
   "recommendation_policy": [
-    "當天使用者只提供韓文且未提供日文時，主動推薦一個日文單字；日文推薦本身不代表學過。",
+    "使用者自 2026-12-04 起明確長期授權：當天只提供韓文且未提供日文時，自動查重、選定一個日文單字，直接連同韓文寫入 GitHub 日韓正式詞庫及日文教學記憶庫（累積 Draft PR），不用另問收錄確認；同一天追加韓文時沿用已安排日文，不重複新增，除非使用者指定。若使用者自行提供日文，依其選詞，不額外推薦。自動收錄不代表已教，合併及 Pages 部署仍依發布授權。",
     "推薦前同時檢查本檔的所有歷史詞（包含曾推薦、延後、朋友已知）與 data/ja.entries.json 的所有原文、reading；除非使用者明確想複習，均不重複推薦。",
     "優先兩個假名、生活常見且意義具體的名詞；每天最多引入一個新假名。『已學過的假名』必須有教學證據，否則稱『曾接觸的假名』。",
     "只在使用者確認實際教過時改為 taught_confirmed；朋友說『學過』但沒說由誰教，應用 friend_knows。無法確定日期時記 null，不能猜日期。",
@@ -224,6 +224,76 @@
       "confirmed_on": null,
       "actually_taught_on": null,
       "evidence": "2026-12-01 使用者提供韓文 배터리 並要求推薦當日日文、順便補上。推薦 やま（山），先收錄詞庫；未確認實際教學。已比對現有詞庫與教學紀錄無重複。",
+      "in_ja_word_bank": true
+    },
+    {
+      "kana": "き",
+      "meaning_zh": "樹、樹木",
+      "status": "recommended_only",
+      "recommendation_dates": [],
+      "confirmed_on": null,
+      "actually_taught_on": null,
+      "evidence": "2026-12-02 使用者自行選定日文「き（木）」並表示今天打算教朋友；依要求先收錄詞庫，尚未確認實際教學。",
+      "in_ja_word_bank": true
+    },
+    {
+      "kana": "ほし",
+      "meaning_zh": "星星",
+      "status": "recommended_only",
+      "recommendation_dates": [
+        "2026-12-04"
+      ],
+      "confirmed_on": null,
+      "actually_taught_on": null,
+      "evidence": "2026-12-04 使用者提供韓文 소주、술，並明確授權日後只給韓文時自動準備每日一個日文單字且直接上傳詞庫；查重後推薦ほし（星），新增候選假名ほ，複習し。尚未確認實際教授。",
+      "in_ja_word_bank": true
+    },
+    {
+      "kana": "みち",
+      "meaning_zh": "道路、路",
+      "status": "recommended_only",
+      "recommendation_dates": [
+        "2026-12-05"
+      ],
+      "confirmed_on": null,
+      "actually_taught_on": null,
+      "evidence": "2026-12-05 使用者提供韓文 버스，依每日自動收錄規則查重並選定 みち（道）。兩個假名均曾在詞庫出現（みみ、ちょうしにのるな）；不推定已掌握。已收錄詞庫，尚未確認實際教授。",
+      "in_ja_word_bank": true
+    },
+    {
+      "kana": "くま",
+      "meaning_zh": "熊",
+      "status": "recommended_only",
+      "recommendation_dates": [
+        "2026-12-07"
+      ],
+      "confirmed_on": null,
+      "actually_taught_on": null,
+      "evidence": "2026-12-07 使用者提供韓文 바쁘다，依每日自動收錄規則查重選定 くま（熊）。く 有 2026-11-24 くつ 已教確認作為依據；ま 曾在 やま 出現，未確認已教，視作當日新假名。已收錄詞庫，尚未確認實際教授。",
+      "in_ja_word_bank": true
+    },
+    {
+      "kana": "くち",
+      "meaning_zh": "嘴巴、口",
+      "status": "recommended_only",
+      "recommendation_dates": [
+        "2026-12-08"
+      ],
+      "confirmed_on": null,
+      "actually_taught_on": null,
+      "evidence": "2026-12-08 使用者提供昨日與今日韓文並要求準備兩個日文詞。12/7 已有 くま，依本次明確要求另推薦 くち（口）及另一新詞；查重，く 來自已確認教過的 くつ，ち 尚未確認教過，作新假名；分開教，未推定實際教授日期。",
+      "in_ja_word_bank": true
+    },
+    {
+      "kana": "つめ",
+      "meaning_zh": "指甲、爪",
+      "status": "recommended_only",
+      "recommendation_dates": [
+        "2026-12-08"
+      ],
+      "confirmed_on": null,
+      "actually_taught_on": null,
+      "evidence": "2026-12-08 使用者提供昨日與今日韓文並要求準備兩個日文詞。12/7 已有 くま，依本次明確要求另推薦 つめ（爪）及另一新詞；查重，つ 來自已確認教過的 くつ，め 尚未確認教過，作新假名；分開教，未推定實際教授日期。",
       "in_ja_word_bank": true
     }
   ]
