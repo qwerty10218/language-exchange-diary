@@ -110,3 +110,7 @@
 - Run 47999466137 在 writing:blocks 偵測到韓文字塊 QA 報告過期。用既有產生器更新 data/hangul-block-qa.json，增加九個音節至 135/135 通過。
 - Node 22.23.5 執行 npm ci、npm run check 成功，559/559 測試通過，production build 成功。既有假名技術結果 129/132。
 - Next Handoff：修復留在 data/vocab-20261202-namu-ki 工作樹，基底 6ed9372。等 Gary 核准提交與推送，再以新遠端 CI 結果決定合併。
+
+### 2026-12-09｜執行 AI：ChatGPT｜每日單字 인간／くも
+- **變更範圍**：PR #7 已合併，依最新 main 建立新 Draft PR，新增韓文 `인간`（原始記音 `Yin gan`、原始釋義 `人类`）與日文 `くも（雲）`，同步教學排重紀錄，未標記已教。
+- **驗證與 Next Handoff**：已查重；`인` 尚缺字塊 QA，`간` 既有技術驗證通過。發布前須執行 `npm run writing:blocks -- --write` 並確認 `npm run check`。遠端操作，不接觸本機未提交修改，不合併、不部署。
