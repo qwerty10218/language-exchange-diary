@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "last_updated_on": "2026-12-08",
+  "last_updated_on": "2026-12-09",
   "scope": "使用者每日教朋友的日文單字；不是朋友所有已知日文的完整清單。",
   "status_definitions": {
     "friend_knows": "朋友已經學過，使用者明確轉述；不能因此推定是使用者教的。",
@@ -294,6 +294,18 @@
       "confirmed_on": null,
       "actually_taught_on": null,
       "evidence": "2026-12-08 使用者提供昨日與今日韓文並要求準備兩個日文詞。12/7 已有 くま，依本次明確要求另推薦 つめ（爪）及另一新詞；查重，つ 來自已確認教過的 くつ，め 尚未確認教過，作新假名；分開教，未推定實際教授日期。",
+      "in_ja_word_bank": true
+    },
+    {
+      "kana": "くも",
+      "meaning_zh": "雲、雲朵",
+      "status": "recommended_only",
+      "recommendation_dates": [
+        "2026-12-09"
+      ],
+      "confirmed_on": null,
+      "actually_taught_on": null,
+      "evidence": "2026-12-09 使用者提供韓文 인간 並要求今日單字，依每日自動收錄規則查重選定 くも（雲）。く 來自 2026-11-24 已確認教過的 くつ；も 尚無確認教學紀錄，視為新假名。已收錄詞庫，尚未確認實際教授。",
       "in_ja_word_bank": true
     }
   ]
