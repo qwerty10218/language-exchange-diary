@@ -1594,5 +1594,19 @@
     "notes": "2026-12-09 收錄。保留朋友原始記音 Yin gan；原始中文釋義：人类。漢字：人間。",
     "review_status": "needs_review",
     "audio": null
+  },
+  {
+    "id": "ko-nyuseu",
+    "language": "ko",
+    "kind": "word",
+    "text": "뉴스",
+    "meaning_zh": "新聞、新聞報導",
+    "reading": null,
+    "romaji": "nyuseu",
+    "personal_mnemonic": "new si",
+    "examples": [],
+    "notes": "2026-12-10 收錄。保留朋友原始記音 new si；原始中文釋義：新闻。源自英語 news。",
+    "review_status": "needs_review",
+    "audio": null
   }
 ]
