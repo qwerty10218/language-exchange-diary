@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "last_updated_on": "2026-12-09",
+  "last_updated_on": "2026-12-10",
   "scope": "使用者每日教朋友的日文單字；不是朋友所有已知日文的完整清單。",
   "status_definitions": {
     "friend_knows": "朋友已經學過，使用者明確轉述；不能因此推定是使用者教的。",
@@ -306,6 +306,18 @@
       "confirmed_on": null,
       "actually_taught_on": null,
       "evidence": "2026-12-09 使用者提供韓文 인간 並要求今日單字，依每日自動收錄規則查重選定 くも（雲）。く 來自 2026-11-24 已確認教過的 くつ；も 尚無確認教學紀錄，視為新假名。已收錄詞庫，尚未確認實際教授。",
+      "in_ja_word_bank": true
+    },
+    {
+      "kana": "くに",
+      "meaning_zh": "國家",
+      "status": "recommended_only",
+      "recommendation_dates": [
+        "2026-12-10"
+      ],
+      "confirmed_on": null,
+      "actually_taught_on": null,
+      "evidence": "2026-12-10 使用者提供韓文 뉴스，依每日自動收錄規則查重選定 くに（国），搭配新聞主題。く 來自已確認教過的 くつ；に 曾出現在 likely_taught 的 かに，但未有逐詞確認，視為新假名。已收錄詞庫，尚未確認實際教授。",
       "in_ja_word_bank": true
     }
   ]
