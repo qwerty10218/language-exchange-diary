@@ -4,17 +4,17 @@
   "scope": "使用者每日教朋友的日文單字；不是朋友所有已知日文的完整清單。",
   "status_definitions": {
     "friend_knows": "朋友已經學過，使用者明確轉述；不能因此推定是使用者教的。",
-    "taught_confirmed": "使用者明確表示實際教過；不能僅憑推薦或詞庫收錄推定。",
+    "taught_confirmed": "使用者逐詞確認已教，或依 2026-12-10 使用者明確表示每次都會教 AI 推薦詞並授權無例外時預設已教；區分證據來源，未知的實際教授日期記 null。",
     "reported_taught": "歷史筆記或對話摘要曾提及教過，但日期或直接確認仍不足。",
     "recommended_only": "曾推薦但未獲使用者確認已教。",
     "deferred": "提議過但因難度等原因延後，不視為已教。",
     "likely_taught": "使用者概括回憶：先前推薦的單字應該都有教過；屬概括性回憶而非逐詞確認，日期不可推定。"
   },
   "recommendation_policy": [
-    "使用者自 2026-12-04 起明確長期授權：當天只提供韓文且未提供日文時，自動查重、選定一個日文單字，直接連同韓文寫入 GitHub 日韓正式詞庫及日文教學記憶庫（累積 Draft PR），不用另問收錄確認；同一天追加韓文時沿用已安排日文，不重複新增，除非使用者指定。若使用者自行提供日文，依其選詞，不額外推薦。自動收錄不代表已教，合併及 Pages 部署仍依發布授權。",
+    "使用者自 2026-12-04 起明確長期授權：當天只提供韓文且未提供日文時，自動查重、選定一個日文單字，直接連同韓文寫入 GitHub 日韓正式詞庫及日文教學記憶庫（累積 Draft PR），不用另問收錄確認；同一天追加韓文時沿用已安排日文，不重複新增，除非使用者指定。若使用者自行提供日文，依其選詞，不額外推薦。自 2026-12-10 起，使用者明確表示每次都會教 AI 推薦的日文，並授權無特別說明時預設記為已教；有明確未教、延後、換詞等例外時依實際狀態記錄。合併及 Pages 部署仍依發布授權。",
     "推薦前同時檢查本檔的所有歷史詞（包含曾推薦、延後、朋友已知）與 data/ja.entries.json 的所有原文、reading；除非使用者明確想複習，均不重複推薦。",
     "優先兩個假名、生活常見且意義具體的名詞；每天最多引入一個新假名。『已學過的假名』必須有教學證據，否則稱『曾接觸的假名』。",
-    "只在使用者確認實際教過時改為 taught_confirmed；朋友說『學過』但沒說由誰教，應用 friend_knows。無法確定日期時記 null，不能猜日期。",
+    "使用者逐詞確認或依 2026-12-10 明確長期授權（AI 推薦且無未教、延後、換詞等例外）可記 taught_confirmed；證據須區分逐詞確認與使用者的常態授權，推薦日不等於精確實際教授日，未知日期記 null。使用者自行選詞僅表示打算教時不套用此 AI 推薦預設。朋友說學過但未說由誰教，仍記 friend_knows；已教不代表已精熟。",
     "當使用者表示先前推薦的應該都教過，可把 recommended_only 改為 likely_taught，但不能改為 taught_confirmed、不能推定教學日期；同樣排除新的推薦。",
     "推薦新字後要更新本檔推薦紀錄；使用者確認學過或要求修正時同樣更新，保留證據及 GitHub 版本紀錄。",
     "本檔及詞庫可能不包含朋友私下所學；無紀錄只代表『目前找不到證據』，不能保證從未學過。",
@@ -49,37 +49,37 @@
     {
       "kana": "かに",
       "meaning_zh": "螃蟹",
-      "status": "likely_taught",
+      "status": "taught_confirmed",
       "recommendation_dates": [
         "2026-11-14"
       ],
-      "confirmed_on": null,
+      "confirmed_on": "2026-12-10",
       "actually_taught_on": null,
-      "evidence": "11/14 推薦；後續收錄 GitHub 詞庫，但未明確確認朋友學過。 2026-11-23 使用者表示「推薦的我應該都教了」；視為可能已教，但未逐筆確認、未確認實際日期。",
+      "evidence": "11/14 推薦；後續收錄 GitHub 詞庫，但未明確確認朋友學過。 2026-11-23 使用者表示「推薦的我應該都教了」；視為可能已教，但未逐筆確認、未確認實際日期。 2026-12-10 使用者表示「我每次都會教」，並授權 AI 推薦詞無特別例外時記為已教；依此常態確認由 likely_taught 更新，非逐詞重新核實，不倒填實際教授日期。",
       "in_ja_word_bank": true
     },
     {
       "kana": "くさ",
       "meaning_zh": "草",
-      "status": "likely_taught",
+      "status": "taught_confirmed",
       "recommendation_dates": [
         "2026-11-15"
       ],
-      "confirmed_on": null,
+      "confirmed_on": "2026-12-10",
       "actually_taught_on": null,
-      "evidence": "11/15 推薦，尚無已教確認。 2026-11-23 使用者表示「推薦的我應該都教了」；視為可能已教，但未逐筆確認、未確認實際日期。",
+      "evidence": "11/15 推薦，尚無已教確認。 2026-11-23 使用者表示「推薦的我應該都教了」；視為可能已教，但未逐筆確認、未確認實際日期。 2026-12-10 使用者表示「我每次都會教」，並授權 AI 推薦詞無特別例外時記為已教；依此常態確認由 likely_taught 更新，非逐詞重新核實，不倒填實際教授日期。",
       "in_ja_word_bank": false
     },
     {
       "kana": "しらない",
       "meaning_zh": "不知道",
-      "status": "likely_taught",
+      "status": "taught_confirmed",
       "recommendation_dates": [
         "2026-11-16"
       ],
-      "confirmed_on": null,
+      "confirmed_on": "2026-12-10",
       "actually_taught_on": null,
-      "evidence": "11/16 推薦並納入詞庫，尚無已教確認。 2026-11-23 使用者表示「推薦的我應該都教了」；視為可能已教，但未逐筆確認、未確認實際日期。",
+      "evidence": "11/16 推薦並納入詞庫，尚無已教確認。 2026-11-23 使用者表示「推薦的我應該都教了」；視為可能已教，但未逐筆確認、未確認實際日期。 2026-12-10 使用者表示「我每次都會教」，並授權 AI 推薦詞無特別例外時記為已教；依此常態確認由 likely_taught 更新，非逐詞重新核實，不倒填實際教授日期。",
       "in_ja_word_bank": true
     },
     {
@@ -97,25 +97,25 @@
     {
       "kana": "かお",
       "meaning_zh": "臉",
-      "status": "likely_taught",
+      "status": "taught_confirmed",
       "recommendation_dates": [
         "2026-11-18"
       ],
-      "confirmed_on": null,
+      "confirmed_on": "2026-12-10",
       "actually_taught_on": null,
-      "evidence": "11/18 改為推薦；尚未確認實際教過。 2026-11-23 使用者表示「推薦的我應該都教了」；視為可能已教，但未逐筆確認、未確認實際日期。",
+      "evidence": "11/18 改為推薦；尚未確認實際教過。 2026-11-23 使用者表示「推薦的我應該都教了」；視為可能已教，但未逐筆確認、未確認實際日期。 2026-12-10 使用者表示「我每次都會教」，並授權 AI 推薦詞無特別例外時記為已教；依此常態確認由 likely_taught 更新，非逐詞重新核實，不倒填實際教授日期。",
       "in_ja_word_bank": false
     },
     {
       "kana": "そら",
       "meaning_zh": "天空",
-      "status": "likely_taught",
+      "status": "taught_confirmed",
       "recommendation_dates": [
         "2026-11-19"
       ],
-      "confirmed_on": null,
+      "confirmed_on": "2026-12-10",
       "actually_taught_on": null,
-      "evidence": "11/19 推薦；尚未確認實際教過。 2026-11-23 使用者表示「推薦的我應該都教了」；視為可能已教，但未逐筆確認、未確認實際日期。",
+      "evidence": "11/19 推薦；尚未確認實際教過。 2026-11-23 使用者表示「推薦的我應該都教了」；視為可能已教，但未逐筆確認、未確認實際日期。 2026-12-10 使用者表示「我每次都會教」，並授權 AI 推薦詞無特別例外時記為已教；依此常態確認由 likely_taught 更新，非逐詞重新核實，不倒填實際教授日期。",
       "in_ja_word_bank": false
     },
     {
@@ -133,37 +133,37 @@
     {
       "kana": "はな",
       "meaning_zh": "花",
-      "status": "likely_taught",
+      "status": "taught_confirmed",
       "recommendation_dates": [
         "2026-11-22"
       ],
-      "confirmed_on": null,
+      "confirmed_on": "2026-12-10",
       "actually_taught_on": null,
-      "evidence": "11/22 推薦，使用者曾詢問是否學過；目前未見實際教過確認。與韓文 하나 不是同一條詞。 2026-11-23 使用者表示「推薦的我應該都教了」；視為可能已教，但未逐筆確認、未確認實際日期。",
+      "evidence": "11/22 推薦，使用者曾詢問是否學過；目前未見實際教過確認。與韓文 하나 不是同一條詞。 2026-11-23 使用者表示「推薦的我應該都教了」；視為可能已教，但未逐筆確認、未確認實際日期。 2026-12-10 使用者表示「我每次都會教」，並授權 AI 推薦詞無特別例外時記為已教；依此常態確認由 likely_taught 更新，非逐詞重新核實，不倒填實際教授日期。",
       "in_ja_word_bank": false
     },
     {
       "kana": "いえ",
       "meaning_zh": "家、房子",
-      "status": "recommended_only",
+      "status": "taught_confirmed",
       "recommendation_dates": [
         "2026-11-23"
       ],
-      "confirmed_on": null,
+      "confirmed_on": "2026-12-10",
       "actually_taught_on": null,
-      "evidence": "2026-11-23 使用者詢問今天教什麼，依兩假名及最多一個新假名原則推薦「いえ」；尚未確認朋友實際學過。",
+      "evidence": "2026-11-23 使用者詢問今天教什麼，依兩假名及最多一個新假名原則推薦「いえ」；尚未確認朋友實際學過。 2026-12-10 使用者表示「我每次都會教」，並授權 AI 推薦詞無特別例外時記為已教；依此常態確認由 recommended_only 更新，非逐詞重新核實，不倒填實際教授日期。",
       "in_ja_word_bank": false
     },
     {
       "kana": "かめ",
       "meaning_zh": "烏龜",
-      "status": "recommended_only",
+      "status": "taught_confirmed",
       "recommendation_dates": [
         "2026-11-24"
       ],
-      "confirmed_on": null,
+      "confirmed_on": "2026-12-10",
       "actually_taught_on": null,
-      "evidence": "2026-11-24 每日推薦：複習 か，新增候選假名 め；已查詞庫及歷史紀錄無重複，尚未確認實際教過。",
+      "evidence": "2026-11-24 每日推薦：複習 か，新增候選假名 め；已查詞庫及歷史紀錄無重複，尚未確認實際教過。 2026-12-10 使用者表示「我每次都會教」，並授權 AI 推薦詞無特別例外時記為已教；依此常態確認由 recommended_only 更新，非逐詞重新核實，不倒填實際教授日期。",
       "in_ja_word_bank": false
     },
     {
@@ -181,49 +181,49 @@
     {
       "kana": "はし",
       "meaning_zh": "筷子",
-      "status": "likely_taught",
+      "status": "taught_confirmed",
       "recommendation_dates": [
         "2026-11-25"
       ],
-      "confirmed_on": null,
+      "confirmed_on": "2026-12-10",
       "actually_taught_on": null,
-      "evidence": "2026-11-25 推薦「はし（箸）」後，使用者要求與當日韓文 어렵다 一起補入詞庫；視為可能已教，尚未逐詞明確確認實際教學日期。",
+      "evidence": "2026-11-25 推薦「はし（箸）」後，使用者要求與當日韓文 어렵다 一起補入詞庫；視為可能已教，尚未逐詞明確確認實際教學日期。 2026-12-10 使用者表示「我每次都會教」，並授權 AI 推薦詞無特別例外時記為已教；依此常態確認由 likely_taught 更新，非逐詞重新核實，不倒填實際教授日期。",
       "in_ja_word_bank": true
     },
     {
       "kana": "つき",
       "meaning_zh": "月亮",
-      "status": "recommended_only",
+      "status": "taught_confirmed",
       "recommendation_dates": [
         "2026-11-27"
       ],
-      "confirmed_on": null,
+      "confirmed_on": "2026-12-10",
       "actually_taught_on": null,
-      "evidence": "2026-11-27 每日推薦「つき（月）」；複習已確認教過的 くつ 中的 つ，新增候選假名 き。詞庫與歷史查無重複；尚未確認實際教授。",
+      "evidence": "2026-11-27 每日推薦「つき（月）」；複習已確認教過的 くつ 中的 つ，新增候選假名 き。詞庫與歷史查無重複；尚未確認實際教授。 2026-12-10 使用者表示「我每次都會教」，並授權 AI 推薦詞無特別例外時記為已教；依此常態確認由 recommended_only 更新，非逐詞重新核實，不倒填實際教授日期。",
       "in_ja_word_bank": false
     },
     {
       "kana": "みみ",
       "meaning_zh": "耳朵",
-      "status": "likely_taught",
+      "status": "taught_confirmed",
       "recommendation_dates": [
         "2026-11-30"
       ],
-      "confirmed_on": null,
+      "confirmed_on": "2026-12-10",
       "actually_taught_on": null,
-      "evidence": "2026-11-30 每日推薦「みみ（耳）」，兩假名均為先前日文詞庫 みず 的 み，練習重複組合。已查現有詞庫及歷史紀錄無重複；尚未確認教過。 2026-11-30 使用者要求「順便みみ補一下」，視為可能已教並收錄詞庫，未明確確認實際教授日期。",
+      "evidence": "2026-11-30 每日推薦「みみ（耳）」，兩假名均為先前日文詞庫 みず 的 み，練習重複組合。已查現有詞庫及歷史紀錄無重複；尚未確認教過。 2026-11-30 使用者要求「順便みみ補一下」，視為可能已教並收錄詞庫，未明確確認實際教授日期。 2026-12-10 使用者表示「我每次都會教」，並授權 AI 推薦詞無特別例外時記為已教；依此常態確認由 likely_taught 更新，非逐詞重新核實，不倒填實際教授日期。",
       "in_ja_word_bank": true
     },
     {
       "kana": "やま",
       "meaning_zh": "山",
-      "status": "recommended_only",
+      "status": "taught_confirmed",
       "recommendation_dates": [
         "2026-12-01"
       ],
-      "confirmed_on": null,
+      "confirmed_on": "2026-12-10",
       "actually_taught_on": null,
-      "evidence": "2026-12-01 使用者提供韓文 배터리 並要求推薦當日日文、順便補上。推薦 やま（山），先收錄詞庫；未確認實際教學。已比對現有詞庫與教學紀錄無重複。",
+      "evidence": "2026-12-01 使用者提供韓文 배터리 並要求推薦當日日文、順便補上。推薦 やま（山），先收錄詞庫；未確認實際教學。已比對現有詞庫與教學紀錄無重複。 2026-12-10 使用者表示「我每次都會教」，並授權 AI 推薦詞無特別例外時記為已教；依此常態確認由 recommended_only 更新，非逐詞重新核實，不倒填實際教授日期。",
       "in_ja_word_bank": true
     },
     {
@@ -239,85 +239,85 @@
     {
       "kana": "ほし",
       "meaning_zh": "星星",
-      "status": "recommended_only",
+      "status": "taught_confirmed",
       "recommendation_dates": [
         "2026-12-04"
       ],
-      "confirmed_on": null,
+      "confirmed_on": "2026-12-10",
       "actually_taught_on": null,
-      "evidence": "2026-12-04 使用者提供韓文 소주、술，並明確授權日後只給韓文時自動準備每日一個日文單字且直接上傳詞庫；查重後推薦ほし（星），新增候選假名ほ，複習し。尚未確認實際教授。",
+      "evidence": "2026-12-04 使用者提供韓文 소주、술，並明確授權日後只給韓文時自動準備每日一個日文單字且直接上傳詞庫；查重後推薦ほし（星），新增候選假名ほ，複習し。尚未確認實際教授。 2026-12-10 使用者表示「我每次都會教」，並授權 AI 推薦詞無特別例外時記為已教；依此常態確認由 recommended_only 更新，非逐詞重新核實，不倒填實際教授日期。",
       "in_ja_word_bank": true
     },
     {
       "kana": "みち",
       "meaning_zh": "道路、路",
-      "status": "recommended_only",
+      "status": "taught_confirmed",
       "recommendation_dates": [
         "2026-12-05"
       ],
-      "confirmed_on": null,
+      "confirmed_on": "2026-12-10",
       "actually_taught_on": null,
-      "evidence": "2026-12-05 使用者提供韓文 버스，依每日自動收錄規則查重並選定 みち（道）。兩個假名均曾在詞庫出現（みみ、ちょうしにのるな）；不推定已掌握。已收錄詞庫，尚未確認實際教授。",
+      "evidence": "2026-12-05 使用者提供韓文 버스，依每日自動收錄規則查重並選定 みち（道）。兩個假名均曾在詞庫出現（みみ、ちょうしにのるな）；不推定已掌握。已收錄詞庫，尚未確認實際教授。 2026-12-10 使用者表示「我每次都會教」，並授權 AI 推薦詞無特別例外時記為已教；依此常態確認由 recommended_only 更新，非逐詞重新核實，不倒填實際教授日期。",
       "in_ja_word_bank": true
     },
     {
       "kana": "くま",
       "meaning_zh": "熊",
-      "status": "recommended_only",
+      "status": "taught_confirmed",
       "recommendation_dates": [
         "2026-12-07"
       ],
-      "confirmed_on": null,
+      "confirmed_on": "2026-12-10",
       "actually_taught_on": null,
-      "evidence": "2026-12-07 使用者提供韓文 바쁘다，依每日自動收錄規則查重選定 くま（熊）。く 有 2026-11-24 くつ 已教確認作為依據；ま 曾在 やま 出現，未確認已教，視作當日新假名。已收錄詞庫，尚未確認實際教授。",
+      "evidence": "2026-12-07 使用者提供韓文 바쁘다，依每日自動收錄規則查重選定 くま（熊）。く 有 2026-11-24 くつ 已教確認作為依據；ま 曾在 やま 出現，未確認已教，視作當日新假名。已收錄詞庫，尚未確認實際教授。 2026-12-10 使用者表示「我每次都會教」，並授權 AI 推薦詞無特別例外時記為已教；依此常態確認由 recommended_only 更新，非逐詞重新核實，不倒填實際教授日期。",
       "in_ja_word_bank": true
     },
     {
       "kana": "くち",
       "meaning_zh": "嘴巴、口",
-      "status": "recommended_only",
+      "status": "taught_confirmed",
       "recommendation_dates": [
         "2026-12-08"
       ],
-      "confirmed_on": null,
+      "confirmed_on": "2026-12-10",
       "actually_taught_on": null,
-      "evidence": "2026-12-08 使用者提供昨日與今日韓文並要求準備兩個日文詞。12/7 已有 くま，依本次明確要求另推薦 くち（口）及另一新詞；查重，く 來自已確認教過的 くつ，ち 尚未確認教過，作新假名；分開教，未推定實際教授日期。",
+      "evidence": "2026-12-08 使用者提供昨日與今日韓文並要求準備兩個日文詞。12/7 已有 くま，依本次明確要求另推薦 くち（口）及另一新詞；查重，く 來自已確認教過的 くつ，ち 尚未確認教過，作新假名；分開教，未推定實際教授日期。 2026-12-10 使用者表示「我每次都會教」，並授權 AI 推薦詞無特別例外時記為已教；依此常態確認由 recommended_only 更新，非逐詞重新核實，不倒填實際教授日期。",
       "in_ja_word_bank": true
     },
     {
       "kana": "つめ",
       "meaning_zh": "指甲、爪",
-      "status": "recommended_only",
+      "status": "taught_confirmed",
       "recommendation_dates": [
         "2026-12-08"
       ],
-      "confirmed_on": null,
+      "confirmed_on": "2026-12-10",
       "actually_taught_on": null,
-      "evidence": "2026-12-08 使用者提供昨日與今日韓文並要求準備兩個日文詞。12/7 已有 くま，依本次明確要求另推薦 つめ（爪）及另一新詞；查重，つ 來自已確認教過的 くつ，め 尚未確認教過，作新假名；分開教，未推定實際教授日期。",
+      "evidence": "2026-12-08 使用者提供昨日與今日韓文並要求準備兩個日文詞。12/7 已有 くま，依本次明確要求另推薦 つめ（爪）及另一新詞；查重，つ 來自已確認教過的 くつ，め 尚未確認教過，作新假名；分開教，未推定實際教授日期。 2026-12-10 使用者表示「我每次都會教」，並授權 AI 推薦詞無特別例外時記為已教；依此常態確認由 recommended_only 更新，非逐詞重新核實，不倒填實際教授日期。",
       "in_ja_word_bank": true
     },
     {
       "kana": "くも",
       "meaning_zh": "雲、雲朵",
-      "status": "recommended_only",
+      "status": "taught_confirmed",
       "recommendation_dates": [
         "2026-12-09"
       ],
-      "confirmed_on": null,
+      "confirmed_on": "2026-12-10",
       "actually_taught_on": null,
-      "evidence": "2026-12-09 使用者提供韓文 인간 並要求今日單字，依每日自動收錄規則查重選定 くも（雲）。く 來自 2026-11-24 已確認教過的 くつ；も 尚無確認教學紀錄，視為新假名。已收錄詞庫，尚未確認實際教授。",
+      "evidence": "2026-12-09 使用者提供韓文 인간 並要求今日單字，依每日自動收錄規則查重選定 くも（雲）。く 來自 2026-11-24 已確認教過的 くつ；も 尚無確認教學紀錄，視為新假名。已收錄詞庫，尚未確認實際教授。 2026-12-10 使用者表示「我每次都會教」，並授權 AI 推薦詞無特別例外時記為已教；依此常態確認由 recommended_only 更新，非逐詞重新核實，不倒填實際教授日期。",
       "in_ja_word_bank": true
     },
     {
       "kana": "くに",
       "meaning_zh": "國家",
-      "status": "recommended_only",
+      "status": "taught_confirmed",
       "recommendation_dates": [
         "2026-12-10"
       ],
-      "confirmed_on": null,
-      "actually_taught_on": null,
-      "evidence": "2026-12-10 使用者提供韓文 뉴스，依每日自動收錄規則查重選定 くに（国），搭配新聞主題。く 來自已確認教過的 くつ；に 曾出現在 likely_taught 的 かに，但未有逐詞確認，視為新假名。已收錄詞庫，尚未確認實際教授。",
+      "confirmed_on": "2026-12-10",
+      "actually_taught_on": "2026-12-10",
+      "evidence": "2026-12-10 使用者提供韓文 뉴스，依每日自動收錄規則查重選定 くに（国），搭配新聞主題。く 來自已確認教過的 くつ；に 曾出現在 likely_taught 的 かに，但未有逐詞確認，視為新假名。已收錄詞庫，尚未確認實際教授。 2026-12-10 使用者表示「我每次都會教」，並授權 AI 推薦詞無特別例外時記為已教；依此常態確認由 recommended_only 更新，非逐詞重新核實，不倒填實際教授日期。 今日詞依當日已教紀錄及使用者授權記錄。",
       "in_ja_word_bank": true
     }
   ]
