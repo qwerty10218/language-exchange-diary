@@ -684,5 +684,19 @@
     "notes": "漢字：雲。2026-12-09 每日推薦並依長期授權直接收錄。く 有已確認教過的 くつ 作為依據；も 未確認已教，視為新假名。與同音詞 蜘蛛（くも，蜘蛛）區分；尚未確認實際教過。",
     "review_status": "needs_review",
     "audio": null
+  },
+  {
+    "id": "ja-kuni",
+    "language": "ja",
+    "kind": "word",
+    "text": "くに",
+    "meaning_zh": "國家",
+    "reading": "くに",
+    "romaji": "kuni",
+    "personal_mnemonic": null,
+    "examples": [],
+    "notes": "漢字：国。2026-12-10 每日推薦並依長期授權直接收錄。く 有已確認教過的 くつ 作為依據；に 曾出現在可能已教的 かに，尚未逐詞確認，保守視為當日新假名。尚未確認實際教過。",
+    "review_status": "needs_review",
+    "audio": null
   }
 ]
