@@ -256,6 +256,18 @@
       }
     },
     {
+      "display": "뉴",
+      "technicalStatus": "passed",
+      "checks": {
+        "forward": true,
+        "reverse": true,
+        "short": true,
+        "cancel": true,
+        "bounds": true,
+        "order": true
+      }
+    },
+    {
       "display": "는",
       "technicalStatus": "passed",
       "checks": {
@@ -1193,6 +1205,18 @@
     },
     {
       "display": "이",
+      "technicalStatus": "passed",
+      "checks": {
+        "forward": true,
+        "reverse": true,
+        "short": true,
+        "cancel": true,
+        "bounds": true,
+        "order": true
+      }
+    },
+    {
+      "display": "인",
       "technicalStatus": "passed",
       "checks": {
         "forward": true,
