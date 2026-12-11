@@ -331,6 +331,56 @@
       "actually_taught_on": null,
       "evidence": "2026-12-11 使用者提供韓文 사용법 並要求拆分三筆；依每日自動收錄規則查重選定 あし（足），し 有はし、ほし已教紀錄，あ 作新假名。依 2026-12-10 使用者明確常態授權，無例外時記為已教，非逐詞另行確認；實際教授日期未另行核實。",
       "in_ja_word_bank": true
+    },
+    {
+      "kana": "おまえ",
+      "meaning_zh": "你、你小子（較粗魯或親暱的稱呼）",
+      "status": "recommended_only",
+      "recommendation_dates": [],
+      "confirmed_on": null,
+      "actually_taught_on": null,
+      "evidence": "2026-12-11 使用者提供粗口對照圖並要求補收及補充助詞 は 讀 wa、輸入 ha 規則；使用者指定教材，非 AI 每日推薦，未逐詞確認實際教過，先收錄並排重。",
+      "in_ja_word_bank": true
+    },
+    {
+      "kana": "おまえは",
+      "meaning_zh": "你啊、你這個人呢……",
+      "status": "recommended_only",
+      "recommendation_dates": [],
+      "confirmed_on": null,
+      "actually_taught_on": null,
+      "evidence": "2026-12-11 使用者提供粗口對照圖並要求補收及補充助詞 は 讀 wa、輸入 ha 規則；使用者指定教材，非 AI 每日推薦，未逐詞確認實際教過，先收錄並排重。",
+      "in_ja_word_bank": true
+    },
+    {
+      "kana": "てめえ",
+      "meaning_zh": "你這傢伙、你他媽的（強烈挑釁）",
+      "status": "recommended_only",
+      "recommendation_dates": [],
+      "confirmed_on": null,
+      "actually_taught_on": null,
+      "evidence": "2026-12-11 使用者提供粗口對照圖並要求補收及補充助詞 は 讀 wa、輸入 ha 規則；使用者指定教材，非 AI 每日推薦，未逐詞確認實際教過，先收錄並排重。",
+      "in_ja_word_bank": true
+    },
+    {
+      "kana": "くそやろう",
+      "meaning_zh": "混蛋、王八蛋（強烈侮辱）",
+      "status": "recommended_only",
+      "recommendation_dates": [],
+      "confirmed_on": null,
+      "actually_taught_on": null,
+      "evidence": "2026-12-11 使用者提供粗口對照圖並要求補收及補充助詞 は 讀 wa、輸入 ha 規則；使用者指定教材，非 AI 每日推薦，未逐詞確認實際教過，先收錄並排重。",
+      "in_ja_word_bank": true
+    },
+    {
+      "kana": "は",
+      "meaning_zh": "主題助詞（讀 wa，輸入 ha）",
+      "status": "recommended_only",
+      "recommendation_dates": [],
+      "confirmed_on": null,
+      "actually_taught_on": null,
+      "evidence": "2026-12-11 使用者提供粗口對照圖並要求補收及補充助詞 は 讀 wa、輸入 ha 規則；使用者指定教材，非 AI 每日推薦，未逐詞確認實際教過，先收錄並排重。",
+      "in_ja_word_bank": true
     }
   ]
 }
