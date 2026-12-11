@@ -1608,5 +1608,47 @@
     "notes": "2026-12-10 收錄。保留朋友原始記音 new si；原始中文釋義：新闻。源自英語 news。",
     "review_status": "needs_review",
     "audio": null
+  },
+  {
+    "id": "ko-sayongbeop",
+    "language": "ko",
+    "kind": "word",
+    "text": "사용법",
+    "meaning_zh": "使用方法、用法",
+    "reading": null,
+    "romaji": "sayongbeop",
+    "personal_mnemonic": null,
+    "examples": [],
+    "notes": "2026-12-11 使用者提供使用法並要求拆分成三筆。漢字：使用法。構詞：사용（使用）＋ 법（法、方法）。 未提供個人記音，留空。",
+    "review_status": "needs_review",
+    "audio": null
+  },
+  {
+    "id": "ko-sayong",
+    "language": "ko",
+    "kind": "word",
+    "text": "사용",
+    "meaning_zh": "使用",
+    "reading": null,
+    "romaji": "sayong",
+    "personal_mnemonic": null,
+    "examples": [],
+    "notes": "2026-12-11 使用者提供使用法並要求拆分成三筆。漢字：使用。動詞：사용하다（使用）。 未提供個人記音，留空。",
+    "review_status": "needs_review",
+    "audio": null
+  },
+  {
+    "id": "ko-beop",
+    "language": "ko",
+    "kind": "word",
+    "text": "법",
+    "meaning_zh": "法、法律；方法、方式",
+    "reading": null,
+    "romaji": "beop",
+    "personal_mnemonic": null,
+    "examples": [],
+    "notes": "2026-12-11 使用者提供使用法並要求拆分成三筆。漢字：法。在使用法等詞中表示方法。 未提供個人記音，留空。",
+    "review_status": "needs_review",
+    "audio": null
   }
 ]
