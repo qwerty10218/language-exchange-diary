@@ -1650,5 +1650,19 @@
     "notes": "2026-12-11 使用者提供使用法並要求拆分成三筆。漢字：法。在使用法等詞中表示方法。 未提供個人記音，留空。",
     "review_status": "needs_review",
     "audio": null
+  },
+  {
+    "id": "ko-assi",
+    "language": "ko",
+    "kind": "word",
+    "text": "아씨",
+    "meaning_zh": "啊靠、可惡、真是的（不滿或懊惱時的口語感嘆）",
+    "reading": null,
+    "romaji": "assi",
+    "personal_mnemonic": null,
+    "examples": [],
+    "notes": "2026-12-11 補收。使用者原始記錄：ic/아씨/ㅅ 아씨；指定以 아씨 為主。保留 ic、ㅅ 為原始聊天記法，不另建詞條，也不將 ㅅ 一概解釋為 아씨。此處指感嘆語 아 씨，而非同形的舊式稱謂。語氣可能粗魯，避免正式場合。未提供獨立個人記音，留空。當日不再新增日文。",
+    "review_status": "needs_review",
+    "audio": null
   }
 ]
