@@ -698,5 +698,19 @@
     "notes": "漢字：国。2026-12-10 每日推薦並依長期授權直接收錄。く 有已確認教過的 くつ 作為依據；に 曾出現在可能已教的 かに，尚未逐詞確認，保守視為當日新假名。尚未確認實際教過。 2026-12-10 更新：依使用者表示每次都會教 AI 推薦詞及常態授權，記為已教；歷史教授日期未逐詞核實（今日くに除外），以教學記憶庫最新狀態為準。",
     "review_status": "needs_review",
     "audio": null
+  },
+  {
+    "id": "ja-ashi",
+    "language": "ja",
+    "kind": "word",
+    "text": "あし",
+    "meaning_zh": "腳、腿",
+    "reading": "あし",
+    "romaji": "ashi",
+    "personal_mnemonic": null,
+    "examples": [],
+    "notes": "漢字：足（亦可寫作脚，依語境）。2026-12-11 每日推薦並直接收錄。し 有はし、ほし已教紀錄；あ 作新假名。依 2026-12-10 使用者常態授權記為已教；非逐詞另行確認。",
+    "review_status": "needs_review",
+    "audio": null
   }
 ]
