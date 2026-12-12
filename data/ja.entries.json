@@ -782,5 +782,19 @@
     "examples": [],
     "review_status": "needs_review",
     "audio": null
+  },
+  {
+    "id": "ja-uta",
+    "language": "ja",
+    "kind": "word",
+    "text": "うた",
+    "meaning_zh": "歌、歌曲",
+    "reading": "うた",
+    "romaji": "uta",
+    "personal_mnemonic": null,
+    "examples": [],
+    "notes": "漢字：歌。2026-12-12 每日推薦並直接收錄，搭配生日主題。う 有朋友已知的うし作依據；た 作新假名。依 2026-12-10 常態授權記為已教，非逐詞另行確認。",
+    "review_status": "needs_review",
+    "audio": null
   }
 ]
