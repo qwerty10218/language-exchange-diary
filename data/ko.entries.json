@@ -1678,5 +1678,19 @@
     "notes": "2026-12-12 收錄。漢字：生日（生＋日）。未提供個人記音，留空。",
     "review_status": "needs_review",
     "audio": null
+  },
+  {
+    "id": "ko-gut",
+    "language": "ko",
+    "kind": "word",
+    "text": "굿",
+    "meaning_zh": "讚、很好（非正式口語感嘆）",
+    "reading": null,
+    "romaji": "gut",
+    "personal_mnemonic": null,
+    "examples": [],
+    "notes": "2026-12-13 收錄。原始輸入：둣；使用者接著回覆 good，依英文含義理解為外來語 굿，保留原始輸入，不當作正字。韓國國立國語院確認 good 的適當韓文外來語寫法為 굿（https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=308196）。此處非同形的巫俗儀式名詞。未提供獨立個人記音，留空。",
+    "review_status": "needs_review",
+    "audio": null
   }
 ]
