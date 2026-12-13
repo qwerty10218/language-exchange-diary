@@ -397,13 +397,25 @@
     {
       "kana": "まめ",
       "meaning_zh": "豆、豆子",
+      "status": "deferred",
+      "recommendation_dates": [
+        "2026-12-13"
+      ],
+      "confirmed_on": null,
+      "actually_taught_on": null,
+      "evidence": "2026-12-13 使用者提供韓文並補充英文 good，依每日規則查重選定 まめ（豆）。ま、め 均有既往 taught_confirmed 詞條；依 12/10 使用者常態授權記為已教，非逐詞核實實際教授日期。 2026-12-13 使用者明確更正：豆子先不上，改マジ。取消先前常態預設的已教狀態，延後收錄；原推薦紀錄保留，日後不可視為已教或自動重複推薦。",
+      "in_ja_word_bank": false
+    },
+    {
+      "kana": "マジ",
+      "meaning_zh": "真的、認真；真的假的？",
       "status": "taught_confirmed",
       "recommendation_dates": [
         "2026-12-13"
       ],
       "confirmed_on": "2026-12-13",
       "actually_taught_on": null,
-      "evidence": "2026-12-13 使用者提供韓文並補充英文 good，依每日規則查重選定 まめ（豆）。ま、め 均有既往 taught_confirmed 詞條；依 12/10 使用者常態授權記為已教，非逐詞核實實際教授日期。",
+      "evidence": "2026-12-13 使用者從 AI 提供的短口語候選中選定 マジ 取代 まめ；朋友希望直接用於聊天，使用者決定先試片假名短口語。依 12/10 常態授權記為已教，非逐詞核實教授日期。",
       "in_ja_word_bank": true
     }
   ]
