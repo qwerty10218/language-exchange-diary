@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "last_updated_on": "2026-12-12",
+  "last_updated_on": "2026-12-13",
   "scope": "使用者每日教朋友的日文單字；不是朋友所有已知日文的完整清單。",
   "status_definitions": {
     "friend_knows": "朋友已經學過，使用者明確轉述；不能因此推定是使用者教的。",
@@ -392,6 +392,18 @@
       "confirmed_on": "2026-12-12",
       "actually_taught_on": null,
       "evidence": "2026-12-12 使用者提供韓文 생일 並要求記入日記；依每日規則查重選定 うた（歌），搭配生日主題。う 有 friend_knows 的うし紀錄；た 作新假名。依 12/10 使用者常態授權記為已教，非逐詞核實實際教授日期。",
+      "in_ja_word_bank": true
+    },
+    {
+      "kana": "まめ",
+      "meaning_zh": "豆、豆子",
+      "status": "taught_confirmed",
+      "recommendation_dates": [
+        "2026-12-13"
+      ],
+      "confirmed_on": "2026-12-13",
+      "actually_taught_on": null,
+      "evidence": "2026-12-13 使用者提供韓文並補充英文 good，依每日規則查重選定 まめ（豆）。ま、め 均有既往 taught_confirmed 詞條；依 12/10 使用者常態授權記為已教，非逐詞核實實際教授日期。",
       "in_ja_word_bank": true
     }
   ]
