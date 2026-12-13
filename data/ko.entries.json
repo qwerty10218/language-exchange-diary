@@ -1692,5 +1692,19 @@
     "notes": "2026-12-13 收錄。原始輸入：둣；使用者接著回覆 good，依英文含義理解為外來語 굿，保留原始輸入，不當作正字。韓國國立國語院確認 good 的適當韓文外來語寫法為 굿（https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=308196）。此處非同形的巫俗儀式名詞。未提供獨立個人記音，留空。",
     "review_status": "needs_review",
     "audio": null
+  },
+  {
+    "id": "ko-apeuda",
+    "language": "ko",
+    "kind": "word",
+    "text": "아프다",
+    "meaning_zh": "疼痛、痛；身體不舒服、生病",
+    "reading": null,
+    "romaji": "apeuda",
+    "personal_mnemonic": "a pu da",
+    "examples": [],
+    "notes": "2026-12-13 補收。保留朋友原始記音 a pu da；原始中文釋義：疼痛。形容詞，禮貌口語形式 아파요。使用者指定今日不再新增日文。",
+    "review_status": "needs_review",
+    "audio": null
   }
 ]
