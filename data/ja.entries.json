@@ -798,16 +798,16 @@
     "audio": null
   },
   {
-    "id": "ja-mame",
+    "id": "ja-maji",
     "language": "ja",
     "kind": "word",
-    "text": "まめ",
-    "meaning_zh": "豆、豆子",
-    "reading": "まめ",
-    "romaji": "mame",
+    "text": "マジ",
+    "meaning_zh": "真的、認真；真的假的？（マジ？）",
+    "reading": "マジ",
+    "romaji": "maji",
     "personal_mnemonic": null,
     "examples": [],
-    "notes": "漢字：豆。2026-12-13 每日推薦。ま（くま、やま）與 め（つめ、かめ）已有教學紀錄，無新增假名。依 2026-12-10 常態授權記為已教，非逐詞另行確認。",
+    "notes": "2026-12-13 使用者指定以 マジ 取代原每日推薦 まめ（豆）。朋友希望學習像 ナイス 一樣能直接用於聊天的短語，故試行片假名口語。マジ？表示驚訝、確認；マジで？（真的嗎？）、マジで（真的、認真地）。偏非正式，適合朋友間使用。依使用者選定及既有 AI 推薦常態授權記為已教，實際教授日期未另行核實。",
     "review_status": "needs_review",
     "audio": null
   }
