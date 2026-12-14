@@ -88,6 +88,18 @@
       }
     },
     {
+      "display": "굿",
+      "technicalStatus": "passed",
+      "checks": {
+        "forward": true,
+        "reverse": true,
+        "short": true,
+        "cancel": true,
+        "bounds": true,
+        "order": true
+      }
+    },
+    {
       "display": "궈",
       "technicalStatus": "passed",
       "checks": {
@@ -724,6 +736,18 @@
       }
     },
     {
+      "display": "법",
+      "technicalStatus": "passed",
+      "checks": {
+        "forward": true,
+        "reverse": true,
+        "short": true,
+        "cancel": true,
+        "bounds": true,
+        "order": true
+      }
+    },
+    {
       "display": "브",
       "technicalStatus": "passed",
       "checks": {
@@ -1097,6 +1121,18 @@
     },
     {
       "display": "요",
+      "technicalStatus": "passed",
+      "checks": {
+        "forward": true,
+        "reverse": true,
+        "short": true,
+        "cancel": true,
+        "bounds": true,
+        "order": true
+      }
+    },
+    {
+      "display": "용",
       "technicalStatus": "passed",
       "checks": {
         "forward": true,
@@ -1505,6 +1541,18 @@
     },
     {
       "display": "퓨",
+      "technicalStatus": "passed",
+      "checks": {
+        "forward": true,
+        "reverse": true,
+        "short": true,
+        "cancel": true,
+        "bounds": true,
+        "order": true
+      }
+    },
+    {
+      "display": "프",
       "technicalStatus": "passed",
       "checks": {
         "forward": true,
