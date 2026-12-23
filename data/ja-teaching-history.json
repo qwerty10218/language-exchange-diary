@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "last_updated_on": "2026-12-22",
+  "last_updated_on": "2026-12-23",
   "scope": "使用者每日教朋友的日文單字；不是朋友所有已知日文的完整清單。",
   "status_definitions": {
     "friend_knows": "朋友已經學過，使用者明確轉述；不能因此推定是使用者教的。",
@@ -572,6 +572,16 @@
       "confirmed_on": "2026-12-22",
       "actually_taught_on": "2026-12-22",
       "evidence": "2026-12-22 使用者明確提供今日日韓學習紀錄：餃子（ぎょうざ，gyōza／gyouza）；非 AI 每日推薦。",
+      "in_ja_word_bank": true
+    },
+    {
+      "kana": "すっきり",
+      "meaning_zh": "清爽、整潔俐落",
+      "status": "taught_confirmed",
+      "recommendation_dates": [],
+      "confirmed_on": "2026-12-23",
+      "actually_taught_on": "2026-12-23",
+      "evidence": "2026-12-23 使用者明確提供今日日韓學習紀錄：すっきり（sukkiri），例句 部屋がすっきりした。使用者指定詞，不額外推薦。",
       "in_ja_word_bank": true
     }
   ]
