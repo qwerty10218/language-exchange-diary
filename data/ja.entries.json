@@ -1006,5 +1006,25 @@
     "notes": "2026-12-22 使用者提供的今日學習紀錄；羅馬字 gyōza，日文輸入法 gyouza。ぎ＋小ょ為拗音，う表示長音。",
     "review_status": "needs_review",
     "audio": null
+  },
+  {
+    "id": "ja-sukkiri",
+    "language": "ja",
+    "kind": "word",
+    "text": "すっきり",
+    "meaning_zh": "清爽、整潔俐落",
+    "reading": "すっきり",
+    "romaji": "sukkiri",
+    "personal_mnemonic": null,
+    "examples": [
+      {
+        "text": "部屋がすっきりした。",
+        "reading": "へやがすっきりした。",
+        "meaning_zh": "房間變得整潔了。"
+      }
+    ],
+    "notes": "2026-12-23 使用者提供的今日學習紀錄，與韓文 깔끔하다 搭配；促音 っ，輸入 sukkiri。",
+    "review_status": "needs_review",
+    "audio": null
   }
 ]
