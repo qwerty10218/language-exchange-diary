@@ -64,6 +64,18 @@
       }
     },
     {
+      "display": "과",
+      "technicalStatus": "passed",
+      "checks": {
+        "forward": true,
+        "reverse": true,
+        "short": true,
+        "cancel": true,
+        "bounds": true,
+        "order": true
+      }
+    },
+    {
       "display": "괜",
       "technicalStatus": "passed",
       "checks": {
@@ -77,6 +89,18 @@
     },
     {
       "display": "구",
+      "technicalStatus": "passed",
+      "checks": {
+        "forward": true,
+        "reverse": true,
+        "short": true,
+        "cancel": true,
+        "bounds": true,
+        "order": true
+      }
+    },
+    {
+      "display": "국",
       "technicalStatus": "passed",
       "checks": {
         "forward": true,
@@ -160,7 +184,43 @@
       }
     },
     {
+      "display": "김",
+      "technicalStatus": "passed",
+      "checks": {
+        "forward": true,
+        "reverse": true,
+        "short": true,
+        "cancel": true,
+        "bounds": true,
+        "order": true
+      }
+    },
+    {
+      "display": "깔",
+      "technicalStatus": "passed",
+      "checks": {
+        "forward": true,
+        "reverse": true,
+        "short": true,
+        "cancel": true,
+        "bounds": true,
+        "order": true
+      }
+    },
+    {
       "display": "꽉",
+      "technicalStatus": "passed",
+      "checks": {
+        "forward": true,
+        "reverse": true,
+        "short": true,
+        "cancel": true,
+        "bounds": true,
+        "order": true
+      }
+    },
+    {
+      "display": "끔",
       "technicalStatus": "passed",
       "checks": {
         "forward": true,
@@ -425,6 +485,18 @@
     },
     {
       "display": "돼",
+      "technicalStatus": "passed",
+      "checks": {
+        "forward": true,
+        "reverse": true,
+        "short": true,
+        "cancel": true,
+        "bounds": true,
+        "order": true
+      }
+    },
+    {
+      "display": "드",
       "technicalStatus": "passed",
       "checks": {
         "forward": true,
@@ -1300,6 +1372,18 @@
       }
     },
     {
+      "display": "잠",
+      "technicalStatus": "passed",
+      "checks": {
+        "forward": true,
+        "reverse": true,
+        "short": true,
+        "cancel": true,
+        "bounds": true,
+        "order": true
+      }
+    },
+    {
       "display": "장",
       "technicalStatus": "passed",
       "checks": {
@@ -1361,6 +1445,18 @@
     },
     {
       "display": "지",
+      "technicalStatus": "passed",
+      "checks": {
+        "forward": true,
+        "reverse": true,
+        "short": true,
+        "cancel": true,
+        "bounds": true,
+        "order": true
+      }
+    },
+    {
+      "display": "진",
       "technicalStatus": "passed",
       "checks": {
         "forward": true,
@@ -1481,6 +1577,18 @@
     },
     {
       "display": "컴",
+      "technicalStatus": "passed",
+      "checks": {
+        "forward": true,
+        "reverse": true,
+        "short": true,
+        "cancel": true,
+        "bounds": true,
+        "order": true
+      }
+    },
+    {
+      "display": "크",
       "technicalStatus": "passed",
       "checks": {
         "forward": true,

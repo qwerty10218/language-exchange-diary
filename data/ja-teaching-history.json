@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "last_updated_on": "2026-12-13",
+  "last_updated_on": "2026-12-23",
   "scope": "使用者每日教朋友的日文單字；不是朋友所有已知日文的完整清單。",
   "status_definitions": {
     "friend_knows": "朋友已經學過，使用者明確轉述；不能因此推定是使用者教的。",
@@ -12,13 +12,14 @@
   },
   "recommendation_policy": [
     "使用者自 2026-12-04 起明確長期授權：當天只提供韓文且未提供日文時，自動查重、選定一個日文單字，直接連同韓文寫入 GitHub 日韓正式詞庫及日文教學記憶庫（累積 Draft PR），不用另問收錄確認；同一天追加韓文時沿用已安排日文，不重複新增，除非使用者指定。若使用者自行提供日文，依其選詞，不額外推薦。自 2026-12-10 起，使用者明確表示每次都會教 AI 推薦的日文，並授權無特別說明時預設記為已教；有明確未教、延後、換詞等例外時依實際狀態記錄。合併及 Pages 部署仍依發布授權。",
-    "推薦前同時檢查本檔的所有歷史詞（包含曾推薦、延後、朋友已知）與 data/ja.entries.json 的所有原文、reading；除非使用者明確想複習，均不重複推薦。",
-    "優先兩個假名、生活常見且意義具體的名詞；每天最多引入一個新假名。『已學過的假名』必須有教學證據，否則稱『曾接觸的假名』。",
+    "推薦前同時檢查本檔所有狀態（已教、曾推薦、延後、朋友已知等）與 data/ja.entries.json 所有原文、reading（含等價表記）；朋友另外稱已學或使用者指出重複的詞亦排除，並保留其證據。除非使用者明確要求複習，均不重複推薦。",
+    "自 2026-12-23 18:36–18:37 Gary 最新更正：在 Dot 收到韓文即接續原語言交換會話與既有 Draft PR #10（同一日文推薦，不另建會話、不自行合併部署），按朋友既有五十音進度選擇一個全新日文，不必與韓文含義或主題相關。每日首選兩假名的實用生活名詞，也接受三拍常用口語；最多引入一個目前無教授證據的新假名，優先輪替尚無接觸／教授證據的五十音，避免一次太多濁音、促音、拗音。優先補五十音缺口，穿插兩三拍熟悉假名及日常口語，基礎穩定再教變化音。已教或曾接觸不等於精熟；僅詞庫出現不等於有教授證據。提供假名拆解、逐字羅馬輸入、整詞輸入、中文義，可附短例句。",
     "使用者逐詞確認或依 2026-12-10 明確長期授權（AI 推薦且無未教、延後、換詞等例外）可記 taught_confirmed；證據須區分逐詞確認與使用者的常態授權，推薦日不等於精確實際教授日，未知日期記 null。使用者自行選詞僅表示打算教時不套用此 AI 推薦預設。朋友說學過但未說由誰教，仍記 friend_knows；已教不代表已精熟。",
     "當使用者表示先前推薦的應該都教過，可把 recommended_only 改為 likely_taught，但不能改為 taught_confirmed、不能推定教學日期；同樣排除新的推薦。",
     "推薦新字後要更新本檔推薦紀錄；使用者確認學過或要求修正時同樣更新，保留證據及 GitHub 版本紀錄。",
     "本檔及詞庫可能不包含朋友私下所學；無紀錄只代表『目前找不到證據』，不能保證從未學過。",
-    "日文與韓文記錄嚴格分開；例如日文 はな（花）與韓文 하나（一）不能混算。"
+    "日文與韓文記錄嚴格分開；例如日文 はな（花）與韓文 하나（一）不能混算。",
+    "收錄以當日唯一有效日文為準；同日追加韓文沿用當日日文，拒絕／換詞按例外撤回誤收的當日 active 詞彙但保存排重紀錄與 Git 版本；指定且已收錄者不重複計數、不另推。讀回遠端草稿核對資料、教學歷史及必要規則；不假設 Dot 跨會話路由已經驗證。"
   ],
   "entries": [
     {
@@ -416,6 +417,198 @@
       "confirmed_on": "2026-12-13",
       "actually_taught_on": null,
       "evidence": "2026-12-13 使用者從 AI 提供的短口語候選中選定 マジ 取代 まめ；朋友希望直接用於聊天，使用者決定先試片假名短口語。依 12/10 常態授權記為已教，非逐詞核實教授日期。",
+      "in_ja_word_bank": true
+    },
+    {
+      "kana": "なんで",
+      "meaning_zh": "為什麼、怎麼會",
+      "status": "taught_confirmed",
+      "recommendation_dates": [
+        "2026-12-14"
+      ],
+      "confirmed_on": "2026-12-14",
+      "actually_taught_on": null,
+      "evidence": "2026-12-14 口語常見；比較 どうして、なぜ。也可依上下文表示用什麼方式。依 12/10 常態授權記為已教，未逐詞核實實際教授日期。",
+      "in_ja_word_bank": true
+    },
+    {
+      "kana": "どうして",
+      "meaning_zh": "為什麼、怎麼會",
+      "status": "recommended_only",
+      "recommendation_dates": [
+        "2026-12-14"
+      ],
+      "confirmed_on": null,
+      "actually_taught_on": null,
+      "evidence": "2026-12-14 常見疑問語；輸入 doushite。與 なんで、なぜ 比較。作為用法比較及延伸語彙，未逐詞確認教授。",
+      "in_ja_word_bank": true
+    },
+    {
+      "kana": "なぜ",
+      "meaning_zh": "為什麼、何故",
+      "status": "recommended_only",
+      "recommendation_dates": [
+        "2026-12-14"
+      ],
+      "confirmed_on": null,
+      "actually_taught_on": null,
+      "evidence": "2026-12-14 也用於口語，語感通常較正式或帶思考意味；與 なんで 比較。作為用法比較及延伸語彙，未逐詞確認教授。",
+      "in_ja_word_bank": true
+    },
+    {
+      "kana": "なんでだよ",
+      "meaning_zh": "為什麼啊、搞什麼啊",
+      "status": "recommended_only",
+      "recommendation_dates": [
+        "2026-12-14"
+      ],
+      "confirmed_on": null,
+      "actually_taught_on": null,
+      "evidence": "2026-12-14 較強烈的非正式語氣。作為用法比較及延伸語彙，未逐詞確認教授。",
+      "in_ja_word_bank": true
+    },
+    {
+      "kana": "なんでやねん",
+      "meaning_zh": "為什麼啦、搞什麼啊",
+      "status": "recommended_only",
+      "recommendation_dates": [
+        "2026-12-14"
+      ],
+      "confirmed_on": null,
+      "actually_taught_on": null,
+      "evidence": "2026-12-14 關西方言，常用於吐槽。作為用法比較及延伸語彙，未逐詞確認教授。",
+      "in_ja_word_bank": true
+    },
+    {
+      "kana": "だって",
+      "meaning_zh": "因為嘛、可是",
+      "status": "taught_confirmed",
+      "recommendation_dates": [
+        "2026-12-15"
+      ],
+      "confirmed_on": "2026-12-15",
+      "actually_taught_on": null,
+      "evidence": "2026-12-15 口語中常用來辯解；促音 っ 使 t 重複，輸入 datte；也能用 xtu 單獨輸入小っ。依 12/10 常態授權記為已教，未逐詞核實實際教授日期。",
+      "in_ja_word_bank": true
+    },
+    {
+      "kana": "シャワー",
+      "meaning_zh": "淋浴",
+      "status": "recommended_only",
+      "recommendation_dates": [],
+      "confirmed_on": null,
+      "actually_taught_on": null,
+      "evidence": "2026-12-16 シ＋小ャ＝シャ；長音符號 ー，輸入 shawa-；シャワーを浴びる 表示淋浴。使用者提供單字對照，未逐詞確認教授。",
+      "in_ja_word_bank": true
+    },
+    {
+      "kana": "ちょっと",
+      "meaning_zh": "稍微、一點；等一下",
+      "status": "taught_confirmed",
+      "recommendation_dates": [
+        "2026-12-17"
+      ],
+      "confirmed_on": "2026-12-17",
+      "actually_taught_on": null,
+      "evidence": "2026-12-17 小ょ為拗音，小っ為促音，輸入 chotto。依 12/10 常態授權記為已教，未逐詞核實實際教授日期。",
+      "in_ja_word_bank": true
+    },
+    {
+      "kana": "しゃしん",
+      "meaning_zh": "相片、照片",
+      "status": "recommended_only",
+      "recommendation_dates": [],
+      "confirmed_on": null,
+      "actually_taught_on": null,
+      "evidence": "2026-12-18 原輸入 syasin 亦可作日文輸入法拼法。使用者提供單字對照，未逐詞確認教授。",
+      "in_ja_word_bank": true
+    },
+    {
+      "kana": "くすり",
+      "meaning_zh": "藥、藥物",
+      "status": "taught_confirmed",
+      "recommendation_dates": [],
+      "confirmed_on": "2026-12-19",
+      "actually_taught_on": "2026-12-19",
+      "evidence": "2026-12-19 聊天截圖中使用者明確教授くすり（藥）。聊天截圖明確顯示教授。",
+      "in_ja_word_bank": true
+    },
+    {
+      "kana": "くすりや",
+      "meaning_zh": "藥店、藥局",
+      "status": "taught_confirmed",
+      "recommendation_dates": [],
+      "confirmed_on": "2026-12-19",
+      "actually_taught_on": "2026-12-19",
+      "evidence": "2026-12-19 聊天截圖中使用者教授添加屋（や）指商店；亦可說薬局（やっきょく）。聊天截圖明確顯示教授。",
+      "in_ja_word_bank": true
+    },
+    {
+      "kana": "ドラマ",
+      "meaning_zh": "電視劇",
+      "status": "taught_confirmed",
+      "recommendation_dates": [
+        "2026-12-20"
+      ],
+      "confirmed_on": "2026-12-20",
+      "actually_taught_on": null,
+      "evidence": "2026-12-20 搭配韓文 드라마。依 12/10 常態授權記為已教，未逐詞核實實際教授日期。",
+      "in_ja_word_bank": true
+    },
+    {
+      "kana": "クリスマス",
+      "meaning_zh": "聖誕節",
+      "status": "recommended_only",
+      "recommendation_dates": [],
+      "confirmed_on": null,
+      "actually_taught_on": null,
+      "evidence": "2026-12-21 使用者提供日韓對照；英文 Christmas 的外來語。使用者提供單字對照，未逐詞確認教授。",
+      "in_ja_word_bank": true
+    },
+    {
+      "kana": "ぎょうざ",
+      "meaning_zh": "餃子",
+      "status": "taught_confirmed",
+      "recommendation_dates": [],
+      "confirmed_on": "2026-12-22",
+      "actually_taught_on": "2026-12-22",
+      "evidence": "2026-12-22 使用者明確提供今日日韓學習紀錄：餃子（ぎょうざ，gyōza／gyouza）；非 AI 每日推薦。",
+      "in_ja_word_bank": true
+    },
+    {
+      "kana": "すっきり",
+      "meaning_zh": "清爽、整潔俐落",
+      "status": "deferred",
+      "recommendation_dates": [
+        "2026-12-23"
+      ],
+      "confirmed_on": null,
+      "actually_taught_on": null,
+      "evidence": "2026-12-23 AI 曾推薦 すっきり（sukkiri，清爽、整潔俐落），附例句 部屋がすっきりした。先前誤將其記為使用者指定且已教，Gary 18:36–18:37 明確拒絕並要求更正，撤回今日誤收的詞庫項與已教日期。保留曾推薦及拒絕紀錄供排重，非今日已教。",
+      "in_ja_word_bank": false
+    },
+    {
+      "kana": "ほんと？",
+      "meaning_zh": "真的嗎？",
+      "status": "recommended_only",
+      "recommendation_dates": [
+        "2026-12-23"
+      ],
+      "confirmed_on": null,
+      "actually_taught_on": null,
+      "evidence": "2026-12-23 AI 曾提出口語候選 ほんと？；Gary 18:36–18:37 明確表示重複，依使用者報告排除後續新詞推薦，不推定今日已教或早先精確教授日期。",
+      "in_ja_word_bank": false
+    },
+    {
+      "kana": "みせ",
+      "meaning_zh": "店、商店",
+      "status": "taught_confirmed",
+      "recommendation_dates": [
+        "2026-12-23"
+      ],
+      "confirmed_on": "2026-12-23",
+      "actually_taught_on": null,
+      "evidence": "2026-12-23 AI 推薦 店（みせ／mise）為當日唯一替代詞，Gary 指示收錄。兩拍；み（mi）已具 みみ、みち 的教學證據；せ（se）在現有詞庫 すみません、すいません 出現，但教學歷史未找到教授證據，本次作新接觸。依 2026-12-10 常態授權預設已教；Gary 未逐詞確認教過，實際教授日期未核實，留 null。",
       "in_ja_word_bank": true
     }
   ]
