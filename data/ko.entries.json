@@ -1832,5 +1832,19 @@
     "notes": "2026-12-23 學習紀錄；朋友原始記音 Gaer gem ha da，原釋義：乾淨、整潔俐落。",
     "review_status": "needs_review",
     "audio": null
+  },
+  {
+    "id": "ko-daneo",
+    "language": "ko",
+    "kind": "word",
+    "text": "단어",
+    "meaning_zh": "單字、詞彙",
+    "reading": null,
+    "romaji": "daneo",
+    "personal_mnemonic": "Danou",
+    "examples": [],
+    "notes": "2026-12-24 朋友提供，保留原始記音 Danou；標準羅馬字 daneo。",
+    "review_status": "needs_review",
+    "audio": null
   }
 ]

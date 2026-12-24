@@ -1020,5 +1020,19 @@
     "notes": "2026-12-23 Gary 更正當日推薦：以 AI 推薦的 みせ 替代原先拒絕的 すっきり。み＝mi（みみ、みち 具既有教學證據）；せ＝se（在既有詞庫 すみません、すいません 出現，但未找到教學歷史教授證據，本次作新接觸假名）。二拍，輸入 mise。依 12/10 常態授權預設已教，實際教學日未核實。",
     "review_status": "needs_review",
     "audio": null
+  },
+  {
+    "id": "ja-fuku",
+    "language": "ja",
+    "kind": "word",
+    "text": "服",
+    "meaning_zh": "衣服",
+    "reading": "ふく",
+    "romaji": "fuku",
+    "personal_mnemonic": null,
+    "examples": [],
+    "notes": "2026-12-24 Gary 明確確認已將今日推薦詞交給朋友。ふ＝fu（教學紀錄尚無教授證據，作新接觸）、く＝ku（くつ、くま 等有教學證據）。兩拍，輸入 fuku。",
+    "review_status": "needs_review",
+    "audio": null
   }
 ]

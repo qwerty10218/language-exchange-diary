@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "last_updated_on": "2026-12-23",
+  "last_updated_on": "2026-12-24",
   "scope": "使用者每日教朋友的日文單字；不是朋友所有已知日文的完整清單。",
   "status_definitions": {
     "friend_knows": "朋友已經學過，使用者明確轉述；不能因此推定是使用者教的。",
@@ -609,6 +609,18 @@
       "confirmed_on": "2026-12-23",
       "actually_taught_on": null,
       "evidence": "2026-12-23 AI 推薦 店（みせ／mise）為當日唯一替代詞，Gary 指示收錄。兩拍；み（mi）已具 みみ、みち 的教學證據；せ（se）在現有詞庫 すみません、すいません 出現，但教學歷史未找到教授證據，本次作新接觸。依 2026-12-10 常態授權預設已教；Gary 未逐詞確認教過，實際教授日期未核實，留 null。",
+      "in_ja_word_bank": true
+    },
+    {
+      "kana": "ふく",
+      "meaning_zh": "衣服",
+      "status": "taught_confirmed",
+      "recommendation_dates": [
+        "2026-12-24"
+      ],
+      "confirmed_on": "2026-12-24",
+      "actually_taught_on": "2026-12-24",
+      "evidence": "2026-12-24 Gary 通話明確確認已把 AI 推薦單字 服（ふく）給朋友；ふ 為新接觸，く 具既有教學證據。",
       "in_ja_word_bank": true
     }
   ]
