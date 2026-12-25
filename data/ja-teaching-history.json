@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "last_updated_on": "2026-12-24",
+  "last_updated_on": "2026-12-26",
   "scope": "使用者每日教朋友的日文單字；不是朋友所有已知日文的完整清單。",
   "status_definitions": {
     "friend_knows": "朋友已經學過，使用者明確轉述；不能因此推定是使用者教的。",
@@ -621,6 +621,16 @@
       "confirmed_on": "2026-12-24",
       "actually_taught_on": "2026-12-24",
       "evidence": "2026-12-24 Gary 通話明確確認已把 AI 推薦單字 服（ふく）給朋友；ふ 為新接觸，く 具既有教學證據。",
+      "in_ja_word_bank": true
+    },
+    {
+      "kana": "ケーキ",
+      "meaning_zh": "蛋糕",
+      "status": "recommended_only",
+      "recommendation_dates": [],
+      "confirmed_on": null,
+      "actually_taught_on": null,
+      "evidence": "2026-12-26 使用者直接提供 케이크／ケーキ 日韓詞彙對照，非 AI 推薦；收錄與排重，未逐詞確認實際教授。",
       "in_ja_word_bank": true
     }
   ]
