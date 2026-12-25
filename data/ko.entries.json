@@ -1846,5 +1846,19 @@
     "notes": "2026-12-24 朋友提供，保留原始記音 Danou；標準羅馬字 daneo。",
     "review_status": "needs_review",
     "audio": null
+  },
+  {
+    "id": "ko-keikeu",
+    "language": "ko",
+    "kind": "word",
+    "text": "케이크",
+    "meaning_zh": "蛋糕",
+    "reading": null,
+    "romaji": "keikeu",
+    "personal_mnemonic": "Kei yi ke",
+    "examples": [],
+    "notes": "2026-12-26 使用者提供日韓詞彙；朋友原始記音 Kei yi ke，原釋義 Cake。",
+    "review_status": "needs_review",
+    "audio": null
   }
 ]
