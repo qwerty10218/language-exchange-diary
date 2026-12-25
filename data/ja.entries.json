@@ -1034,5 +1034,19 @@
     "notes": "2026-12-24 Gary 明確確認已將今日推薦詞交給朋友。ふ＝fu（教學紀錄尚無教授證據，作新接觸）、く＝ku（くつ、くま 等有教學證據）。兩拍，輸入 fuku。",
     "review_status": "needs_review",
     "audio": null
+  },
+  {
+    "id": "ja-keeki",
+    "language": "ja",
+    "kind": "word",
+    "text": "ケーキ",
+    "meaning_zh": "蛋糕",
+    "reading": "ケーキ",
+    "romaji": "kēki",
+    "personal_mnemonic": null,
+    "examples": [],
+    "notes": "2026-12-26 使用者提供日韓對照；英文 cake 的外來語，ケ＋長音符號ー＋キ，輸入 ke-ki。未逐詞確認實際教授。",
+    "review_status": "needs_review",
+    "audio": null
   }
 ]
