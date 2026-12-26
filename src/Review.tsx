@@ -29,7 +29,7 @@ export default function Review({ entries, language, progress, onAnswer, onBrowse
   if (index >= queue.length) return <section className="review-finished notebook-panel" aria-live="polite">
     <div className="finish-mark" aria-hidden="true">✓</div><p className="section-kicker">A LITTLE MORE FAMILIAR</p><h2>{t("這一輪，先到這裡。")}</h2>
     <p>{t("複習了 ")}{queue.length}{t(" 筆：記得 ")}{remembered}{t(" 筆，再練習 ")}{queue.length - remembered}{t(" 筆。")}</p>
-    <p className="muted">{t("這份練習紀錄只屬於目前裝置，不會影響朋友的進度。")}</p>
+    <p className="muted">{t("翻卡標記會在你連結的裝置間同步。")}</p>
     <div className="review-actions"><button className="primary-button" onClick={start}>{t("再練一輪")}</button><button onClick={() => dispatch({type:'setup'})}>{t("重新選題數")}</button><button className="text-button" onClick={onBrowse}>{t("回到詞庫")}</button></div>
   </section>;
   const entry = queue[index];
@@ -47,6 +47,6 @@ export default function Review({ entries, language, progress, onAnswer, onBrowse
         <div className="review-actions"><button onClick={() => answer('forgotten')}>{t("忘記了，再練習")}</button><button className="primary-button" onClick={() => answer('remembered')}>{t("記得")}</button></div>
       </div>}
     </div>
-    <p className="device-note">{t("只記錄在這台裝置 · 清除瀏覽器資料後會消失")}</p>
+    <p className="device-note">{t("這一輪可在目前裝置練習。")}</p>
   </section>;
 }
