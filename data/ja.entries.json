@@ -1048,5 +1048,19 @@
     "notes": "2026-12-26 使用者提供日韓對照；英文 cake 的外來語，ケ＋長音符號ー＋キ，輸入 ke-ki。未逐詞確認實際教授。",
     "review_status": "needs_review",
     "audio": null
+  },
+  {
+    "id": "ja-miru",
+    "language": "ja",
+    "kind": "word",
+    "text": "見る",
+    "meaning_zh": "看、觀看",
+    "reading": "みる",
+    "romaji": "miru",
+    "personal_mnemonic": null,
+    "examples": [],
+    "notes": "2026-12-26 Gary 指定。み＝mi、る＝ru，輸入 miru。實際教授日期未確認。",
+    "review_status": "needs_review",
+    "audio": null
   }
 ]

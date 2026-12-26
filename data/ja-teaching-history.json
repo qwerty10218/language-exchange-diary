@@ -632,6 +632,16 @@
       "actually_taught_on": null,
       "evidence": "2026-12-26 使用者直接提供 케이크／ケーキ 日韓詞彙對照，非 AI 推薦；收錄與排重，未逐詞確認實際教授。",
       "in_ja_word_bank": true
+    },
+    {
+      "kana": "みる",
+      "meaning_zh": "看、觀看",
+      "status": "recommended_only",
+      "recommendation_dates": [],
+      "confirmed_on": null,
+      "actually_taught_on": null,
+      "evidence": "2026-12-26 Gary 指定 見る（みる／miru），收錄與排重，實際教授未確認。",
+      "in_ja_word_bank": true
     }
   ]
 }

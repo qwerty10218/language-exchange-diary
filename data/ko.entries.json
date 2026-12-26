@@ -1860,5 +1860,19 @@
     "notes": "2026-12-26 使用者提供日韓詞彙；朋友原始記音 Kei yi ke，原釋義 Cake。",
     "review_status": "needs_review",
     "audio": null
+  },
+  {
+    "id": "ko-injeong",
+    "language": "ko",
+    "kind": "word",
+    "text": "인정",
+    "meaning_zh": "認可、承認",
+    "reading": null,
+    "romaji": "injeong",
+    "personal_mnemonic": "Yin jeong",
+    "examples": [],
+    "notes": "2026-12-26 Gary 提供。原記音 Yin jeong，原中文「认证」。인정（認定）意為認可或承認；인증（認證）意為認證或證明。",
+    "review_status": "needs_review",
+    "audio": null
   }
 ]

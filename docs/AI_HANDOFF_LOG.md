@@ -176,3 +176,8 @@
 ### 2026-12-26｜ChatGPT｜每日詞彙 케이크／ケーキ
 - 既有 Draft PR #11 各新增一筆，保存朋友原始記音 Kei yi ke、原釋義 Cake、標準羅馬字 keikeu；日文 ケーキ（kēki／ke-ki）由使用者指定，不另推薦，未逐詞確認教授。查重通過，累計韓文 133、日文 75。
 - **Next Handoff**：新增 케 字塊 QA，連同先前 단 待以原生成器更新、完整 npm run check 後方可依授權發布；僅遠端草稿，不合併、不部署，未接觸本機變更。
+
+### 2026-12-26｜Codex｜每日詞彙 인정／見る
+- Gary 指定日文 見る（みる／miru，看、觀看）與韓文 인정（injeong，認可、承認）。原記音 Yin jeong 和原中文「认证」照錄，另說明與 인증 的區別。查重後共韓文 134、日文 76。
+- 詞義依[國際交流基金](https://yg.jpf.go.jp/wp-content/uploads/2021/06/wordlist_X.pdf#page=29)及[韓國國立國語院](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=25100)核對。
+- **Next Handoff**：核對字塊 QA、CI 與 Pages 版本。手寫與練習功能須先確認原候選與原執行對話。
