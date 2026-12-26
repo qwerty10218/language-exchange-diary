@@ -123,6 +123,6 @@ export default function Quiz({active,entries,language,records,preferredId,onGrad
     <details className="study-records"><summary>{t("查看每個單字的學習紀錄")}</summary><p>{t("新詞 ")}{stats.new}{t(" · 練習中 ")}{stats.practicing}{t("；間隔 1、3、7、14、30 天。舊翻卡記錄保留，不視為拼字答對。")}</p><ul>{entries.map(entry=>{const r=records[entry.id];return <li key={entry.id}><strong lang={language}>{entry.text}</strong><span>{t(stateLabels[learningState(r) as keyof typeof stateLabels])}{t(" · 對 ")}{r?.correct??0}{t("／錯 ")}{r?.wrong??0}{t("／連對 ")}{r?.streak??0}</span><small>{t("最近：")}{r?.lastPracticed?new Date(r.lastPracticed).toLocaleString('zh-TW'):t('尚未測驗')}{t(" · 下次：")}{r?.nextReview===0?t('待複習'):r?.nextReview!=null?new Date(r.nextReview).toLocaleString('zh-TW'):t('尚未安排')}</small></li>})}</ul></details>
     {!!errors.length&&<details className="study-records"><summary>{t("韓文拼字待加強")}</summary><p>{t("依實際拼錯的音節與字母統計。")}</p><ul>{errors.map(([glyph,count])=><li key={glyph}><strong lang="ko">{glyph}</strong><span>{t`拼錯 ${count} 次`}</span></li>)}</ul></details>}
     {excluded.length>0&&<details className="study-records"><summary>{excluded.length}{t(" 個詞暫不出題")}</summary><ul>{excluded.map(item=><li key={item.id}>{entries.find(e=>e.id===item.id)?.text}：{t(item.reason)}</li>)}</ul></details>}
-    <p className="device-note">{t("學習紀錄只存於這台裝置；查表不計分。切換頁面或重新整理可續練未完成的題組。")}</p>
+    <p className="device-note">{t("查表不計分。切換頁面或重新整理可在同一裝置續練。已連結的裝置會同步測驗成績。")}</p>
   </section>;
 }

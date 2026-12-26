@@ -1,0 +1,14 @@
+{
+  "name": "diary-progress-sync",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": {"enabled": false},
+  "vars": {"ALLOWED_ORIGINS": "https://qwerty10218.github.io"},
+  "d1_databases": [{
+    "binding": "PROGRESS",
+    "database_name": "diary-progress-sync",
+    "database_id": "1dd48668-50a4-4e4e-b3f9-4e6947e27109"
+  }]
+}

@@ -8,6 +8,7 @@ import Alphabet from './Alphabet';
 import Quiz from './Quiz';
 import DailyChallenge from './DailyChallenge';
 import ThemeControl from './ThemeControl';
+import {ProgressSyncSettings,useProgressSync} from './ProgressSync';
 import PwaBanner from './PwaBanner';
 import SpeechButton,{AutoSpeechContext,SpeechAvailability} from './SpeechButton';
 import {entrySpeechText,speechPlayer} from './speech.mjs';
@@ -16,7 +17,7 @@ import {sortAndFilterWords} from './word-sort.mjs';
 import {filterByLetter} from './word-letter-filter.mjs';
 import LetterFilter from './LetterFilter';
 
-import { gradeWord, learningState, loadLearning, saveLearning } from './quiz-model.mjs';
+import { gradeWord, hangulMistakes, learningState, loadLearning, saveLearning } from './quiz-model.mjs';
 import { wordLetters } from './word-letters.mjs';
 import { loadProgress, recordReview, saveProgress, searchEntries } from './learning.mjs';
 import { awardActivity, dailyQuestList, loadGameState, saveGameState, setGamePrefs, weekStamps } from './game-state.mjs';
@@ -136,10 +137,28 @@ function MvpContent({chineseScript,changeScript}:{chineseScript:ChineseScript;ch
   const [learningError,setLearningError]=useState(initialLearning.error);
   const [initialProgress] = useState(() => loadProgress(() => window.localStorage));
   const [progress, setProgress] = useState(initialProgress.progress);
+  const cardsRef=useRef(progress);
   const [storageError, setStorageError] = useState(initialProgress.error);
   const [initialGame] = useState(() => loadGameState(() => window.localStorage));
   const [gameState, setGameState] = useState(initialGame.state);
   const gameRef = useRef(gameState);
+  const sync=useProgressSync(
+    ()=>({records:recordsRef.current,game:gameRef.current,cards:cardsRef.current}),
+    next=>{
+      const learningWrite=saveLearning(()=>window.localStorage,next.records);
+      const gameWrite=saveGameState(()=>window.localStorage,next.game);
+      const cardWrite=saveProgress(()=>window.localStorage,next.cards);
+      if(learningWrite||gameWrite||cardWrite)return false;
+      cardsRef.current=next.cards;
+      setProgress(next.cards);
+      recordsRef.current=next.records;
+      gameRef.current=next.game;
+      setRecords(next.records);
+      setGameState(next.game);
+      return true;
+    },
+    initialLearning.readOnly||initialGame.readOnly||!!initialProgress.error,
+  );
   useEffect(() => { setFeedbackPrefs(gameState.prefs); }, [gameState.prefs]);
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
@@ -168,14 +187,18 @@ function MvpContent({chineseScript,changeScript}:{chineseScript:ChineseScript;ch
   const selectWord=(entry:Entry)=>{setSelectedWords(current=>({...current,[entry.language]:entry.id}));navigate('alphabet');};
   const returnToWord=()=>{const origin=wordOrigins.current[language];restoreScroll.current=origin.scroll;navigate(origin.page);};
   const onGrade=(id:string,correct:boolean,evidence?:{expected:string;typed:string})=>{
-    const next=gradeWord(recordsRef.current,id,correct,Date.now(),evidence);recordsRef.current=next;setRecords(next);
+    const at=Date.now();
+    const next=gradeWord(recordsRef.current,id,correct,at,evidence);recordsRef.current=next;setRecords(next);
     if(!initialLearning.readOnly) setLearningError(saveLearning(()=>window.localStorage,next)??initialLearning.error);
+    sync.queue({type:'grade',at,word:id,correct,errors:!correct&&evidence&&id.startsWith('ko-')?hangulMistakes(evidence.expected,evidence.typed):[]});
   };
   const onActivity=(delta:{xp?:number;rounds?:number;correct?:number;strokes?:number;writingId?:string|null})=>{
-    const next=awardActivity(gameRef.current,delta);
+    const at=Date.now();
+    const next=awardActivity(gameRef.current,delta,at);
     gameRef.current=next;
     setGameState(next);
     if(!initialGame.readOnly) saveGameState(()=>window.localStorage,next);
+    sync.queue({type:'activity',at,xp:delta.xp??0,rounds:delta.rounds??0,correct:delta.correct??0,strokes:delta.strokes??0,writingId:delta.writingId??null});
   };
   const togglePref=(key:'sound'|'haptics')=>{
     const next=setGamePrefs(gameRef.current,{[key]:!gameRef.current.prefs[key]});
@@ -186,9 +209,11 @@ function MvpContent({chineseScript,changeScript}:{chineseScript:ChineseScript;ch
   const filtered = useMemo(()=>filterByLetter(sortAndFilterWords(searchEntries(entries[language],query) as Entry[],language,sortOrder),selectedLetter),[language,query,sortOrder,selectedLetter]);
   const resetFilters=()=>{setQueries({...queries,[language]:''});setSelectedLetter(null);setSortOrder('original');};
   const onAnswer = (id: string, status: 'remembered' | 'forgotten') => {
-    const next = recordReview(progress, id, status);
+    const next = recordReview(cardsRef.current, id, status);
+    cardsRef.current=next;
     setProgress(next);
     if (!initialProgress.error) setStorageError(saveProgress(() => window.localStorage, next));
+    sync.queue({type:'card',at:Date.now(),word:id,status});
     onActivity({ xp: status === 'remembered' ? 3 : 1, correct: status === 'remembered' ? 1 : 0 });
   };
   const quests = dailyQuestList(gameState);
@@ -264,7 +289,8 @@ function MvpContent({chineseScript,changeScript}:{chineseScript:ChineseScript;ch
                 <button type="button" aria-pressed={gameState.prefs.haptics} onClick={()=>togglePref('haptics')}>{gameState.prefs.haptics?t('📳 手機震動：開'):t('📴 手機震動：關')}</button>
               </div>
             </details>
-            <p className="device-note">{t("無需登入。每人的測驗、印章與手寫進度只保存在自己的裝置。")}</p>
+            <ProgressSyncSettings sync={sync} t={t}/>
+            <p className="device-note">{t("練習可直接在此裝置進行。")}</p>
           </section>
         : null}
         <div hidden={page==='home'}>
