@@ -1,6 +1,6 @@
 // Zero-dependency Service Worker for Language Exchange Diary PWA.
 // Scope: /language-exchange-diary/
-const CACHE_NAME = 'led-pwa-v4';
+const CACHE_NAME = 'led-pwa-v5';
 const SCOPE_BASE = self.registration.scope.endsWith('/')
   ? self.registration.scope
   : `${self.registration.scope}/`;
@@ -47,7 +47,7 @@ self.addEventListener('fetch', event => {
   // with full offline fallback to cached app shell.
   if (request.mode === 'navigate') {
     event.respondWith(
-      fetch(request)
+      fetch(request, { cache: 'no-cache' })
         .then(response => {
           if (response.ok) {
             const copy = response.clone();

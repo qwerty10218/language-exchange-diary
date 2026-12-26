@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useState, useSyncExternalStore } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { buildDailyChallenge } from './challenge-model.mjs';
 import { wordWritingUnits } from './writing-units';
 import { EMPTY_SPEECH, entrySpeechText, speechPlayer, preferredVoice } from './speech.mjs';
@@ -50,38 +50,70 @@ type Props = {
 
 export default function DailyChallenge({ entries, language, records, streak, onGrade, onActivity, onExit }: Props) {
   const { t } = useChinese();
-  const [roundKey, setRoundKey] = useState(0);
+  const key = 'language-exchange-diary:challenge:v1:' + language;
   const speechState = useSyncExternalStore(speechPlayer.subscribe, speechPlayer.getSnapshot, () => EMPTY_SPEECH);
   const speechAvailable = Boolean(speechState.supported && preferredVoice(speechState.voices, language));
-
-  const steps = useMemo<ChallengeStep[]>(
-    () =>
-      buildDailyChallenge(entries, language, records, {
-        speechAvailable,
-        writableUnitForEntry: (entry: Entry) => {
-          const units = wordWritingUnits(entry);
-          return units.supported[0] ?? null;
-        },
-      }) as ChallengeStep[],
-    [entries, language, roundKey],
-  );
-
-  const [index, setIndex] = useState(0);
-  const [combo, setCombo] = useState(0);
-  const [peakCombo, setPeakCombo] = useState(0);
-  const [xpEarned, setXpEarned] = useState(0);
-  const [correctCount, setCorrectCount] = useState(0);
-  const [answeredCount, setAnsweredCount] = useState(0);
-  const [selectedOption, setSelectedOption] = useState<string | null>(null);
-  const [stepDone, setStepDone] = useState(false);
-  const [stepCorrect, setStepCorrect] = useState<boolean | null>(null);
-
-  // Match-pairs local state
+  const buildRound = () => buildDailyChallenge(entries, language, records, {
+    speechAvailable,
+    writableUnitForEntry: (entry: Entry) => wordWritingUnits(entry).supported[0] ?? null,
+  }) as ChallengeStep[];
+  const signature = JSON.stringify(entries.map(entry => [entry.id, entry.text, entry.meaning_zh, entry.reading]));
+  const [loaded] = useState(() => {
+    try {
+      const raw = localStorage.getItem(key);
+      if (raw === null) return { snapshot: null, blocked: false };
+      const data = JSON.parse(raw);
+      if (!data || data.version !== 1) return { snapshot: null, blocked: true };
+      if (data.signature !== signature) return { snapshot: null, blocked: false };
+      const ids = new Set(entries.map(entry => entry.id));
+      const validStep = (step: ChallengeStep) => {
+        if (!step || typeof step.id !== 'string') return false;
+        if (step.kind === 'match') return Array.isArray(step.pairs) && step.pairs.every(pair => ids.has(pair.id))
+          && Array.isArray(step.leftOrder) && Array.isArray(step.rightOrder);
+        if (!('entry' in step) || !ids.has(step.entry?.id)) return false;
+        if (step.kind === 'write') return Boolean(step.character?.paths?.length);
+        return (step.kind === 'choice' || step.kind === 'listen') && Array.isArray(step.options)
+          && step.options.length === 4 && step.options.every(option => ids.has(option.id));
+      };
+      if (!Array.isArray(data.steps) || !data.steps.length || data.steps.length > 6 ||
+          !data.steps.every(validStep) || !Number.isInteger(data.index) ||
+          data.index < 0 || data.index >= data.steps.length ||
+          !['combo','peakCombo','xpEarned','correctCount','answeredCount'].every(k => Number.isSafeInteger(data[k]) && data[k] >= 0) ||
+          typeof data.stepDone !== 'boolean' || typeof data.roundFinished !== 'boolean' ||
+          !Array.isArray(data.matchedIds)) return { snapshot: null, blocked: true };
+      return { snapshot: data, blocked: false };
+    } catch { return { snapshot: null, blocked: true }; }
+  });
+  const saved = loaded.snapshot;
+  const [resumeError, setResumeError] = useState(loaded.blocked);
+  const [steps, setSteps] = useState<ChallengeStep[]>(() => saved?.steps ?? buildRound());
+  const [index, setIndex] = useState<number>(saved?.index ?? 0);
+  const [combo, setCombo] = useState<number>(saved?.combo ?? 0);
+  const [peakCombo, setPeakCombo] = useState<number>(saved?.peakCombo ?? 0);
+  const [xpEarned, setXpEarned] = useState<number>(saved?.xpEarned ?? 0);
+  const [correctCount, setCorrectCount] = useState<number>(saved?.correctCount ?? 0);
+  const [answeredCount, setAnsweredCount] = useState<number>(saved?.answeredCount ?? 0);
+  const [selectedOption, setSelectedOption] = useState<string | null>(saved?.selectedOption ?? null);
+  const [stepDone, setStepDone] = useState<boolean>(saved?.stepDone ?? false);
+  const [stepCorrect, setStepCorrect] = useState<boolean | null>(saved?.stepCorrect ?? null);
   const [pickedLeft, setPickedLeft] = useState<string | null>(null);
   const [pickedRight, setPickedRight] = useState<string | null>(null);
-  const [matchedIds, setMatchedIds] = useState<string[]>([]);
+  const [matchedIds, setMatchedIds] = useState<string[]>(saved?.matchedIds ?? []);
   const [mismatchFlash, setMismatchFlash] = useState<string | null>(null);
-  const [roundFinished, setRoundFinished] = useState(false);
+  const [roundFinished, setRoundFinished] = useState<boolean>(saved?.roundFinished ?? false);
+  const finished = useRef(roundFinished);
+
+  useEffect(() => {
+    if (!steps.length || loaded.blocked) return;
+    try {
+      localStorage.setItem(key, JSON.stringify({
+        version: 1, signature, steps, index, combo, peakCombo, xpEarned, correctCount,
+        answeredCount, selectedOption, stepDone, stepCorrect, matchedIds, roundFinished,
+      }));
+      localStorage.setItem('language-exchange-diary:challenge-lang', language);
+    } catch { setResumeError(true); }
+  }, [key, language, signature, steps, index, combo, peakCombo, xpEarned, correctCount, answeredCount,
+    selectedOption, stepDone, stepCorrect, matchedIds, roundFinished, loaded.blocked]);
 
   const step = steps[index];
 
@@ -95,7 +127,9 @@ export default function DailyChallenge({ entries, language, records, streak, onG
     setMismatchFlash(null);
   };
 
-  useEffect(() => {
+  const restart = () => {
+    setSteps(buildRound());
+    finished.current = false;
     resetStepUi();
     setIndex(0);
     setCombo(0);
@@ -104,14 +138,16 @@ export default function DailyChallenge({ entries, language, records, streak, onG
     setCorrectCount(0);
     setAnsweredCount(0);
     setRoundFinished(false);
-  }, [language, roundKey]);
+  };
 
   const advance = () => {
+    if (finished.current) return;
     if (index + 1 >= steps.length) {
+      finished.current = true;
       const finishBonus = 15;
       setXpEarned(x => x + finishBonus);
       setRoundFinished(true);
-      onActivity({ xp: finishBonus, rounds: 1 });
+      onActivity({ xp: finishBonus, rounds: answeredCount > 0 ? 1 : 0 });
       playCelebration();
       return;
     }
@@ -207,7 +243,7 @@ export default function DailyChallenge({ entries, language, records, streak, onG
         </div>
         <p className="muted">{t('這份紀錄會儲存在本機手帳，明天再花 3 分鐘蓋下新印章！')}</p>
         <div className="review-actions">
-          <button className="primary-button" onClick={() => setRoundKey(k => k + 1)}>{t('再闖一關 →')}</button>
+          <button className="primary-button" onClick={restart}>{t('再闖一關 →')}</button>
           <button onClick={onExit}>{t('回到今日手帳')}</button>
         </div>
       </section>
@@ -216,8 +252,9 @@ export default function DailyChallenge({ entries, language, records, streak, onG
 
   return (
     <section className="challenge-panel" aria-label={t('每日混合闖關')}>
+      {resumeError && <p role="status">{t('目前無法儲存續練進度。')}</p>}
       <div className="challenge-hud">
-        <button type="button" className="text-button" onClick={onExit}>{t('← 結束')}</button>
+        <button type="button" className="text-button" onClick={onExit}>{t('← 暫停練習')}</button>
         <div className="challenge-progress-track" role="progressbar" aria-valuenow={index + (stepDone ? 1 : 0)} aria-valuemin={0} aria-valuemax={steps.length} aria-label={t('闖關進度')}>
           <span style={{ width: `${Math.round(((index + (stepDone ? 1 : 0)) / steps.length) * 100)}%` }} />
         </div>
@@ -236,7 +273,7 @@ export default function DailyChallenge({ entries, language, records, streak, onG
           </p>
           {step.kind === 'listen' ? (
             <div className="challenge-listen-box">
-              <SpeechButton text={entrySpeechText(step.entry)} language={language} label={step.entry.text} compact />
+              <SpeechButton text={entrySpeechText(step.entry)} language={language} label={t('聽題目')} compact />
               <p className="muted">{t('點擊聽發音，選出正確的意思')}</p>
             </div>
           ) : (
@@ -285,7 +322,7 @@ export default function DailyChallenge({ entries, language, records, streak, onG
                 <p>{t('朋友的記音：')}<span data-preserve-script="true">{step.entry.personal_mnemonic}</span></p>
               )}
               <div className="quiz-actions">
-                <SpeechButton text={entrySpeechText(step.entry)} language={language} label={step.entry.text} compact />
+                <SpeechButton text={entrySpeechText(step.entry)} language={language} label={step.entry.text} compact automatic />
                 <button type="button" className="primary-button" onClick={advance}>
                   {index + 1 >= steps.length ? t('查看通關結果 →') : t('下一題 →')}
                 </button>

@@ -76,7 +76,7 @@ test('實際 React 標記：獨立功能頁、完整字母表及不遺失的測�
       for(const c of writingCharacters.filter(c=>c.language===language)) assert.ok(html.includes(`aria-label="${c.display}，${c.romanization}"`));
       assert.doesNotMatch(html,/<audio|播放錄音|播放語音/);
     }
-    assert.equal(writingCharacters.filter(canPractice).length,129);
+    assert.equal(writingCharacters.filter(canPractice).length,132);
     for(const c of writingCharacters.filter(c=>c.technicalStatus!=='passed')) assert.equal(canPractice(c),false);
     const ja=JSON.parse(fs.readFileSync(new URL('../data/ja.entries.json',import.meta.url),'utf8'));
     for(const [text,letters] of [['かさ',['か','さ']],['すいか',['す','い','か']]]) {

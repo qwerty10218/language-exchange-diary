@@ -35,7 +35,7 @@ test('excursion freezes progress and permits returning without restarting',()=>{
  line.slice(41).forEach(p=>trace.add(p));assert.equal(trace.finish().ok,true,trace.result.reason);
 });
 
-test('all 129 technically available characters trace in screen space; cancel cannot pass',()=>{
+test('all 132 technically available characters trace in screen space; cancel cannot pass',()=>{
  for(const c of characters.filter(c=>c.technicalStatus==='passed')){
   const paths=c.paths.map(points);
   for(let i=0;i<paths.length;i++){
@@ -171,4 +171,20 @@ test('quick 4-sample human swipe starting on arrow tip and lifting at ~80% passe
  });
  const t2=createTracingStroke(strokes,1,{},s);
  assert.equal(run(t2,quick2).ok,true,t2.result.reason);
+});
+
+test('an offset curve can catch up through a reversal in the horizontal direction',()=>{
+ const side=446;
+ const strokes=characters.find(c=>c.display===String.fromCodePoint(0x3046)).paths.map(points);
+ const path=strokes[0];
+ const input=Array.from({length:50},(_,i)=>{
+  const j=Math.round(i*(path.length-1)/49),p=path[j];
+  const a=path[Math.max(0,j-3)],b=path[Math.min(path.length-1,j+3)];
+  const dx=b.x-a.x,dy=b.y-a.y;
+  const offset=7*1024/side*Math.sin(Math.PI*i/49)/Math.hypot(dx,dy);
+  return {x:p.x-dy*offset,y:p.y+dx*offset};
+ });
+ const trace=createGuidedStroke(path,{}, {...space(side),strokes,index:0});
+ const result=run(trace,input);
+ assert.equal(result.ok,true,result.reason);
 });

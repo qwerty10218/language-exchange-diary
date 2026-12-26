@@ -12,6 +12,13 @@ export function createScreenStroke(strokes,index,space){
   const lengths=[0];for(let i=1;i<samples.length;i++)lengths.push(lengths[i-1]+distance(samples[i-1],samples[i]));
   const length=lengths.at(-1),radius=space.radiusPx??TRACK_RADIUS_PX;
   const startRadius=radius+15;
+  // Extra room is local to a bend. Start, end, direction and gap checks keep their original limits.
+  const turnRoom = samples.map((p,i) => {
+    const before = samples[Math.max(0,i-4)], after = samples[Math.min(samples.length-1,i+4)];
+    const span = distance(before,p)*distance(p,after);
+    const cosine = span && ((p.x-before.x)*(after.x-p.x)+(p.y-before.y)*(after.y-p.y))/span;
+    return span ? Math.min(5,Math.max(0,(1-cosine)*10)) : 0;
+  });
   const trace={phase:'waiting',progress:0,arc:0,invalid:'',recovering:false,rawPoints:[],snappedPoints:[],travel:0,validTravel:0,observed:0,directionArc:0,peak:0,reverse:0,offset:{x:0,y:0},last:null,observedMiddle:false,bridgedSamples:0,terminal:false,
     result:{ok:false,reason:'尚未書寫。'},
     start(raw){
@@ -73,9 +80,10 @@ export function createScreenStroke(strokes,index,space){
       // Corridor distance uses the real pointer, not the start-translated probe.
       const corridor=project(p,samples,lengths,Math.max(0,this.arc-radius),Math.min(length,this.arc+radius+window));
       this.corridorGap=corridor?.gap??Infinity;
-      if(this.corridorGap>radius+1){this.recovering=true;return;}
+      const atTurn = Math.min(turnRoom.length-1,Math.round((corridor?.arc??0)*Math.max(0,turnRoom.length-1)/length));
+      if(this.corridorGap>radius+1+(turnRoom[atTurn]??0)){this.recovering=true;return;}
       // Catch up immediately to real forward finger position along the corridor so fast swipes never lag behind.
-      if(corridor&&corridor.arc>match.arc&&match.arc>=this.directionArc-.001){
+      if(corridor&&corridor.arc>Math.max(match.arc,this.directionArc)){
         const at=Math.min(length,corridor.arc+2),before=Math.max(0,corridor.arc-2);
         const a=project(samples[0],samples,lengths,before,before)?.point,b=project(samples[0],samples,lengths,at,at)?.point;
         if(a&&b){const dx=p.x-previous.x,dy=p.y-previous.y,span=distance(a,b);

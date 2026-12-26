@@ -380,7 +380,9 @@ main.mvp-body { max-width:1200px; padding:0 36px 40px; margin:auto; }
 /* PWA Banner */
 .pwa-banner { max-width:1200px; margin:10px auto 0; padding:10px 16px; background:var(--paper); border:1px solid var(--control-border); border-radius:14px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; font-size:.84rem; color:var(--ink); }
 .pwa-banner-update { background:var(--success-bg); border-color:var(--success-border); }
-.pwa-banner-actions { display:flex; align-items:center; gap:8px; }
+.pwa-banner-actions { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.pwa-install button { min-height:44px; }
+.pwa-install p { margin:0 0 6px; }
 
 @media(max-width:700px) {
   .daily-hub { padding:16px; }

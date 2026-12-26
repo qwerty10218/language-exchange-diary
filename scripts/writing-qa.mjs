@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { svgPathProperties } from 'svg-path-properties';
 import { createGuidedStroke, judgeStroke, insideSquare } from '../src/stroke-engine.mjs';
-import { strokeOptions, validateSettings, WRITING_SETTINGS } from '../src/writing-config.mjs';
+import { validateSettings, WRITING_SETTINGS } from '../src/writing-config.mjs';
 import { createTracingStroke, tracingOptions,validateTracingSettings } from '../src/tracing-engine.mjs';
 const root=new URL('../',import.meta.url);
 export function samplePath(d) {
@@ -49,7 +49,22 @@ export function auditCharacter(character) {
       if(vector.length!==2||!vector.every(Number.isFinite)||vector.some((v,n)=>v!==s[n+2])||(tip.x-p.x)*vector[0]+(tip.y-p.y)*vector[1]<=0)throw Error('筆畫方向向量無效');
     }
     const draw=(expected,input,i,cancel=false)=>{
-      const guide=c.language==='ko'?createTracingStroke(samples,i,tracingOptions(c,i)):createGuidedStroke(expected,strokeOptions(c,i)); guide.start(input[0]);
+      if(c.language==='ja') {
+        const observed=input.filter((_,j)=>j%5===0||j===input.length-1);
+        const accepted = [180,320,440].map(width=>{
+          const guide=createGuidedStroke(expected,{},{
+            strokes:samples,index:i,contains:insideSquare,
+            toScreen:p=>({x:p.x*width/1024,y:p.y*width/1024}),
+          });
+          guide.start(observed[0]);
+          observed.slice(1).forEach(p=>guide.add(p));
+          if(cancel) guide.cancel();
+          return guide.finish().ok;
+        });
+        return !cancel && input===expected ? accepted.every(Boolean) : accepted.some(Boolean);
+      }
+      const guide=createTracingStroke(samples,i,tracingOptions(c,i));
+      guide.start(input[0]);
       for(const p of input.slice(1)) {
         guide.add(p);
         if(!cancel && guide.canAutoComplete()) return guide.finishDirection().ok;
