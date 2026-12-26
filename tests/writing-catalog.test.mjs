@@ -36,10 +36,10 @@ for(const c of index.characters.filter(c=>c.paths.length)) test(`${c.display}：
 });
 test('未知中心線與技術失敗字元不得冒充可用',()=>{
   assert.equal(index.characters.filter(c=>c.paths.length).length,132);
-  assert.equal(index.characters.filter(c=>c.technicalStatus==='passed').length,129);
+  assert.equal(index.characters.filter(c=>c.technicalStatus==='passed').length,132);
   assert.equal(index.characters.filter(c=>c.technicalStatus==='pending').length,0);
-  assert.deepEqual(index.characters.filter(c=>c.technicalStatus==='failed').map(c=>c.display),['う','や','ネ']);
-  for(const [display,check] of [['う','reverse'],['や','reverse'],['ネ','order']]) assert.equal(index.characters.find(c=>c.display===display).tests[check],false);
+  assert.deepEqual(index.characters.filter(c=>c.technicalStatus==='failed').map(c=>c.display),[]);
+  for(const [display,check] of [['う','reverse'],['や','reverse'],['ネ','order']]) assert.equal(index.characters.find(c=>c.display===display).tests[check],true);
 });
 test('批次 QA 拒絕外框、跳筆、無效筆畫數與框外路徑',()=>{
   assert.throws(()=>samplePath('M0 0L10 10M20 20L30 30'),/子路徑/);

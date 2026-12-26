@@ -1,6 +1,6 @@
 import {ChineseContext,useChinese} from './Chinese';
 import type {ChineseScript} from './Chinese';
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import jaEntries from '../data/ja.entries.json';
 import koEntries from '../data/ko.entries.json';
 import Review from './Review';
@@ -9,7 +9,7 @@ import Quiz from './Quiz';
 import DailyChallenge from './DailyChallenge';
 import ThemeControl from './ThemeControl';
 import PwaBanner from './PwaBanner';
-import SpeechButton,{SpeechAvailability} from './SpeechButton';
+import SpeechButton,{AutoSpeechContext,SpeechAvailability} from './SpeechButton';
 import {entrySpeechText,speechPlayer} from './speech.mjs';
 import {loadScript,saveScript} from './zh-script.mjs';
 import {sortAndFilterWords} from './word-sort.mjs';
@@ -74,7 +74,7 @@ function WordDetail({entry,onBack,onLetters,onPractice}:{entry:Entry;onBack:()=>
   return <section className="word-detail notebook-panel" aria-label={t("單字詳細資料")}>
     <button className="text-button" onClick={onBack}>{t("← 返回單字表")}</button>
     <h2 lang={entry.language}>{entry.text}</h2><p className="word-detail-meaning">{t(entry.meaning_zh||'詞義待確認')}</p>
-    <SpeechButton text={entrySpeechText(entry)} language={entry.language} label={entry.text}/>
+    <SpeechButton text={entrySpeechText(entry)} language={entry.language} label={entry.text} automatic/>
     <dl className="word-detail-fields">
       {entry.reading&&<><dt>{t("假名讀音")}</dt><dd lang={entry.language}>{entry.reading}</dd></>}
       {entry.romaji&&<><dt>{t("標準羅馬字")}</dt><dd data-preserve-script="true">{entry.romaji}</dd></>}
@@ -107,9 +107,25 @@ function MvpContent({chineseScript,changeScript}:{chineseScript:ChineseScript;ch
   const writingKey=writingWord?`word:${writingWord.id}`:`letter:${writingId}`;
   const openWriting = (id: string) => { setWritingStarted(true);setWritingWord(undefined);setWritingId(id);setWritingKeys(keys=>keys.includes(`letter:${id}`)?keys:[...keys,`letter:${id}`]); window.location.hash='writing'; setPage('writing'); };
   const openWordWriting = (word: Entry) => { setWritingStarted(true);setWritingWord(word);setWritingKeys(keys=>keys.includes(`word:${word.id}`)?keys:[...keys,`word:${word.id}`]); window.location.hash='writing'; setPage('writing'); };
-  const [language, setLanguage] = useState<Language>('ja');
+  const [autoSpeech,setAutoSpeech]=useState(()=>{
+    try {return localStorage.getItem('language-exchange-diary:auto-speech:v1')==='on';} catch {return false;}
+  });
+  const toggleAutoSpeech=()=>{
+    const next=!autoSpeech;
+    if(!next) speechPlayer.stop();
+    setAutoSpeech(next);
+    try {localStorage.setItem('language-exchange-diary:auto-speech:v1',next?'on':'off');} catch {/* Manual playback stays available. */}
+  };
+  const [language, setLanguage] = useState<Language>(() => {
+    try { const target=currentPage();return (target==='challenge'||target==='review') && localStorage.getItem('language-exchange-diary:'+target+'-lang')==='ko' ? 'ko' : 'ja'; }
+    catch { return 'ja'; }
+  });
   const switchLanguage=(lang:Language)=>{if(lang!==language){setLanguage(lang);setSelectedLetter(null);}};
-  useEffect(()=>{speechPlayer.stop();},[page,language]);
+  useLayoutEffect(()=>{speechPlayer.stop();},[page,language]);
+  useEffect(()=>{
+    if(page!=='challenge' && page!=='review') return;
+    try {localStorage.setItem('language-exchange-diary:'+page+'-lang',language);} catch {/* No effect on this visit. */}
+  },[page,language]);
   const [queries, setQueries] = useState({ko:'',ja:''});
   const [selectedWords,setSelectedWords]=useState<Record<Language,string|null>>({ko:null,ja:null});
   const wordOrigins=useRef<Record<Language,{page:'library';scroll:number}>>({ja:{page:'library',scroll:0},ko:{page:'library',scroll:0}});
@@ -151,8 +167,8 @@ function MvpContent({chineseScript,changeScript}:{chineseScript:ChineseScript;ch
   const openWord=(entry:Entry)=>{wordOrigins.current[entry.language]={page:'library',scroll:window.scrollY};setSelectedWords(current=>({...current,[entry.language]:entry.id}));navigate('word');window.scrollTo({top:0,behavior:'auto'});};
   const selectWord=(entry:Entry)=>{setSelectedWords(current=>({...current,[entry.language]:entry.id}));navigate('alphabet');};
   const returnToWord=()=>{const origin=wordOrigins.current[language];restoreScroll.current=origin.scroll;navigate(origin.page);};
-  const onGrade=(id:string,correct:boolean)=>{
-    const next=gradeWord(recordsRef.current,id,correct);recordsRef.current=next;setRecords(next);
+  const onGrade=(id:string,correct:boolean,evidence?:{expected:string;typed:string})=>{
+    const next=gradeWord(recordsRef.current,id,correct,Date.now(),evidence);recordsRef.current=next;setRecords(next);
     if(!initialLearning.readOnly) setLearningError(saveLearning(()=>window.localStorage,next)??initialLearning.error);
   };
   const onActivity=(delta:{xp?:number;rounds?:number;correct?:number;strokes?:number;writingId?:string|null})=>{
@@ -192,13 +208,13 @@ function MvpContent({chineseScript,changeScript}:{chineseScript:ChineseScript;ch
     const currentIdx = pool.findIndex(c => c.id === writingId);
     return pool[(currentIdx + 1) % pool.length];
   }, [activeWritingLang, writingId]);
-  return <div className="mvp-shell">
+  return <AutoSpeechContext value={autoSpeech}><div className="mvp-shell">
     <a className="skip-link" href="#main-content" onClick={e=>{e.preventDefault();(page==='writing'?document.querySelector<HTMLElement>('[data-active-writing] h1'):heading.current)?.focus();}}>{t("跳至主要內容")}</a>
     <header className="mvp-topbar"><a className="brand" href="#home" onClick={()=>navigate('home')}><span className="brand-mark" aria-hidden="true">{t("言")}</span><span>{t("言語交換日記")}<small>LANGUAGE EXCHANGE DIARY</small></span></a>
       <div className="script-switch" role="group" aria-label={t("中文顯示")}><button aria-pressed={chineseScript==='hant'} onClick={()=>changeScript('hant')}>{t("繁")}</button><button aria-pressed={chineseScript==='hans'} onClick={()=>changeScript('hans')}>{t("简")}</button></div>
       <nav aria-label={t("主導覽")}>{pages.map(item => <a key={item.id} href={`#${item.id}`} aria-current={page===item.id||(page==='flashcards'||page==='challenge')&&item.id==='review'||page==='word'&&item.id==='library'?'page':undefined} onClick={()=>navigate(item.id)}><Icon name={item.icon}/><span>{t(item.label)}</span></a>)}</nav>
     </header>
-    <PwaBanner/>
+    <PwaBanner home={page==='home'}/>
     {(writingStarted||page==='writing') && <div className="phase0-host" id="writing-content" hidden={page!=='writing'}><Suspense fallback={<p role="status">{t("載入書寫練習…")}</p>}>{[...new Set([...writingKeys,writingKey])].map(key=>{const word=key.startsWith('word:')?Object.values(entries).flat().find(e=>e.id===key.slice(5)):undefined;const isActive=key===writingKey;return <div key={key} data-active-writing={isActive?true:undefined} hidden={!isActive}><GuidedWriting entry={word} characterId={key.startsWith('letter:')?key.slice(7):'ko-a'} visible={page==='writing'&&isActive} onUnitCompleted={(unitId,isLast)=>onActivity({xp:isLast?8:4,strokes:1,writingId:unitId})} onNext={!word&&nextPracticeCharacter?()=>openWriting(nextPracticeCharacter.id):undefined} nextLabel={!word&&nextPracticeCharacter?nextPracticeCharacter.display:undefined} hub={isActive?<WritingHub language={activeWritingLang} entries={entries[activeWritingLang]} activeId={writingId} activeWordId={writingWord?.id} writingCounts={gameState.writingCounts} onSwitchLanguage={lang=>openWriting(lang==='ko'?'ko-a':'ja-a-hiragana')} onSelectCharacter={openWriting} onSelectWord={openWordWriting} onOpenAlphabet={()=>{switchLanguage(activeWritingLang);navigate('alphabet');}}/>:undefined} onBack={()=>{if(word){switchLanguage(word.language);setSelectedWords(current=>({...current,[word.language]:word.id}));navigate('word');}else{switchLanguage(key.slice(7).startsWith('ko-')?'ko':'ja');navigate('alphabet');}}}/></div>;})}</Suspense></div>}
     {page==='lab'&&WritingLab&&<Suspense fallback={<p>{t("載入調校室…")}</p>}><WritingLab/></Suspense>}
     <main id="main-content" tabIndex={-1} className="mvp-body" hidden={page==='writing'||page==='lab'}>
@@ -242,6 +258,7 @@ function MvpContent({chineseScript,changeScript}:{chineseScript:ChineseScript;ch
             </div>
             <details className="home-settings"><summary>{t("顯示與互動設定（深淺色／音效／震動）")}</summary>
               <ThemeControl/>
+              <button type="button" aria-pressed={autoSpeech} onClick={toggleAutoSpeech}>{t(autoSpeech?'自動朗讀：開':'自動朗讀：關')}</button>
               <div className="feedback-prefs" role="group" aria-label={t("互動回饋開關")}>
                 <button type="button" aria-pressed={gameState.prefs.sound} onClick={()=>togglePref('sound')}>{gameState.prefs.sound?t('🔊 互動音效：開'):t('🔇 互動音效：關')}</button>
                 <button type="button" aria-pressed={gameState.prefs.haptics} onClick={()=>togglePref('haptics')}>{gameState.prefs.haptics?t('📳 手機震動：開'):t('📴 手機震動：關')}</button>
@@ -260,11 +277,11 @@ function MvpContent({chineseScript,changeScript}:{chineseScript:ChineseScript;ch
             {page==='library'&&<>{search}{filterControls}<SpeechAvailability language={language}/>{resultList}</>}
             {page==='word'&&(selectedWord?<WordDetail entry={selectedWord} onBack={returnToWord} onPractice={()=>openWordWriting(selectedWord)} onLetters={()=>selectWord(selectedWord)}/>:<section className="empty-state"><h3>{t("請先選擇單字")}</h3><button onClick={()=>navigate('library')}>{t("回到單字表")}</button></section>)}
             <div hidden={page!=='alphabet'}><Alphabet visible={page==='alphabet'} language={language} onWrite={openWriting} linkedWord={selectedWord} linkedLetters={letterLink} onReturn={selectedWord?()=>navigate('word'):undefined} onQuiz={()=>navigate('review')}/></div>
-            {page==='challenge'&&<DailyChallenge entries={entries[language]} language={language} records={records} streak={gameState.streak} onGrade={onGrade} onActivity={onActivity} onExit={()=>navigate('home')}/>}
+            {page==='challenge'&&<DailyChallenge key={language} entries={entries[language]} language={language} records={records} streak={gameState.streak} onGrade={onGrade} onActivity={onActivity} onExit={()=>navigate('home')}/>}
             <div hidden={page!=='review'}>
               <div className="challenge-shortcut"><button className="text-button" onClick={()=>navigate('challenge')}>{t("🎮 改玩每日混合闖關 →")}</button></div>
               <div className="mode-switch"><button className="text-button" onClick={()=>navigate('flashcards')}>{t("改用翻卡練習 →")}</button></div>
-              {(['ko','ja'] as const).map(lang=><div key={lang} hidden={lang!==language}><Quiz entries={entries[lang]} language={lang} records={records} preferredId={selectedWords[lang]} onGrade={onGrade} onLookup={()=>navigate('alphabet')} storageError={learningError} onActivity={onActivity}/></div>)}
+              {(['ko','ja'] as const).map(lang=><div key={lang} hidden={lang!==language}><Quiz entries={entries[lang]} language={lang} active={page==='review'&&lang===language} records={records} preferredId={selectedWords[lang]} onGrade={onGrade} onLookup={()=>navigate('alphabet')} storageError={learningError} onActivity={onActivity}/></div>)}
             </div>
             <div hidden={page!=='flashcards'}>
               <div className="mode-switch"><button className="text-button" onClick={()=>navigate('review')}>{t("← 回到拼字測驗")}</button></div>
@@ -275,5 +292,5 @@ function MvpContent({chineseScript,changeScript}:{chineseScript:ChineseScript;ch
         </div>
       <footer className="mvp-footer"><span>{t("言語交換日記 · 一起學，一起記。")}</span><p>{t("整詞發音使用裝置合成語音，非真人錄音；詞庫更新後需重新部署才會同步。")} <a href={`${import.meta.env.BASE_URL}licenses/OpenCC-APACHE-2.0.txt`}>{t('繁簡字典：OpenCC 授權')}</a></p></footer>
     </main>
-  </div>;
+  </div></AutoSpeechContext>;
 }

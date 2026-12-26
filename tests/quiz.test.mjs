@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { wordLetters, lookupText, graphemes, kanaGrid } from '../src/word-letters.mjs';
-import { LEARNING_KEY, newRecord, gradeWord, learningState, summarize, buildQuestions, questionPool, questionWeight, chooseQuestion, emptyQuiz, quizSession, kanaKeys, hangulKeys, loadLearning, saveLearning } from '../src/quiz-model.mjs';
+import { LEARNING_KEY, newRecord, gradeWord, hangulMistakes, learningState, summarize, buildQuestions, questionPool, questionWeight, chooseQuestion, emptyQuiz, quizSession, kanaKeys, hangulKeys, loadLearning, saveLearning } from '../src/quiz-model.mjs';
 const read=p=>JSON.parse(fs.readFileSync(new URL(p,import.meta.url),'utf8'));
 const ja=read('../data/ja.entries.json'),ko=read('../data/ko.entries.json');
 const jaPool=buildQuestions(ja,'ja').questions,koPool=buildQuestions(ko,'ko').questions;
@@ -101,24 +101,26 @@ test('日韓題庫、學習統計與排除規則互不干擾',()=>{
   assert.equal(summarize(ja,records,at).correct,1);assert.equal(summarize(ko,records,at).correct,0);
 });
 test('五次連對退出一般池，30 天後可複習；複習答錯返回一般池',()=>{
-  let records={};
-  for(let i=1;i<=5;i++) {
-    records=gradeWord(records,umbrella.id,true,at+i);
-    assert.equal(records[umbrella.id].streak,i);
-    assert.equal(records[umbrella.id].nextReview,at+i+[1,3,7,14,30][i-1]*DAY);
+  let records={}, now=at;
+  for(const [level,days] of [1,3,7,14,30].entries()) {
+    records=gradeWord(records,umbrella.id,true,now);
+    assert.equal(records[umbrella.id].streak,level+1);
+    assert.equal(records[umbrella.id].nextReview,now+days*DAY);
+    now=records[umbrella.id].nextReview;
   }
-  assert.equal(records[umbrella.id].correct,5);assert.equal(learningState(records[umbrella.id],at+5),'mastered');
-  assert.ok(!questionPool(jaPool,records,'general',at+5).some(q=>q.id===umbrella.id));
-  assert.ok(questionPool(jaPool,records,'due',at+31*DAY).some(q=>q.id===umbrella.id));
-  records=gradeWord(records,umbrella.id,false,at+31*DAY);
+  assert.equal(records[umbrella.id].correct,5);assert.equal(learningState(records[umbrella.id],now-1),'mastered');
+  assert.ok(!questionPool(jaPool,records,'general',now-1).some(q=>q.id===umbrella.id));
+  assert.ok(questionPool(jaPool,records,'due',now).some(q=>q.id===umbrella.id));
+  records=gradeWord(records,umbrella.id,false,now);
   assert.equal(records[umbrella.id].correct,5);assert.equal(records[umbrella.id].wrong,1);assert.equal(records[umbrella.id].streak,0);
   assert.ok(questionPool(jaPool,records).some(q=>q.id===umbrella.id));
 });
 test('中途答錯重設連對，保留累積歷史且不變更舊物件',()=>{
-  let records={};for(let i=0;i<4;i++) records=gradeWord(records,umbrella.id,true,at+i);
-  const before=structuredClone(records),next=gradeWord(records,umbrella.id,false,at+5);
+  let records={};for(let i=0;i<4;i++) records=gradeWord(records,umbrella.id,true,at+i*DAY);
+  const before=structuredClone(records),next=gradeWord(records,umbrella.id,false,at+4*DAY);
   assert.deepEqual(records,before);assert.equal(next[umbrella.id].streak,0);assert.equal(next[umbrella.id].correct,4);assert.equal(next[umbrella.id].wrong,1);
-  assert.equal(learningState(next[umbrella.id],at+5),'due');
+  assert.equal(next[umbrella.id].nextReview,at+5*DAY);
+  assert.equal(learningState(next[umbrella.id],at+5*DAY),'due');
 });
 test('錯題加權增加出現率，但不連續出同題；單一題目不立即重複',()=>{
   const q1=jaPool[0],q2=jaPool[1],records=gradeWord({},q1.id,false,at);
@@ -145,7 +147,9 @@ test('重新載入保留學習統計、未知詞條 ID 與歷史，不同步其�
   assert.equal(saveLearning(()=>store,records),null);
   assert.deepEqual(loadLearning(()=>store).records,records);assert.deepEqual(loadLearning(()=>other).records,{});
   const after=gradeWord(loadLearning(()=>store).records,umbrella.id,true,at+2);
-  saveLearning(()=>store,after);assert.equal(loadLearning(()=>store).records[umbrella.id].streak,2);
+  saveLearning(()=>store,after);assert.equal(loadLearning(()=>store).records[umbrella.id].streak,1);
+  assert.equal(loadLearning(()=>store).records[umbrella.id].correct,2);
+  assert.equal(loadLearning(()=>store).records[umbrella.id].nextReview,records[umbrella.id].nextReview);
   assert.equal(loadLearning(()=>store).records['ko-retired-word'].wrong,1);
 });
 test('損壞、未來版本、權限與配額失敗明示，絕不清除原始紀錄',()=>{
@@ -157,4 +161,25 @@ test('損壞、未來版本、權限與配額失敗明示，絕不清除原始�
   assert.equal(loadLearning(()=>{throw Error('denied');}).readOnly,true);
   const store={getItem:()=>null,setItem:()=>{throw Error('quota');}};
   assert.ok(saveLearning(()=>store,{}));
+});
+
+test('韓文錯因只記實際填入的錯誤音節與對應字母', () => {
+  assert.deepEqual(hangulMistakes('인정','인전'), ['정','ㅇ']);
+  assert.deepEqual(hangulMistakes('인정','인'), []);
+  assert.deepEqual(hangulMistakes('인정','인j'), []);
+  const wrong = gradeWord({},'ko-injeong',false,at,{expected:'인정',typed:'인전'});
+  assert.deepEqual(wrong['ko-injeong'].hangulErrors, {'정':1,'ㅇ':1});
+  const corrected = gradeWord(wrong,'ko-injeong',true,at+1000);
+  assert.equal(corrected['ko-injeong'].streak,0);
+  assert.deepEqual(corrected['ko-injeong'].hangulErrors, wrong['ko-injeong'].hangulErrors);
+  assert.equal(corrected['ko-injeong'].nextReview, wrong['ko-injeong'].nextReview);
+});
+
+test('提早練習不會跳過下一次複習日期',()=>{
+  const first=gradeWord({},umbrella.id,true,at);
+  const due=gradeWord(first,umbrella.id,true,at+DAY);
+  const early=gradeWord(due,umbrella.id,true,at+2*DAY);
+  assert.equal(early[umbrella.id].streak,2);
+  assert.equal(early[umbrella.id].correct,3);
+  assert.equal(early[umbrella.id].nextReview,due[umbrella.id].nextReview);
 });

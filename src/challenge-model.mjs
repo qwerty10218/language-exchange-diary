@@ -23,17 +23,16 @@ function pickWeighted(pool, records, count, now, random) {
   const remaining = [...pool];
   const chosen = [];
   while (chosen.length < count && remaining.length > 0) {
-    const total = remaining.reduce((sum, e) => sum + questionWeight(records[e.id], now), 0);
+    const due = remaining.filter(e => records[e.id]?.nextReview != null && records[e.id].nextReview <= now);
+    const candidates = due.length ? due : remaining;
+    const total = candidates.reduce((sum, e) => sum + questionWeight(records[e.id], now), 0);
     let target = Math.max(0, Math.min(0.999999, random())) * total;
-    let pickedIndex = remaining.length - 1;
-    for (let i = 0; i < remaining.length; i++) {
-      target -= questionWeight(records[remaining[i].id], now);
-      if (target < 0) {
-        pickedIndex = i;
-        break;
-      }
+    let picked = candidates.at(-1);
+    for (const entry of candidates) {
+      target -= questionWeight(records[entry.id], now);
+      if (target < 0) { picked = entry; break; }
     }
-    chosen.push(remaining.splice(pickedIndex, 1)[0]);
+    chosen.push(remaining.splice(remaining.indexOf(picked), 1)[0]);
   }
   return chosen;
 }

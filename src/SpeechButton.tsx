@@ -1,8 +1,9 @@
 import {useChinese} from './Chinese';
-import {useEffect,useId,useState,useSyncExternalStore} from 'react';
+import {createContext,useContext,useEffect,useId,useRef,useState,useSyncExternalStore} from 'react';
 import {speechPlayer,EMPTY_SPEECH,matchingVoices,preferredVoice} from './speech.mjs';
 import type {Language} from './types';
 const serverSnapshot=()=>EMPTY_SPEECH;
+export const AutoSpeechContext = createContext(false);
 export function SpeechAvailability({language}:{language:Language}) {
   const {t}=useChinese();
   const state=useSyncExternalStore(speechPlayer.subscribe,speechPlayer.getSnapshot,serverSnapshot);
@@ -13,16 +14,28 @@ export function SpeechAvailability({language}:{language:Language}) {
     t('聽發音使用裝置合成語音，非真人錄音。點播放中的按鈕可停止。')
   }</p>;
 }
-export default function SpeechButton({text,language,label=text,compact=false}:{text:string;language:Language;label?:string;compact?:boolean}) {
+export default function SpeechButton({text,language,label=text,compact=false,automatic=false}:{text:string;language:Language;label?:string;compact?:boolean;automatic?:boolean}) {
   const {t}=useChinese();
   const id=useId(),hintId=`${id}-speech-hint`;
   const state=useSyncExternalStore(speechPlayer.subscribe,speechPlayer.getSnapshot,serverSnapshot);
   const [voice,setVoice]=useState('');
   const [rate,setRate]=useState(1);
+  const autoSpeech = useContext(AutoSpeechContext);
+  const lastAuto = useRef<string | null>(null);
   const voices=matchingVoices(state.voices,language) as SpeechSynthesisVoice[];
   const selected=preferredVoice(voices,language,voice) as SpeechSynthesisVoice|null;
   const own=state.owner===id,busy=own&&(state.status==='loading'||state.status==='speaking');
   useEffect(()=>()=>speechPlayer.stop(id),[id,text,language]);
+  useEffect(() => {
+    if (!automatic || !autoSpeech) {
+      lastAuto.current = null;
+      return;
+    }
+    const utterance = language + ':' + text;
+    if (!selected || !text.trim() || lastAuto.current === utterance) return;
+    lastAuto.current = utterance;
+    speechPlayer.play(id,text,language,voice,rate);
+  }, [automatic,autoSpeech,selected,text,id,language,voice,rate]);
   if(!text.trim())return compact?<span className="word-speech-unavailable">{t("讀音待確認")}</span>:<p className="device-note">{t("此詞讀音待確認，暫不提供朗讀。")}</p>;
   if(compact) {
     const unavailable=!state.supported?t('此瀏覽器不支援朗讀'):!selected?t('需要在系統中啟用對應日文或韓文聲音'):'';

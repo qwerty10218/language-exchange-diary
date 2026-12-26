@@ -4604,10 +4604,8 @@
       "sourceHash": "57039965dc929d72ef3bdb9d12187099e99bcf99504e1b0d3ce5eff0552237f0",
       "sourceFile": "/strokes/kanjivg/03046.svg",
       "humanStatus": "pending",
-      "technicalStatus": "failed",
-      "issues": [
-        "技術檢查失敗：reverse"
-      ],
+      "technicalStatus": "passed",
+      "issues": [],
       "missingReason": null,
       "modification": "原始曲線、筆序與方向不變；109 方框等比例換算至 1024，取六位小數。衍生資料同 CC BY-SA 3.0。",
       "strokeTypes": [
@@ -4623,7 +4621,7 @@
         "bounds": true,
         "continuity": true,
         "forward": true,
-        "reverse": false,
+        "reverse": true,
         "order": true,
         "cancel": true,
         "freeForward": true
@@ -7692,10 +7690,8 @@
       "sourceHash": "36a404baafe4832bf065cac4174b32fcd7e2e03dc1cad4f8356b86d8974885e8",
       "sourceFile": "/strokes/kanjivg/03084.svg",
       "humanStatus": "pending",
-      "technicalStatus": "failed",
-      "issues": [
-        "技術檢查失敗：reverse"
-      ],
+      "technicalStatus": "passed",
+      "issues": [],
       "missingReason": null,
       "modification": "原始曲線、筆序與方向不變；109 方框等比例換算至 1024，取六位小數。衍生資料同 CC BY-SA 3.0。",
       "strokeTypes": [
@@ -7717,7 +7713,7 @@
         "bounds": true,
         "continuity": true,
         "forward": true,
-        "reverse": false,
+        "reverse": true,
         "order": true,
         "cancel": true,
         "freeForward": true
@@ -10817,10 +10813,8 @@
       "sourceHash": "3607ca36dea181a59100d0d9b2591f5539b7d75b1acb84364843d5c6e9f11ebd",
       "sourceFile": "/strokes/kanjivg/030cd.svg",
       "humanStatus": "pending",
-      "technicalStatus": "failed",
-      "issues": [
-        "技術檢查失敗：order"
-      ],
+      "technicalStatus": "passed",
+      "issues": [],
       "missingReason": null,
       "modification": "原始曲線、筆序與方向不變；109 方框等比例換算至 1024，取六位小數。衍生資料同 CC BY-SA 3.0。",
       "strokeTypes": [
@@ -10844,7 +10838,7 @@
         "continuity": true,
         "forward": true,
         "reverse": true,
-        "order": false,
+        "order": true,
         "cancel": true,
         "freeForward": true
       }

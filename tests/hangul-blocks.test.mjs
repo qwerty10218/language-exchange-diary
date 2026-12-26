@@ -51,6 +51,6 @@ test('word practice advances by Korean syllable, while lookup and standalone jam
     assert.deepEqual(wordWritingUnits(entry('なに','ja')).supported.map(c=>c.display),['な','に']);
     assert.deepEqual(wordWritingUnits(entry('魚','ja','さかな')).supported.map(c=>c.display),['さ','か','な']);
     assert.deepEqual(wordWritingUnits(entry('힣!')).unsupported,['힣','!']);
-    assert.deepEqual(wordWritingUnits(entry('う','ja')).supported,[]);
+    assert.deepEqual(wordWritingUnits(entry('うやネ','ja')).supported.map(c=>c.display),['う','や','ネ']);
   }finally{await server.close();}
 });

@@ -201,7 +201,7 @@ export default function Phase0({initialCharacterId, qa = false, config = WRITING
     {qa&&<header><p className="eyebrow">{t("言語交換日記 / PHASE 0")}</p><h1 ref={heading} tabIndex={-1}>{t("慢慢寫，記住一筆。")}</h1><p>{t("共用書寫練習 · 僅開放通過技術檢查的字元")}</p></header>}
     {qa&&<section className="notice">{t("132 字已列入索引；缺路徑或技術檢查失敗者不開放一般書寫。技術通過不等同字形與筆順人工認證。")}</section>}
     <section className="card" aria-label={t(qa?"書寫原型":"引導描寫")}>
-      {qa&&<label>{t("選擇字元")}<select aria-label={t("選擇書寫字元")} value={index} disabled={phase==='accepted'||phase==='drawing'} onChange={e => { const next=characters[Number(e.target.value)];if(onCharacterChange)onCharacterChange(next.id);else{reset();setIndex(Number(e.target.value));} }}>{characters.map((c,i)=><option key={c.id} value={i}>{c.display} · {t(c.label)}{c.technicalStatus==='failed'?t(' · QA 失敗'):''}</option>)}</select></label>}<p>{character.display} · {character.paths.length}{t(qa?" 筆 · 人工驗證待完成":" 筆")}{character.technicalStatus==='failed'?t(' · 僅供開發排查，未通過技術檢查'):''}</p>
+      {qa&&<label>{t("選擇字元")}<select aria-label={t("選擇書寫字元")} value={index} disabled={phase==='accepted'||phase==='drawing'} onChange={e => { const next=characters[Number(e.target.value)];if(onCharacterChange)onCharacterChange(next.id);else{reset();setIndex(Number(e.target.value));} }}>{characters.map((c,i)=><option key={c.id} value={i}>{c.display} · {t(c.label)}{c.technicalStatus==='failed'?t(' · QA 失敗'):''}</option>)}</select></label>}{qa&&<p>{character.display} · {character.paths.length}{t(qa?" 筆 · 人工驗證待完成":" 筆")}{character.technicalStatus==='failed'?t(' · 僅供開發排查，未通過技術檢查'):''}</p>}
       {qa&&<SpeechButton text={character.reading} language={character.language} label={character.category==='ko_consonants'?t`${character.display} 字母名稱`:character.display}/>}
       {qa&&<div className="buttons modes"><button aria-pressed={mode === 'guided'} onClick={() => { reset(); setMode('guided'); }}>{t("引導描寫")}</button><button aria-pressed={mode === 'free'} onClick={() => { reset(); setMode('free'); }}>{t("自由書寫")}</button></div>}
       {import.meta.env.DEV && qa && mode === 'guided' && <details className="tuning"><summary>{t("開發：練習容錯調整")}</summary><p>{t("調整會重置目前字元；僅此頁面暫存，不更新詞庫。筆順、方向與跳段限制不開放關閉。")}</p>{tuningFields.map(field => <label key={field.key}>{t(field.label)}：<output>{Math.round(tuning[field.key] * 100)}%</output><input type="range" aria-label={field.label} min={Math.round(field.min * 100)} max={Math.round(field.max * 100)} step="1" value={Math.round(tuning[field.key] * 100)} onChange={e => {
@@ -213,7 +213,10 @@ export default function Phase0({initialCharacterId, qa = false, config = WRITING
           return next;
         });
       }}/></label>)}<button onClick={() => { reset(); setTuning({ ...GUIDE_DEFAULTS, ...config.global,...(fullTrace?HANGUL_SETTINGS:{}),...(config!==WRITING_SETTINGS?config.global:{}) }); }}>{t("還原集中設定")}</button></details>}
+      <div className={qa?undefined:"guided-instructions"}>
       <p id={helpId}>{!qa?t("從亮起的起點順箭頭沿線描寫完整一筆，放開後自動判定。"):mode === 'guided' ? t`沿線描寫・${phase === 'completed' ? t('全部完成') : t`目前第 ${ink.length + 1} 筆`}；每筆至少沿線畫到 75%，再放開判定。只點一下或短拉不會補完。` : t`隱藏範本，自由寫完後提交判定（${character.paths.length} 筆）。`}</p>
+    {!qa&&<button className="guided-replay" aria-label={t("示範／重播")} disabled={phase==='accepted'||phase==='completed'} onClick={()=>{cancel();window.clearTimeout(acceptanceTimer.current);setAcceptedStroke(null);setReplayVersion(value=>value+1);setDemo(true);setStep(0);setPaused(false);}}>↻ {t("示範／重播")}</button>}
+      </div>
       {mode === 'guided' && <div className="writing-live-bar" data-state={liveRecovering?'recovering':liveReady?'ready':'drawing'} aria-hidden="true"><span style={{transform:`scaleX(${phase==='completed'?1:liveProgress})`}}/></div>}
       <svg role="img" ref={svg} className="writing" viewBox="0 0 1024 1024" preserveAspectRatio="xMidYMid meet" data-phase={phase} data-demo={demo} data-recovering={liveRecovering} data-ready={liveReady} aria-label={t`${character.display} 書寫區`} aria-describedby={helpId} onDragStart={e=>e.preventDefault()} onPointerDown={e => {
         if (active.current) { cancel(t('多指操作已取消此筆，請使用單指書寫。')); return; }
@@ -248,7 +251,8 @@ export default function Phase0({initialCharacterId, qa = false, config = WRITING
           return;
         }
         const events = e.nativeEvent.getCoalescedEvents?.() ?? [];
-        const samples = events.length ? events : [e];
+        const lastSample = events.at(-1);
+        const samples = lastSample?.clientX===e.clientX && lastSample.clientY===e.clientY ? events : [...events,e];
         for (let idx = 0; idx < samples.length; idx++) {
           const event = samples[idx];
           const point:Point|null = screenToSvg(e.currentTarget, event.clientX, event.clientY);
@@ -305,7 +309,6 @@ export default function Phase0({initialCharacterId, qa = false, config = WRITING
       {qa&&<div className="buttons controls"><button onClick={() => { reset(); setDemo(true); setMessage(t('依序觀看每一筆。')); }}>{t("示範／重播")}</button><button disabled={!demo} onClick={() => setPaused(!paused)}>{paused ? t('繼續') : t('暫停')}</button><button disabled={phase === 'accepted' || demo} onClick={() => { cancel(); rawInk.current = rawInk.current.slice(0, -1); setInk(ink.slice(0, -1)); setPhase('waiting'); }}>{t("退回一筆")}</button><button onClick={reset}>{t("清除")}</button><button disabled={demo || phase === 'drawing' || phase === 'accepted'} onClick={submit}>{t("提交判定")}</button>{mode === 'free' && <button onClick={() => setShowAnswer(!showAnswer)}>{showAnswer ? t('隱藏答案') : t('顯示答案')}</button>}</div>}
     </section>
     {qa&&<section className="card"><h2>{t("真人音訊審核")}</h2><p>{t("尚無真人錄音。日韓各 5 條調查記錄列於專案資料，未通過授權與人工檢聽，不提供播放。")}</p><p>{t("韓文字母名稱與音節實際讀音須分開審核。")}</p></section>}
-    {!qa&&<button className="guided-replay" aria-label={t("示範／重播")} disabled={phase==='accepted'||phase==='completed'} onClick={()=>{cancel();window.clearTimeout(acceptanceTimer.current);setAcceptedStroke(null);setReplayVersion(value=>value+1);setDemo(true);setStep(0);setPaused(false);}}>↻ {t("示範／重播")}</button>}
-    <footer><details><summary>{t("筆順來源與練習限制")}</summary><p>{character.components?character.components.map((part,i)=><React.Fragment key={i}><span lang="ko">{part.display}</span>：{part.creator} · {part.license} · <a href={part.source??undefined}>{t("固定版本來源")}</a><br/></React.Fragment>):<>{t("當前字元素材：")}{character.creator} · {character.license} · <a href={character.source ?? undefined}>{t("固定版本來源")}</a></>}{t("。原曲線與來源、授權、修改說明見 ")}<a href={`${import.meta.env.BASE_URL}strokes/catalog/`}>{t("字元資料及來源頁")}</a>。</p><p>{t("132 字索引，129 字技術可試寫；技術通過不等同教師人工驗證。判定僅供練習，手機與教師審查待完成。")}</p>{character.components&&<p>{t("字塊由既有筆畫縮放與定位組成；組合筆畫採 ")}<a href={`${import.meta.env.BASE_URL}strokes/sources/CC-BY-SA-4.0.txt`}>CC BY-SA 4.0</a>{t("，各原作者與授權如上。字形與筆順仍待教師確認。")}</p>}</details></footer>
+    <footer><details><summary>{t("筆順來源與練習限制")}</summary><p>{character.components?character.components.map((part,i)=><React.Fragment key={i}><span lang="ko">{part.display}</span>：{part.creator} · {part.license} · <a href={part.source??undefined}>{t("固定版本來源")}</a><br/></React.Fragment>):<>{t("當前字元素材：")}{character.creator} · {character.license} · <a href={character.source ?? undefined}>{t("固定版本來源")}</a></>}{t("。原曲線與來源、授權、修改說明見 ")}<a href={`${import.meta.env.BASE_URL}strokes/catalog/`}>{t("字元資料及來源頁")}</a>。</p><p>{t("132 字索引；技術通過不等同教師人工驗證。判定僅供練習，手機與教師審查待完成。")}</p>{character.components&&<p>{t("字塊由既有筆畫縮放與定位組成；組合筆畫採 ")}<a href={`${import.meta.env.BASE_URL}strokes/sources/CC-BY-SA-4.0.txt`}>CC BY-SA 4.0</a>{t("，各原作者與授權如上。字形與筆順仍待教師確認。")}</p>}</details></footer>
   </Container>;
 }

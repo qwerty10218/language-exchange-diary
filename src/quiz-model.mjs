@@ -1,9 +1,11 @@
 import inventory from '../data/character_inventory.json' with { type:'json' };
 import { graphemes } from './word-letters.mjs';
+import { localDateKey } from './game-state.mjs';
+import { syllableParts } from './hangul-blocks.mjs';
 export const LEARNING_KEY='language-exchange-diary:learning:v2';
 const LEGACY_KEY='language-exchange-diary:review:v1';
-const DAY=86400000;
-/** @typedef {{correct:number,wrong:number,streak:number,lastPracticed:number|null,nextReview:number|null,state:'new'|'practicing'|'mastered'|'due',legacyReview?:'remembered'|'forgotten'}} LearningRecord */
+const REVIEW_DAYS = [1, 3, 7, 14, 30];
+/** @typedef {{correct:number,wrong:number,streak:number,lastPracticed:number|null,nextReview:number|null,state:'new'|'practicing'|'mastered'|'due',legacyReview?:'remembered'|'forgotten',hangulErrors?:Record<string,number>}} LearningRecord */
 /** @typedef {Record<string,LearningRecord>} LearningRecords */
 /** @typedef {{id:string,entry:any,prompt:string,answer:string,tokens:string[],script:'hiragana'|'katakana'|'mixed'|'hangul'}} Question */
 /** @returns {LearningRecord} */
@@ -14,13 +16,32 @@ export function learningState(record,now=Date.now()) {
   if(record.streak>=5) return 'mastered';
   return record.correct+record.wrong>0 || record.legacyReview ? 'practicing':'new';
 }
-/** @param {LearningRecords} records @returns {LearningRecords} */
-export function gradeWord(records,id,correct,now=Date.now()) {
+/** @param {LearningRecords} records @param {string} id @param {boolean} correct @param {number} [now] @param {{expected:string,typed:string}} [evidence] @returns {LearningRecords} */
+export function gradeWord(records,id,correct,now=Date.now(),evidence=undefined) {
   if(!/^(ja|ko)-[a-z0-9-]+$/.test(id) || !Number.isFinite(now)) throw Error('Invalid grade');
-  const previous=records[id]??newRecord(), streak=correct?previous.streak+1:0;
-  const next={...previous,correct:previous.correct+(correct?1:0),wrong:previous.wrong+(correct?0:1),streak,lastPracticed:now,
-    nextReview:correct?now+[1,3,7,14,30][Math.min(streak-1,4)]*DAY:now,
-    state:correct?(streak>=5?'mastered':'practicing'):'due'};
+  const previous = records[id] ?? newRecord();
+  const sameDay = previous.lastPracticed !== null && localDateKey(previous.lastPracticed) === localDateKey(now);
+  const mayAdvance = !sameDay && (previous.nextReview === null || now >= previous.nextReview);
+  const streak = correct ? previous.streak + (mayAdvance ? 1 : 0) : 0;
+  const interval = correct ? REVIEW_DAYS[Math.min(Math.max(streak - 1, 0), REVIEW_DAYS.length - 1)] : 1;
+  const due = new Date(now);
+  due.setDate(due.getDate() + interval);
+  const next = {
+    ...previous,
+    correct: previous.correct + (correct ? 1 : 0),
+    wrong: previous.wrong + (correct ? 0 : 1),
+    streak,
+    lastPracticed: now,
+    nextReview: correct && !mayAdvance && previous.nextReview !== null ? previous.nextReview : due.getTime(),
+    state: streak >= REVIEW_DAYS.length ? 'mastered' : 'practicing',
+  };
+  if (!correct && id.startsWith('ko-') && evidence) {
+    const errors = hangulMistakes(evidence.expected, evidence.typed);
+    if (errors.length) {
+      next.hangulErrors = { ...previous.hangulErrors };
+      for (const item of errors) next.hangulErrors[item] = (next.hangulErrors[item] ?? 0) + 1;
+    }
+  }
   return {...records,[id]:/** @type {LearningRecord} */(next)};
 }
 export function summarize(entries,records,now=Date.now()) {
@@ -34,6 +55,24 @@ export function summarize(entries,records,now=Date.now()) {
   return stats;
 }
 export const normalizeAnswer=text=>String(text??'').normalize('NFKC').normalize('NFC').trim();
+export function hangulMistakes(expected, typed) {
+  const target = graphemes(normalizeAnswer(expected)), input = graphemes(normalizeAnswer(typed));
+  if (target.length !== input.length) return [];
+  const errors = new Set();
+  for (let i = 0; i < target.length; i++) {
+    if (target[i] === input[i]) continue;
+    const a = syllableParts(target[i]), b = syllableParts(input[i]);
+    if (!a || !b) continue;
+    errors.add(target[i]);
+    if (a.initial !== b.initial) errors.add(a.initial);
+    if (a.vowel !== b.vowel) errors.add(a.vowel);
+    for (let j = 0; j < a.final.length; j++) {
+      if (a.final[j] !== b.final[j]) errors.add(a.final[j]);
+    }
+  }
+  return [...errors];
+}
+
 const aliases=text=>[...new Set(text.split(/[、；;，,]/u).map(s=>s.trim()).filter(Boolean))];
 /** @returns {{questions:Question[],excluded:{id:string,reason:string}[]}} */
 export function buildQuestions(entries,language) {
@@ -115,6 +154,9 @@ export function hangulKeys(question,questions) {
 function validRecord(r) {
   return r&&typeof r==='object'&&['correct','wrong','streak'].every(k=>Number.isSafeInteger(r[k])&&r[k]>=0)&&r.streak<=r.correct&&
     ['lastPracticed','nextReview'].every(k=>r[k]===null||typeof r[k]==='number'&&Number.isFinite(r[k])&&r[k]>=0)&&
+    (!('hangulErrors' in r) || (r.hangulErrors && typeof r.hangulErrors === 'object' &&
+      !Array.isArray(r.hangulErrors) && Object.entries(r.hangulErrors).every(([key,count]) =>
+        /^[ㄱ-ㅣ가-힣]$/u.test(key) && Number.isSafeInteger(count) && count > 0))) &&
     ['new','practicing','mastered','due'].includes(r.state)&&(!('legacyReview'in r)||['remembered','forgotten'].includes(r.legacyReview));
 }
 /** @returns {{records:LearningRecords,error:string|null,readOnly:boolean}} */

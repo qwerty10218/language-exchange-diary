@@ -31,7 +31,11 @@ test('daily XP, streak progression, gentle reset and 7-day notebook stamps', () 
   const nextMorning = rolloverDay(state, day2);
   assert.equal(nextMorning.todayXp, 0);
   assert.equal(nextMorning.streak, 1);
-  const afterDay2 = awardActivity(nextMorning, { xp: 20, correct: 3 }, day2);
+  const partial = awardActivity(nextMorning, { xp: 20, correct: 3 }, day2);
+  assert.equal(partial.streak, 1);
+  assert.equal(weekStamps(partial, day2).at(-1).stamped, false);
+  const afterDay2 = awardActivity(partial, { rounds: 1 }, day2);
+  assert.deepEqual(awardActivity(afterDay2, { rounds: 1 }, day2).history, afterDay2.history);
   assert.equal(afterDay2.streak, 2);
   assert.equal(afterDay2.bestStreak, 2);
   assert.equal(afterDay2.totalXp, 35);

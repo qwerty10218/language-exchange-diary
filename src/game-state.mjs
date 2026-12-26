@@ -70,12 +70,12 @@ export function awardActivity(state, { xp = 0, rounds = 0, correct = 0, strokes 
   const addRounds = Math.max(0, Math.round(rounds));
   const addCorrect = Math.max(0, Math.round(correct));
   const addStrokes = Math.max(0, Math.round(strokes));
-  const didWork = addXp > 0 || addRounds > 0 || addCorrect > 0 || addStrokes > 0 || !!writingId;
+  const finishedPractice = addRounds > 0;
 
   let streak = current.streak;
   let lastActiveDate = current.lastActiveDate;
   let history = current.history;
-  if (didWork) {
+  if (finishedPractice) {
     if (lastActiveDate === today) streak = Math.max(1, streak);
     else if (lastActiveDate === yesterday) streak = current.streak + 1;
     else streak = 1;
