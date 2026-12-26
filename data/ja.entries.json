@@ -1020,5 +1020,47 @@
     "notes": "2026-12-23 Gary 更正當日推薦：以 AI 推薦的 みせ 替代原先拒絕的 すっきり。み＝mi（みみ、みち 具既有教學證據）；せ＝se（在既有詞庫 すみません、すいません 出現，但未找到教學歷史教授證據，本次作新接觸假名）。二拍，輸入 mise。依 12/10 常態授權預設已教，實際教學日未核實。",
     "review_status": "needs_review",
     "audio": null
+  },
+  {
+    "id": "ja-fuku",
+    "language": "ja",
+    "kind": "word",
+    "text": "服",
+    "meaning_zh": "衣服",
+    "reading": "ふく",
+    "romaji": "fuku",
+    "personal_mnemonic": null,
+    "examples": [],
+    "notes": "2026-12-24 Gary 明確確認已將今日推薦詞交給朋友。ふ＝fu（教學紀錄尚無教授證據，作新接觸）、く＝ku（くつ、くま 等有教學證據）。兩拍，輸入 fuku。",
+    "review_status": "needs_review",
+    "audio": null
+  },
+  {
+    "id": "ja-keeki",
+    "language": "ja",
+    "kind": "word",
+    "text": "ケーキ",
+    "meaning_zh": "蛋糕",
+    "reading": "ケーキ",
+    "romaji": "kēki",
+    "personal_mnemonic": null,
+    "examples": [],
+    "notes": "2026-12-26 使用者提供日韓對照；英文 cake 的外來語，ケ＋長音符號ー＋キ，輸入 ke-ki。未逐詞確認實際教授。",
+    "review_status": "needs_review",
+    "audio": null
+  },
+  {
+    "id": "ja-miru",
+    "language": "ja",
+    "kind": "word",
+    "text": "見る",
+    "meaning_zh": "看、觀看",
+    "reading": "みる",
+    "romaji": "miru",
+    "personal_mnemonic": null,
+    "examples": [],
+    "notes": "2026-12-26 Gary 指定。み＝mi、る＝ru，輸入 miru。實際教授日期未確認。",
+    "review_status": "needs_review",
+    "audio": null
   }
 ]
