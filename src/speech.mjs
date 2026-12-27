@@ -1,3 +1,11 @@
+import koreanClips from '../data/ko-speech-clips.json' with { type: 'json' };
+
+export function bundledSpeechURL(text, language, base = import.meta.env?.BASE_URL ?? '/') {
+  if (language !== 'ko') return null;
+  const key = text.normalize('NFC').trim();
+  return Object.hasOwn(koreanClips, key) ? base + 'audio/ko-v1/' + koreanClips[key] + '.mp3' : null;
+}
+
 export const speechLocale = language => language === 'ja' ? 'ja-JP' : 'ko-KR';
 export const matchingVoices = (voices, language) => voices.filter(v => v.lang?.replaceAll('_','-').toLowerCase().split('-')[0] === language);
 // Enhanced/Online/Default names are preferences, never a claim of measured voice quality.
@@ -22,10 +30,11 @@ export function entrySpeechText(entry) {
 // Keep strong references until utterance finishes so Chromium V8 GC never drops callbacks.
 const activeUtterances = new Set();
 
-/** @type {{supported:boolean,voices:SpeechSynthesisVoice[],owner:string|null,status:string,message:string}} */
-export const EMPTY_SPEECH = Object.freeze({supported:false,voices:[],owner:null,status:'idle',message:''});
+/** @type {{supported:boolean,clipsSupported:boolean,voices:SpeechSynthesisVoice[],owner:string|null,status:string,message:string}} */
+export const EMPTY_SPEECH = Object.freeze({supported:false,clipsSupported:false,voices:[],owner:null,status:'idle',message:''});
 export function createSpeechPlayer(getEnvironment=()=>typeof window==='undefined'?null:window,stopOnHash=true) {
   let snapshot=EMPTY_SPEECH, environment=null, engine=null, utterance=null, generation=0, timer, voiceTimer;
+  let media, releaseClip;
   const listeners=new Set();
   const publish=next=>{snapshot={...snapshot,...next};listeners.forEach(fn=>fn());};
   const clearTimer=()=>{if(timer!==undefined){clearTimeout(timer);timer=undefined;}};
@@ -34,8 +43,8 @@ export function createSpeechPlayer(getEnvironment=()=>typeof window==='undefined
   const releaseUtterance=()=>{if(utterance){activeUtterances.delete(utterance);utterance=null;}};
   const stop=(owner)=>{
     if(owner!==undefined&&snapshot.owner!==owner)return;
-    const wasActive=snapshot.owner!==null||Boolean(engine?.speaking||engine?.pending);
-    generation++;clearTimer();releaseUtterance();
+    const wasActive=Boolean(utterance||engine?.speaking||engine?.pending);
+    generation++;clearTimer();releaseUtterance();releaseClip?.();
     // Avoid calling cancel() when completely idle: Windows Chromium can abort the next speak() call.
     if(wasActive){try{engine?.cancel();}catch{}}
     publish({owner:null,status:'idle',message:''});
@@ -48,7 +57,7 @@ export function createSpeechPlayer(getEnvironment=()=>typeof window==='undefined
       listeners.add(listener);
       if(listeners.size===1){
         environment=getEnvironment();engine=environment?.speechSynthesis;
-        publish({supported:!!(engine&&environment?.SpeechSynthesisUtterance)});
+        publish({supported:!!(engine&&environment?.SpeechSynthesisUtterance),clipsSupported:!!environment?.Audio});
         refresh();engine?.addEventListener('voiceschanged',refresh);
         if(engine&&!(snapshot.voices.length)){clearVoiceTimer();voiceTimer=setTimeout(refresh,300);}
         if(stopOnHash)environment?.addEventListener?.('hashchange',stopOnNavigation);
@@ -61,14 +70,54 @@ export function createSpeechPlayer(getEnvironment=()=>typeof window==='undefined
     },
     stop,
     play(owner,text,language,uri='',rate=1){
-      const hadActive=snapshot.owner!==null||Boolean(engine?.speaking||engine?.pending);
-      generation++;clearTimer();releaseUtterance();
+      const hadActive=Boolean(utterance||engine?.speaking||engine?.pending);
+      generation++;clearTimer();releaseUtterance();releaseClip?.();
       if(hadActive){try{engine?.cancel();}catch{}}
       refresh();
       const matches=[...matchingVoices(snapshot.voices,language)].sort((a,b)=>rank(b)-rank(a));
       const primary=preferredVoice(snapshot.voices,language,uri);
+      if (!snapshot.supported || !primary) {
+        const clip = bundledSpeechURL(text, language);
+        if (clip && environment?.Audio) {
+          // Reuse the element that was unlocked by the sound choice or a manual click.
+          media ??= new environment.Audio();
+          const token = generation;
+          const finish = (error = '') => {
+            if (token !== generation || !releaseClip) return;
+            clearTimer();
+            releaseClip();
+            publish({owner:error?owner:null,status:error?'error':'idle',message:error});
+          };
+          const started = () => {
+            if (token !== generation) return;
+            clearTimer();
+            publish({status:'speaking',message:''});
+          };
+          const ended = () => finish();
+          const unavailable = () => finish('韓文備用音檔無法播放，請確認網路後點播放重試。');
+          media.addEventListener('playing', started);
+          media.addEventListener('ended', ended);
+          media.addEventListener('error', unavailable);
+          releaseClip = () => {
+            media.removeEventListener('playing', started);
+            media.removeEventListener('ended', ended);
+            media.removeEventListener('error', unavailable);
+            media.pause();
+            releaseClip = undefined;
+          };
+          publish({owner,status:'loading',message:''});
+          media.src = clip;
+          media.playbackRate = rate === .8 ? .8 : 1;
+          timer = setTimeout(unavailable, 6000);
+          media.play().catch(error => {
+            if (error.name === 'NotAllowedError') finish('瀏覽器限制自動發音，請點播放啟用聲音。');
+            else unavailable();
+          });
+          return;
+        }
+      }
       if(!snapshot.supported||!primary||!text.trim()) {
-        publish({owner,status:'error',message:`裝置尚無${language==='ja'?'日文':'韓文'}語音，請先在系統下載對應聲音，或改用 Edge／手機瀏覽器開啟。`});
+        publish({owner,status:'error',message:language==='ja'?'裝置尚無日文語音。':'裝置尚無韓文語音，這一題也沒有備用音檔。'});
         return;
       }
       const candidates=[primary,...matches.filter(v=>v!==primary)];

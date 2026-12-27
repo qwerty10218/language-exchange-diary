@@ -1,6 +1,8 @@
+import {statSync} from 'node:fs';
+import clips from '../data/ko-speech-clips.json' with {type:'json'};
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createSpeechPlayer,preferredVoice,entrySpeechText,speechLocale} from '../src/speech.mjs';
+import {createSpeechPlayer,preferredVoice,entrySpeechText,speechLocale,bundledSpeechURL} from '../src/speech.mjs';
 const voice=(lang,name='System',extra={})=>({lang,name,voiceURI:`${lang}-${name}`,localService:true,...extra});
 function setup(voices=[]) {
   const events=new EventTarget(),document=new EventTarget();document.hidden=false;
@@ -68,5 +70,50 @@ test('閒置時不無故呼叫 cancel()，且當首選語音無 onstart 即結�
     assert.match(s.player.getSnapshot().message,/預覽視窗|瀏覽器/);
   } finally {
     s.unsubscribe();
+  }
+});
+
+
+test('站內韓文備用清單可對應到有效音檔，不接受未收錄文字',()=>{
+  for (const text of ['안녕하세요','인정','기역','인']) assert.ok(Object.hasOwn(clips,text));
+  for (const text of Object.keys(clips)) {
+    const url = bundledSpeechURL(text,'ko','/');
+    assert.ok(url, text);
+    assert.ok(statSync(new URL('../public'+url,import.meta.url)).size>100, text);
+  }
+  assert.equal(bundledSpeechURL('우유','ja'),null);
+  assert.equal(bundledSpeechURL('private user note','ko'),null);
+});
+
+test('韓文備用音檔等待真實播放事件，可切題停止，並提示點擊解鎖', async ()=>{
+  let media;
+  class Audio extends EventTarget {
+    constructor(){super();media=this;}
+    pause(){this.paused=true;}
+    play(){this.paused=false;return this.blocked?Promise.reject(new DOMException('Blocked','NotAllowedError')):Promise.resolve();}
+  }
+  const player=createSpeechPlayer(()=>({Audio}));
+  const unsubscribe=player.subscribe(()=>{});
+  try {
+    player.play('one','우유','ko','',.8);
+    assert.equal(player.getSnapshot().status,'loading');
+    assert.equal(media.playbackRate,.8);
+    media.dispatchEvent(new Event('playing'));
+    assert.equal(player.getSnapshot().status,'speaking');
+    player.stop('one');
+    assert.equal(media.paused,true);
+    player.play('two','인정','ko');
+    assert.equal(player.getSnapshot().owner,'two');
+    media.dispatchEvent(new Event('ended'));
+    assert.equal(player.getSnapshot().status,'idle');
+    media.blocked=true;
+    player.play('three','인정','ko');
+    await Promise.resolve();
+    assert.equal(player.getSnapshot().status,'error');
+    assert.match(player.getSnapshot().message,/請點播放/);
+    player.play('four','這不是韓文','ko');
+    assert.match(player.getSnapshot().message,/沒有備用音檔/);
+  } finally {
+    unsubscribe();
   }
 });
