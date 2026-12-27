@@ -220,7 +220,7 @@ function MvpContent({chineseScript,changeScript,username,openProfile,autoSpeech,
     },
     initialLearning.readOnly||initialGame.readOnly||!!initialProgress.error,
   );
-  useEffect(() => { setFeedbackPrefs(gameState.prefs); }, [gameState.prefs]);
+  useEffect(() => { setFeedbackPrefs({...gameState.prefs,sound:gameState.prefs.sound&&autoSpeech}); }, [gameState.prefs,autoSpeech]);
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     const update = () => {if(currentPage()==='library'&&page==='word')restoreScroll.current=wordOrigins.current[language].scroll;setPage(currentPage());};
