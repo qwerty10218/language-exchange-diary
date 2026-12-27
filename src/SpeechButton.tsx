@@ -25,16 +25,22 @@ export default function SpeechButton({text,language,label=text,compact=false,aut
   const voices=matchingVoices(state.voices,language) as SpeechSynthesisVoice[];
   const selected=preferredVoice(voices,language,voice) as SpeechSynthesisVoice|null;
   const own=state.owner===id,busy=own&&(state.status==='loading'||state.status==='speaking');
-  useEffect(()=>()=>speechPlayer.stop(id),[id,text,language]);
+  useEffect(()=>()=>{lastAuto.current=null;speechPlayer.stop(id);},[id,text,language]);
   useEffect(() => {
     if (!automatic || !autoSpeech) {
+      if(lastAuto.current!==null)speechPlayer.stop(id);
       lastAuto.current = null;
       return;
     }
     const utterance = language + ':' + text;
     if (!selected || !text.trim() || lastAuto.current === utterance) return;
-    lastAuto.current = utterance;
-    speechPlayer.play(id,text,language,voice,rate);
+    // Defer until the mounted prompt survives effect cleanup, including React's dev-mode remount.
+    const frame=requestAnimationFrame(()=>{
+      if(lastAuto.current===utterance)return;
+      lastAuto.current=utterance;
+      speechPlayer.play(id,text,language,voice,rate);
+    });
+    return ()=>cancelAnimationFrame(frame);
   }, [automatic,autoSpeech,selected,text,id,language,voice,rate]);
   if(!text.trim())return compact?<span className="word-speech-unavailable">{t("讀音待確認")}</span>:<p className="device-note">{t("此詞讀音待確認，暫不提供朗讀。")}</p>;
   if(compact) {
@@ -47,7 +53,7 @@ export default function SpeechButton({text,language,label=text,compact=false,aut
         <span aria-hidden="true">{busy?'■':'▶'}</span> {busy?t('停止'):t('聽發音')}
       </button>
       {state.supported&&!selected&&<span className="word-speech-unavailable">{t`裝置未安裝${language==='ja'?'日文':'韓文'}語音`}</span>}
-      {own&&state.message&&<span role="status" className="word-speech-unavailable">{t(state.message)}</span>}
+      {own&&state.message&&<span role="status" className="word-speech-unavailable">{t(state.message)} {t("點聽發音重試。")}</span>}
     </div>;
   }
   return <div className="speech-control">

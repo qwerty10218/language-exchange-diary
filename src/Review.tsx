@@ -1,12 +1,14 @@
 import {useChinese} from './Chinese';
+import SpeechButton from './SpeechButton';
+import {entrySpeechText} from './speech.mjs';
 import { useReducer, useState } from 'react';
 import { emptySession, reviewSession } from './review-session.mjs';
 import { reviewPool, reviewQueue } from './learning.mjs';
 import type { Entry, Language } from './types';
 
 type Progress = Record<string, 'remembered' | 'forgotten'>;
-type Props = { entries: Entry[]; language: Language; progress: Progress; onAnswer: (id: string, status: 'remembered' | 'forgotten') => void; onBrowse: () => void };
-export default function Review({ entries, language, progress, onAnswer, onBrowse }: Props) {
+type Props = { active:boolean; entries: Entry[]; language: Language; progress: Progress; onAnswer: (id: string, status: 'remembered' | 'forgotten') => void; onBrowse: () => void };
+export default function Review({ active, entries, language, progress, onAnswer, onBrowse }: Props) {
   const {t}=useChinese();
   const [limit, setLimit] = useState<number | 'all'>(5), [includeStrong, setIncludeStrong] = useState(false);
   const [{queue,index,revealed,remembered},dispatch]=useReducer(reviewSession,undefined,emptySession);
@@ -39,6 +41,7 @@ export default function Review({ entries, language, progress, onAnswer, onBrowse
     <div className="flashcard notebook-panel">
       <p className="section-kicker">{language === 'ko' ? 'KOREAN' : 'JAPANESE'}{t(" · 想想中文意思")}</p>
       <h2 className="flashcard-word" lang={language}>{entry.text}</h2>
+      <SpeechButton key={entry.id+":"+index} text={entrySpeechText(entry)} language={language} compact automatic={active}/>
       {!revealed ? <><p className="muted">{t("不急，先在心裡想一下。")}</p><button className="primary-button" aria-expanded="false" onClick={() => dispatch({type:'reveal'})}>{t("翻開答案")}</button></> : <div className="flashcard-answer" aria-live="polite">
         <h3>{t(entry.meaning_zh || '詞義待確認')}</h3>
         {entry.reading && <p lang={language}>{entry.reading}</p>}

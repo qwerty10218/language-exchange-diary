@@ -43,6 +43,11 @@ export async function linkProgress(storage,username,code,records,game,cards) {
 
 export function queueProgress(storage,data) {
   if(!getSyncLink(storage)) return false;
+  recordProgressEvent(storage,data);
+  return true;
+}
+
+export function recordProgressEvent(storage,data) {
   const event={...data,id:crypto.randomUUID()};
   if(!validSyncEvent(event)) throw Error('invalid_local');
   save(storage,QUEUE+event.id,event);
@@ -60,7 +65,7 @@ function getInbox(storage,link) {
 const unique=events=>[...new Map(events.map(event=>[event.id,event])).values()];
 function pending(storage,link,inbox) {
   const seen=new Set(inbox.events.map(e=>e.id));
-  const events=[link.baseline];
+  const events=link.baseline?[link.baseline]:[];
   for(let i=0;i<storage.length;i++){
     const key=storage.key(i);
     if(key?.startsWith(QUEUE)){
@@ -78,7 +83,7 @@ async function sendProgress(send,endpoint,code,body) {
   try{
     return await send(endpoint,{
       method:'POST',cache:'no-store',credentials:'omit',redirect:'error',signal:controller.signal,
-      headers:{'Content-Type':'application/json',Authorization:'Bearer '+code},
+      headers:{'Content-Type':'application/json',...(code?{Authorization:'Bearer '+code}:{})},
       body:JSON.stringify(body),
     });
   }catch{
@@ -97,12 +102,34 @@ export async function checkSyncAccount(endpoint,rawUsername,rawCode) {
 }
 export async function exchangeProgress({storage,link,code,endpoint,send=fetch}) {
   if(await syncAccount(link.username,code)!==link.account) throw Error('invalid_credentials');
+  return exchange(storage,link,(cursor,events)=>sendProgress(send,endpoint,code,{
+    username:link.username,cursor,events,create:events.some(event=>event.type==='baseline'),
+  }));
+}
+
+export function profileEndpoint(configured) {
+  return configured ? new URL('/v2/profile',configured).href : null;
+}
+
+export async function findProfile(endpoint,username,create=false,send=fetch) {
+  const response=await sendProgress(send,endpoint,null,{action:create?'create':'lookup',username});
+  if(!response.ok)throw Error('remote_unavailable');
+  const result=await response.json();
+  if(result.username!==username||typeof result.exists!=='boolean')throw Error('invalid_response');
+  return result.exists;
+}
+
+export function exchangeProfile({storage,username,endpoint,send=fetch}) {
+  return exchange(storage,{account:username},(cursor,events)=>sendProgress(send,endpoint,null,{
+    action:'sync',username,cursor,events,
+  }));
+}
+
+async function exchange(storage,link,request) {
   for(let attempt=0;attempt<100;attempt++){
     const inbox=getInbox(storage,link);
     const batch=pending(storage,link,inbox).slice(0,MAX_BATCH);
-    const response=await sendProgress(send,endpoint,code,{
-      username:link.username,cursor:inbox.cursor,events:batch,create:batch.some(event=>event.type==='baseline'),
-    });
+    const response=await request(inbox.cursor,batch);
     if(!response.ok)throw Error('remote_unavailable');
     const page=await response.json();
     if(!Array.isArray(page.events)||!page.events.every(validSyncEvent)||!Number.isSafeInteger(page.cursor)||

@@ -40,13 +40,14 @@ export default function GuidedWriting({
   const done=position>=supported.length;
   useLayoutEffect(()=>{if(visible)window.scrollTo({top:0,behavior:'instant'});},[visible]);
   useEffect(()=>{if(visible)heading.current?.focus({preventScroll:true});},[visible,done]);
-  const speechText = entry ? entrySpeechText(entry) : (single?.reading ?? '');
-  const speechLabel = entry ? entry.text : (single?.display ?? '');
+  const current = supported[position];
+  const speechText = (current?.reading || (entry ? entrySpeechText(entry) : single?.reading)) ?? '';
+  const speechLabel = current?.display ?? entry?.text ?? single?.display ?? '';
 
   return <main className="guided-session" data-single-unit={supported.length===1 || undefined}>
     <div className="guided-topbar">
       <button className="text-button" onClick={onBack}>{entry?t('← 返回單字'):t('← 返回字母表')}</button>
-      {speechText && <SpeechButton text={speechText} language={language} label={speechLabel} compact automatic={visible}/>}
+      {speechText && <SpeechButton key={position+":"+attempt} text={speechText} language={language} label={speechLabel} compact automatic={visible&&!done}/>}
     </div>
     <div className="guided-title-row">
       <h1 ref={heading} tabIndex={-1} lang={language}>{entry?.text??single?.display}</h1>

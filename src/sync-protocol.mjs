@@ -38,7 +38,7 @@ export function validSyncEvent(e) {
       e.errors.every(x=>hangul.test(x)) && (!e.errors.length||(!e.correct&&e.word.startsWith('ko-')));
     case 'activity': return only(e,['id','at','type','xp','rounds','correct','strokes','writingId']) &&
       ['xp','rounds','correct','strokes'].every(k=>integer(e[k],1000)) &&
-      (e.writingId===null||ink.test(e.writingId));
+      (e.writingId===null||ink.test(e.writingId)||(typeof e.writingId==="string"&&e.writingId.startsWith("word:")&&word.test(e.writingId.slice(5))));
     default: return false;
   }
 }

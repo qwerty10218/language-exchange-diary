@@ -391,7 +391,21 @@ main.mvp-body { max-width:1200px; padding:0 36px 40px; margin:auto; }
   .pwa-banner { margin:8px 14px 0; font-size:.8rem; }
 }
 
-.sync-form { display: grid; gap: .75rem; }
-.sync-form label { display: grid; gap: .35rem; }
-.sync-form input { min-width: 0; width: 100%; font: inherit; padding: .55rem; }
-.sync-actions { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+.profile-dialog {
+  box-sizing:border-box; width:min(29rem,calc(100% - 1.5rem)); max-height:calc(100dvh - 2rem);
+  overflow:auto; padding:clamp(.9rem,4vw,1.5rem); border:1px solid var(--control-border);
+  border-radius:1rem; background:var(--paper); color:var(--ink);
+}
+.profile-dialog::backdrop { background:color-mix(in srgb,var(--ink) 65%,transparent); }
+.profile-dialog header { display:flex; align-items:center; justify-content:space-between; gap:.75rem; }
+.profile-dialog h2,.profile-dialog p { margin:.35rem 0 .7rem; }
+.profile-name,.profile-sound { margin-top:.8rem; }
+.profile-name form,.profile-name label { display:grid; gap:.4rem; }
+.profile-name input { box-sizing:border-box; min-width:0; width:100%; min-height:44px; font:inherit; padding:.55rem; }
+.profile-actions,.profile-bar,.sound-memory { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; }
+.profile-actions button,.profile-close { min-height:44px; }
+.profile-close { min-width:44px; }
+.sound-memory { margin:0 0 .6rem; border:1px solid var(--line); border-radius:.5rem; }
+.sound-memory label { display:flex; min-height:36px; align-items:center; gap:.25rem; }
+.profile-bar { margin-bottom:.8rem; }
+.speech-start-note { margin:.5rem auto; padding:.5rem .9rem; max-width:45rem; color:var(--ink); background:var(--soft); }

@@ -9,14 +9,14 @@ import SpeechButton from './SpeechButton';
 import { playCorrect, playWrong, playCelebration } from './sound-fx.mjs';
 
 const stateLabels={new:'新詞',practicing:'練習中',mastered:'已掌握',due:'待複習'};
-type Props={active:boolean;entries:Entry[];language:Language;records:LearningRecords;preferredId:string|null;onGrade:(id:string,correct:boolean,evidence?:{expected:string;typed:string})=>void;onLookup:()=>void;storageError:string|null;onActivity?:(delta:{xp?:number;rounds?:number;correct?:number})=>void};
-export default function Quiz({active,entries,language,records,preferredId,onGrade,onLookup,storageError,onActivity}:Props) {
+type Props={storage:Pick<Storage,"getItem"|"setItem"|"removeItem">;active:boolean;entries:Entry[];language:Language;records:LearningRecords;preferredId:string|null;onGrade:(id:string,correct:boolean,evidence?:{expected:string;typed:string})=>void;onLookup:()=>void;storageError:string|null;onActivity?:(delta:{xp?:number;rounds?:number;correct?:number})=>void};
+export default function Quiz({storage,active,entries,language,records,preferredId,onGrade,onLookup,storageError,onActivity}:Props) {
   const {t}=useChinese();
   const {questions,excluded}=useMemo(()=>buildQuestions(entries,language),[entries,language]);
   const key = 'language-exchange-diary:quiz:v1:' + language;
   const [initial] = useState(() => {
     try {
-      const data = JSON.parse(localStorage.getItem(key) ?? 'null');
+      const data = JSON.parse(storage.getItem(key) ?? 'null');
       if (!data || data.version !== 1) return null;
       const saved = data.session;
       const question = questions.find(q => q.id === saved?.question?.id && q.answer === saved.question.answer);
@@ -36,13 +36,13 @@ export default function Quiz({active,entries,language,records,preferredId,onGrad
   const hadQuestion=useRef(Boolean(initial));
   useEffect(() => {
     try {
-      const raw=localStorage.getItem(key);
+      const raw=storage.getItem(key);
       if (raw && JSON.parse(raw)?.version !== 1) {setResumeError(true);return;}
       if (session.question) {
-        localStorage.setItem(key,JSON.stringify({version:1,session,mode,size,script}));
+        storage.setItem(key,JSON.stringify({version:1,session,mode,size,script}));
         hadQuestion.current=true;
       } else if (hadQuestion.current) {
-        localStorage.removeItem(key);
+        storage.removeItem(key);
         hadQuestion.current=false;
       }
     } catch {setResumeError(true);}
@@ -114,7 +114,7 @@ export default function Quiz({active,entries,language,records,preferredId,onGrad
         <p className="device-note">{t("共 ")}{q.tokens.length}{t(" 格，一格一個字元")}{language==='ja'?t('；小假名與「ー」各占一格'):t('，空白也占一格')}。</p>
         {language==='ko'&&<label className="hangul-input">{t("也可使用韓文鍵盤")}<input aria-label={t("輸入韓文答案")} lang="ko" value={session.answer} disabled={!!session.result} onChange={e=>dispatch({type:'input',answer:e.target.value})} autoComplete="off" autoCapitalize="off" spellCheck={false}/></label>}
         {!session.result?<div className="quiz-actions"><button disabled={!session.answer} onClick={()=>dispatch({type:'delete'})}>{t("⌫ 刪除上一字")}</button><button type="button" disabled={graphemes(session.answer).length>=q.tokens.length} onClick={hint}>{t("💡 提示 1 字")}</button><button className="primary-button" disabled={graphemes(session.answer).length!==q.tokens.length} onClick={submit}>{t("確認答案")}</button></div>:<div className="quiz-feedback" role="status"><h3>{session.result.correct?t('✓ 答對了！'):t('✕ 還沒拼對，再試一次。')}</h3><p>{t("正確答案：")}<strong lang={language}>{q.answer}</strong></p>{q.entry.personal_mnemonic&&<p>{t("朋友的原始記音：")}<span data-preserve-script="true">{q.entry.personal_mnemonic}</span></p>}<p>{session.result.counted?t('已記錄本次答題結果。'):t('本題已記錄一次；訂正不重複計入統計。')}</p><div className="quiz-actions">{!session.result.correct&&<button onClick={()=>dispatch({type:'edit'})}>{t("修改再試")}</button>}<button className="primary-button" onClick={next}>{session.index>=session.total?t('查看本輪結果'):t('下一題 →')}</button></div></div>}
-        {session.result&&<SpeechButton text={q.answer} language={language} label={t("本題正確答案")} automatic={active}/>}
+        <SpeechButton key={q.id+":"+session.index} text={q.answer} language={language} label={t("本題發音")} compact automatic={active}/>
       </section>
       <section className="quiz-keyboard" aria-label={language==='ja'?t('假名選擇區'):t('韓文音節選擇區')}>
         {language==='ja'?<><div className="choice-row"><button aria-pressed={script==='hiragana'} onClick={()=>setScript('hiragana')}>{t("平假名")}</button><button aria-pressed={script==='katakana'} onClick={()=>setScript('katakana')}>{t("片假名")}</button></div><div className="alphabet-grid">{kanaGrid(letters.basic).map((c,i)=>c===null?<span key={`blank-${i}`} aria-hidden="true"/>:<button key={c} lang="ja" aria-label={t`輸入 ${c}`} disabled={!!session.result} onClick={()=>dispatch({type:'add',character:c})}>{c}</button>)}</div><details className="extra-kana" open={q.tokens.some(c=>letters.extra.includes(c))}><summary>{t("濁音、半濁音、小假名與長音符號")}</summary><div className="alphabet-grid">{letters.extra.map(c=><button key={c} lang="ja" aria-label={t`輸入 ${c}`} disabled={!!session.result} onClick={()=>dispatch({type:'add',character:c})}>{c}</button>)}</div></details></>:<><p className="device-note">{t("點選音節組字，或使用上方韓文鍵盤；單字的子音／母音拆解可到 40 音表查看。")}</p><div className="alphabet-grid hangul-keyboard">{hangulKeys(q,questions).map(c=><button key={c} lang="ko" aria-label={t`輸入 ${c===' '?t('空白'):c}`} disabled={!!session.result} onClick={()=>dispatch({type:'add',character:c})}>{c===' '?t('空白'):c}</button>)}</div></>}
