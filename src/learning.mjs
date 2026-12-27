@@ -45,7 +45,7 @@ export function loadProgress(getStorage) {
     return { progress: {}, error: '本機練習紀錄無法讀取；本次進度只會暫存，重新整理後不保留。原紀錄未覆寫。' };
   }
 }
-/** @param {() => Storage} getStorage @param {Progress} progress */
+/** @param {() => Pick<Storage,"setItem">} getStorage @param {Progress} progress */
 export function saveProgress(getStorage, progress) {
   try {
     getStorage().setItem(PROGRESS_KEY, JSON.stringify({ version: 1, entries: progress }));

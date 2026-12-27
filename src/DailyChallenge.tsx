@@ -39,6 +39,7 @@ type WriteStep = {
 type ChallengeStep = ChoiceStep | MatchStep | WriteStep;
 
 type Props = {
+  storage: Pick<Storage,"getItem"|"setItem">;
   entries: Entry[];
   language: Language;
   records: LearningRecords;
@@ -48,7 +49,7 @@ type Props = {
   onExit: () => void;
 };
 
-export default function DailyChallenge({ entries, language, records, streak, onGrade, onActivity, onExit }: Props) {
+export default function DailyChallenge({ storage, entries, language, records, streak, onGrade, onActivity, onExit }: Props) {
   const { t } = useChinese();
   const key = 'language-exchange-diary:challenge:v1:' + language;
   const speechState = useSyncExternalStore(speechPlayer.subscribe, speechPlayer.getSnapshot, () => EMPTY_SPEECH);
@@ -60,7 +61,7 @@ export default function DailyChallenge({ entries, language, records, streak, onG
   const signature = JSON.stringify(entries.map(entry => [entry.id, entry.text, entry.meaning_zh, entry.reading]));
   const [loaded] = useState(() => {
     try {
-      const raw = localStorage.getItem(key);
+      const raw = storage.getItem(key);
       if (raw === null) return { snapshot: null, blocked: false };
       const data = JSON.parse(raw);
       if (!data || data.version !== 1) return { snapshot: null, blocked: true };
@@ -106,16 +107,18 @@ export default function DailyChallenge({ entries, language, records, streak, onG
   useEffect(() => {
     if (!steps.length || loaded.blocked) return;
     try {
-      localStorage.setItem(key, JSON.stringify({
+      storage.setItem(key, JSON.stringify({
         version: 1, signature, steps, index, combo, peakCombo, xpEarned, correctCount,
         answeredCount, selectedOption, stepDone, stepCorrect, matchedIds, roundFinished,
       }));
-      localStorage.setItem('language-exchange-diary:challenge-lang', language);
+      storage.setItem('language-exchange-diary:challenge-lang', language);
     } catch { setResumeError(true); }
   }, [key, language, signature, steps, index, combo, peakCombo, xpEarned, correctCount, answeredCount,
     selectedOption, stepDone, stepCorrect, matchedIds, roundFinished, loaded.blocked]);
 
   const step = steps[index];
+  const [matchSpeech,setMatchSpeech]=useState<{stepId:string;wordId:string}|null>(null);
+  const matchEntry=step?.kind==='match'?entries.find(entry=>entry.id===(matchSpeech?.stepId===step.id?matchSpeech.wordId:step.leftOrder[0])):undefined;
 
   const resetStepUi = () => {
     setSelectedOption(null);
@@ -273,7 +276,7 @@ export default function DailyChallenge({ entries, language, records, streak, onG
           </p>
           {step.kind === 'listen' ? (
             <div className="challenge-listen-box">
-              <SpeechButton text={entrySpeechText(step.entry)} language={language} label={t('聽題目')} compact />
+              <SpeechButton key={step.id} text={entrySpeechText(step.entry)} language={language} label={t('聽題目')} compact automatic />
               <p className="muted">{t('點擊聽發音，選出正確的意思')}</p>
             </div>
           ) : (
@@ -282,6 +285,7 @@ export default function DailyChallenge({ entries, language, records, streak, onG
                 {step.direction === 'to_meaning' ? step.prompt : t(step.prompt)}
               </h2>
               {step.reading && <p className="challenge-reading" lang={language}>{step.reading}</p>}
+              <SpeechButton key={step.id} text={entrySpeechText(step.entry)} language={language} label={t("本題發音")} compact automatic/>
             </>
           )}
 
@@ -322,7 +326,6 @@ export default function DailyChallenge({ entries, language, records, streak, onG
                 <p>{t('朋友的記音：')}<span data-preserve-script="true">{step.entry.personal_mnemonic}</span></p>
               )}
               <div className="quiz-actions">
-                <SpeechButton text={entrySpeechText(step.entry)} language={language} label={step.entry.text} compact automatic />
                 <button type="button" className="primary-button" onClick={advance}>
                   {index + 1 >= steps.length ? t('查看通關結果 →') : t('下一題 →')}
                 </button>
@@ -336,6 +339,7 @@ export default function DailyChallenge({ entries, language, records, streak, onG
         <section className={`notebook-panel challenge-card${stepDone ? ' answer-correct' : ''}`}>
           <p className="section-kicker">{t('字義配對消消樂 · 點兩兩配對')}</p>
           <p className="muted">{t`已配對 ${matchedIds.length}／${step.pairs.length} 組`}</p>
+          {matchEntry&&<SpeechButton key={step.id} text={entrySpeechText(matchEntry)} language={language} label={t("配對詞語發音")} compact automatic/>}
           <div className="match-columns">
             <div className="match-col">
               {step.leftOrder.map(id => {
@@ -351,7 +355,7 @@ export default function DailyChallenge({ entries, language, records, streak, onG
                     aria-pressed={selected}
                     className={`match-tile${matched ? ' is-matched' : ''}${wrong ? ' is-wrong' : ''}`}
                     lang={language}
-                    onClick={() => pickLeft(id, step)}
+                    onClick={() => {setMatchSpeech({stepId:step.id,wordId:id});pickLeft(id, step);}}
                   >
                     {matched ? '✓ ' : ''}{pair.text}
                   </button>
@@ -402,6 +406,7 @@ export default function DailyChallenge({ entries, language, records, streak, onG
             </div>
             <button type="button" className="text-button" onClick={advance}>{t('略過手寫 →')}</button>
           </div>
+          <SpeechButton key={step.id} text={step.character.reading||entrySpeechText(step.entry)} language={language} label={step.character.display} compact automatic/>
           <Suspense fallback={<p role="status">{t('載入書寫畫布…')}</p>}>
             <Phase0
               key={step.id}

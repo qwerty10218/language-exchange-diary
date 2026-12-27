@@ -28,6 +28,7 @@ export default function SpeechButton({text,language,label=text,compact=false,aut
   useEffect(()=>()=>speechPlayer.stop(id),[id,text,language]);
   useEffect(() => {
     if (!automatic || !autoSpeech) {
+      if(lastAuto.current!==null)speechPlayer.stop(id);
       lastAuto.current = null;
       return;
     }
@@ -47,7 +48,7 @@ export default function SpeechButton({text,language,label=text,compact=false,aut
         <span aria-hidden="true">{busy?'■':'▶'}</span> {busy?t('停止'):t('聽發音')}
       </button>
       {state.supported&&!selected&&<span className="word-speech-unavailable">{t`裝置未安裝${language==='ja'?'日文':'韓文'}語音`}</span>}
-      {own&&state.message&&<span role="status" className="word-speech-unavailable">{t(state.message)}</span>}
+      {own&&state.message&&<span role="status" className="word-speech-unavailable">{t(state.message)} {t("點聽發音重試。")}</span>}
     </div>;
   }
   return <div className="speech-control">

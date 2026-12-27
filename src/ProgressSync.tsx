@@ -1,135 +1,154 @@
-import {useCallback, useEffect, useRef, useState} from 'react';
-import {CODE_KEY, exchangeProgress, generateSyncCode, getSyncLink, checkSyncAccount, linkProgress, projectProgress, queueProgress} from './progress-sync.mjs';
-type UiTranslate=(text:string)=>string;
+import {useCallback,useEffect,useRef,useState,useSyncExternalStore} from 'react';
+import {exchangeProfile,findProfile,profileEndpoint,projectProgress,recordProgressEvent} from './progress-sync.mjs';
+import {normalizeProfileName} from './study-profile.mjs';
+import {EMPTY_SPEECH,preferredVoice,speechPlayer} from './speech.mjs';
+import type {Language} from './types';
 
-const endpoint=import.meta.env.VITE_PROGRESS_SYNC_URL as string|undefined;
+export function previewSpeech() {
+  const language:Language=preferredVoice(speechPlayer.getSnapshot().voices,'ja')?'ja':'ko';
+  speechPlayer.play('welcome-audio',language==='ja'?'こんにちは':'안녕하세요',language);
+}
+
+export const endpoint=profileEndpoint(import.meta.env.VITE_PROGRESS_SYNC_URL);
+type Translate=(text:string)=>string;
 type SyncState=ReturnType<typeof projectProgress>;
-type Link=NonNullable<ReturnType<typeof getSyncLink>>;
+type PracticeStore=ReturnType<typeof import('./study-profile.mjs').profileStorage>;
 
-export function useProgressSync(read:()=>SyncState,apply:(next:SyncState)=>boolean,readOnly:boolean) {
-  const [link,setLink]=useState<Link|null>(()=>{
-    try{return getSyncLink(localStorage);}catch{return null;}
-  });
-  const [code,setCode]=useState('');
+export function useProgressSync(username:string|null,storage:PracticeStore,read:()=>SyncState,apply:(next:SyncState)=>boolean,readOnly:boolean) {
   const [message,setMessage]=useState('');
   const [busy,setBusy]=useState(false);
-  const active=useRef(false), failed=useRef(false);
+  const active=useRef(false), failed=useRef(false), mounted=useRef(false);
   const timer=useRef<number|undefined>(undefined);
-  const latest=useRef({read,apply,readOnly,link,code});
-  latest.current={read,apply,readOnly,link,code};
-  const refresh=useCallback(async (target?:Link,secret?:string)=>{
-    const state=latest.current;
-    const account=target??state.link;
-    const key=secret??state.code;
-    if(!endpoint||!account||!key||active.current||state.readOnly||failed.current)return;
+  const latest=useRef({read,apply,readOnly});
+  latest.current={read,apply,readOnly};
+  const refresh=useCallback(async ()=>{
+    if(!endpoint||!username||active.current||latest.current.readOnly||failed.current)return;
     active.current=true;
     setBusy(true);
     try{
-      const events=await exchangeProgress({storage:localStorage,link:account,code:key,endpoint});
+      const events=await exchangeProfile({storage,username,endpoint});
+      if(!mounted.current)return;
       if(failed.current||!latest.current.apply(projectProgress(events,latest.current.read().game)))throw Error('local_storage');
-      setMessage('已同步並讀回進度。');
+      setMessage('進度已同步。');
     } catch {
-      setMessage('同步未完成。進度仍保留在這台裝置，連線後可重試。');
+      if(mounted.current)setMessage('同步未完成。可繼續練習，恢復連線後會重試。');
     } finally {
       active.current=false;
-      setBusy(false);
+      if(mounted.current)setBusy(false);
     }
-  },[]);
+  },[storage,username]);
   const defer=useCallback(()=>{
     if(timer.current!==undefined)window.clearTimeout(timer.current);
-    timer.current=window.setTimeout(()=>void refresh(),850);
+    timer.current=window.setTimeout(()=>void refresh(),600);
   },[refresh]);
   useEffect(()=>{
-    if(!endpoint||!link)return;
-    try{
-      const saved=sessionStorage.getItem(CODE_KEY);
-      if(saved){setCode(saved);void refresh(link,saved);}
-    } catch {/* Manual unlock remains available. */}
-  },[link,refresh]);
-  useEffect(()=>{
-    if(!code)return;
+    mounted.current=true;
+    if(!endpoint||!username)return;
+    void refresh();
     const onResume=()=>{if(document.visibilityState==='visible')defer();};
+    const onVisibility=()=>{if(document.visibilityState==='visible')defer();};
     window.addEventListener('online',onResume);
     window.addEventListener('focus',onResume);
+    document.addEventListener('visibilitychange',onVisibility);
     return ()=>{
+      mounted.current=false;
       window.removeEventListener('online',onResume);
       window.removeEventListener('focus',onResume);
+      document.removeEventListener('visibilitychange',onVisibility);
       if(timer.current!==undefined)window.clearTimeout(timer.current);
     };
-  },[code,defer]);
-  const connect=async (username:string,secret:string,create:boolean)=>{
-    if(!endpoint||readOnly||active.current)return;
+  },[username,refresh,defer]);
+  const queue=(data:Parameters<typeof recordProgressEvent>[1])=>{
+    if(!username||readOnly)return;
     try{
-      if(!create&&!latest.current.link)await checkSyncAccount(endpoint,username,secret);
-      const {records,game,cards}=latest.current.read();
-      const linked=await linkProgress(localStorage,username,secret,records,game,cards);
-      setLink(linked);
-      const key=secret.trim().toLowerCase();
-      setCode(key);
-      try{sessionStorage.setItem(CODE_KEY,key);}catch{/* Keep the code only in memory if needed. */}
-      await refresh(linked,key);
-    } catch (error) {
-      const reason=error instanceof Error?error.message:'';
-      setMessage(reason==='different_account'
-        ?'本瀏覽器已連結其他同步資料，請使用另一個瀏覽器設定檔。'
-                :reason==='remote_unavailable'
-          ?'目前無法連到同步服務，請稍後重試。'
-          :'無法連結。請核對使用者名稱及 48 碼同步碼。');
-    }
-  };
-  const queue=(data:Parameters<typeof queueProgress>[1])=>{
-    if(readOnly)return;
-    try{
-      if(queueProgress(localStorage,data))defer();
+      recordProgressEvent(storage,data);
+      defer();
     } catch {
       failed.current=true;
       setMessage('此裝置無法保存同步佇列，已暫停同步。');
     }
   };
-  const pause=()=>{
-    if(active.current)return;
-    try{sessionStorage.removeItem(CODE_KEY);}catch{/* Session reset still clears the in-memory code. */}
-    setCode('');
-    setMessage('已暫停連線。這台裝置仍可練習，重新連結後會補傳。');
-  };
-  const copyCode=async()=>{
-    if(code)await navigator.clipboard.writeText(code);
-  };
-  return {enabled:!!endpoint,link,busy,message,connected:!!code,readOnly,connect,refresh,pause,queue,copyCode};
+  return {busy,message,refresh,queue};
 }
 
-export function ProgressSyncSettings({sync,t}:{sync:ReturnType<typeof useProgressSync>;t:UiTranslate}) {
-  const [username,setUsername]=useState('');
-  const [code,setCode]=useState('');
-  const [generated,setGenerated]=useState(false);
-  const [copied,setCopied]=useState(false);
-  if(!sync.enabled)return null;
-  return <details className="home-settings">
-    <summary>{t('跨裝置同步')}</summary>
-    <p>{t('同步單字複習、打卡與手寫完成進度。進行中的題目保留在原裝置。')}</p>
-    {sync.readOnly?<p>{t('此裝置的原始進度無法讀取，同步已停用。')}</p>:sync.connected
-      ?<div className="sync-actions">
-        <strong>{sync.link?.username}</strong>
-        <button type="button" onClick={()=>void sync.refresh()} disabled={sync.busy}>{t('立即同步')}</button>
-        <button type="button" onClick={async()=>{
-          try{await sync.copyCode();setCopied(true);}catch{setCopied(false);}
-        }}>{t(copied?'已複製':'複製同步碼')}</button>
-        <button type="button" onClick={sync.pause} disabled={sync.busy}>{t('暫停連線')}</button>
-      </div>
-      :<form className="sync-form" onSubmit={e=>{e.preventDefault();void sync.connect(sync.link?.username??username,code,generated);}}>
-        <label>{t('使用者名稱')} <input value={sync.link?.username??username}
-          onChange={e=>setUsername(e.target.value)} readOnly={!!sync.link} required maxLength={32}
-          pattern="[A-Za-z0-9][A-Za-z0-9_\-]{2,31}" autoComplete="off" spellCheck={false}/></label>
-        <label>{t('同步碼')} <input value={code} onChange={e=>{setCode(e.target.value);setCopied(false);}}
-          type={generated?'text':'password'} required minLength={48} maxLength={48}
-          pattern="[A-Fa-f0-9]{48}" autoComplete="off" spellCheck={false}/></label>
-        <p>{t('在另一裝置輸入同一名稱和同步碼。請私下保存同步碼，以便重新連線。')}</p>
-        {generated&&<button type="button" onClick={async ()=>{
-          try{await navigator.clipboard.writeText(code);setCopied(true);}catch{setCopied(false);}
-        }}>{t(copied?'已複製':'複製同步碼')}</button>}
-        {!sync.link&&!generated&&<button type="button" onClick={()=>{setCode(generateSyncCode());setGenerated(true);}}>{t('產生同步碼')}</button>}
-        <button type="submit" className="primary-button" disabled={sync.busy}>{t('連結並同步')}</button>
-      </form>}
-    <p role="status">{t(sync.busy?'同步中…':sync.message)}</p>
-  </details>;
+export function WelcomeGate({name,profileOpen,closeProfile,selectProfile,signOut,sound,setSound,t}:{
+  name:string|null;profileOpen:boolean;closeProfile:()=>void;
+  selectProfile:(name:string)=>Promise<void>;signOut:()=>void;
+  sound:boolean|null;setSound:(value:boolean,remember:boolean)=>void;t:Translate;
+}) {
+  const dialog=useRef<HTMLDialogElement>(null);
+  const [input,setInput]=useState('');
+  const [confirm,setConfirm]=useState<string|null>(null);
+  const [busy,setBusy]=useState(false);
+  const [error,setError]=useState('');
+  const [remember,setRemember]=useState(false);
+  const open=profileOpen||sound===null;
+  const speech=useSyncExternalStore(speechPlayer.subscribe,speechPlayer.getSnapshot,()=>EMPTY_SPEECH);
+  useEffect(()=>{
+    const modal=dialog.current;
+    if(open&&!modal?.open)modal?.showModal();
+    if(!open&&modal?.open)modal.close();
+  },[open]);
+  useEffect(()=>{if(!profileOpen){setConfirm(null);setInput('');setError('');}},[profileOpen]);
+  const continueWith=async (username:string,create=false)=>{
+    if(!endpoint||busy)return;
+    setBusy(true);
+    setError('');
+    try{
+      const exists=await findProfile(endpoint,username,create);
+      if(exists){await selectProfile(username);setConfirm(null);setInput('');}
+      else setConfirm(username);
+    }catch{setError('目前無法讀取練習紀錄，請稍後重試。');}
+    finally{setBusy(false);}
+  };
+  return <>
+    <dialog ref={dialog} className="profile-dialog" aria-labelledby="profile-title" onCancel={e=>{
+      e.preventDefault();
+      if(!busy&&profileOpen)closeProfile();
+    }}>
+      <header>
+        <h2 id="profile-title">{t(profileOpen?'開始練習':'這次要開啟聲音嗎？')}</h2>
+        {profileOpen&&<button className="profile-close" type="button" aria-label={t(name?'關閉':'訪客練習')} disabled={busy} onClick={closeProfile}>×</button>}
+      </header>
+      {sound===null&&<section className="profile-sound">
+        {profileOpen&&<p>{t('這次要開啟聲音嗎？')}</p>}
+        <fieldset className="sound-memory">
+          <legend>{t('套用至')}</legend>
+          <label><input type="radio" name="sound-memory" checked={!remember} onChange={()=>setRemember(false)}/> {t('僅此次')}</label>
+          <label><input type="radio" name="sound-memory" checked={remember} onChange={()=>setRemember(true)}/> {t('記住選擇')}</label>
+        </fieldset>
+        <div className="profile-actions">
+          <button type="button" className="primary-button" onClick={()=>setSound(true,remember)}>{t('開啟聲音')}</button>
+          <button type="button" onClick={()=>setSound(false,remember)}>{t('關閉聲音')}</button>
+        </div>
+      </section>}
+      {profileOpen&&endpoint&&<section className="profile-name">
+        {name&&<p>{t('目前使用中')} · <strong>{name}</strong></p>}
+        {confirm?<div>
+          <p>{t('找不到練習紀錄。要為這個名稱建立新紀錄嗎？')} <strong>{confirm}</strong></p>
+          <div className="profile-actions">
+            <button type="button" className="primary-button" disabled={busy} onClick={()=>void continueWith(confirm,true)}>{t('建立紀錄')}</button>
+            <button type="button" disabled={busy} onClick={()=>setConfirm(null)}>{t('取消')}</button>
+          </div>
+        </div>:<form onSubmit={e=>{
+          e.preventDefault();
+          const normalized=normalizeProfileName(input);
+          if(normalized)void continueWith(normalized);
+          else setError('請輸入 3–32 個英文字母、數字、底線或連字號，開頭須為字母或數字。');
+        }}>
+          <label>{t('使用者名稱')} <input value={input} onChange={e=>{setInput(e.target.value);setError('');}}
+            placeholder="gary" autoComplete="username" spellCheck={false} maxLength={64} required disabled={busy}/></label>
+          <div className="profile-actions">
+            <button type="submit" className="primary-button" disabled={busy}>{t('繼續')}</button>
+            {name?<button type="button" disabled={busy} onClick={signOut}>{t('登出')}</button>
+              :<button type="button" disabled={busy} onClick={closeProfile}>{t('以訪客練習')}</button>}
+          </div>
+        </form>}
+        <p className="device-note">{t('知道名稱的人可讀寫該名稱的練習紀錄。請勿使用私人資料。訪客練習不保存，舊進度不會匯入。')}</p>
+        {busy&&<p role="status">{t('讀取紀錄中…')}</p>}
+        {error&&<p role="alert">{t(error)}</p>}
+      </section>}
+    </dialog>
+    {sound===true&&speech.owner==='welcome-audio'&&speech.message&&<p className="speech-start-note" role="status">{t(speech.message)} {t('可點題旁的發音鍵重試。')}</p>}
+  </>;
 }

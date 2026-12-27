@@ -24,7 +24,7 @@ const activeUtterances = new Set();
 
 /** @type {{supported:boolean,voices:SpeechSynthesisVoice[],owner:string|null,status:string,message:string}} */
 export const EMPTY_SPEECH = Object.freeze({supported:false,voices:[],owner:null,status:'idle',message:''});
-export function createSpeechPlayer(getEnvironment=()=>typeof window==='undefined'?null:window) {
+export function createSpeechPlayer(getEnvironment=()=>typeof window==='undefined'?null:window,stopOnHash=true) {
   let snapshot=EMPTY_SPEECH, environment=null, engine=null, utterance=null, generation=0, timer, voiceTimer;
   const listeners=new Set();
   const publish=next=>{snapshot={...snapshot,...next};listeners.forEach(fn=>fn());};
@@ -51,7 +51,7 @@ export function createSpeechPlayer(getEnvironment=()=>typeof window==='undefined
         publish({supported:!!(engine&&environment?.SpeechSynthesisUtterance)});
         refresh();engine?.addEventListener('voiceschanged',refresh);
         if(engine&&!(snapshot.voices.length)){clearVoiceTimer();voiceTimer=setTimeout(refresh,300);}
-        environment?.addEventListener?.('hashchange',stopOnNavigation);
+        if(stopOnHash)environment?.addEventListener?.('hashchange',stopOnNavigation);
         environment?.document?.addEventListener?.('visibilitychange',hide);
       }
       return ()=>{
@@ -132,4 +132,5 @@ export function createSpeechPlayer(getEnvironment=()=>typeof window==='undefined
     },
   };
 }
-export const speechPlayer=createSpeechPlayer();
+// The app cancels before mounting the next prompt, so the deferred hashchange must not cancel the new audio.
+export const speechPlayer=createSpeechPlayer(undefined,false);
