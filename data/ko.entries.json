@@ -1874,5 +1874,19 @@
     "notes": "2026-12-26 Gary 提供。原記音 Yin jeong，原中文「认证」。인정（認定）意為認可或承認；인증（認證）意為認證或證明。",
     "review_status": "needs_review",
     "audio": null
+  },
+  {
+    "id": "ko-haksaeng",
+    "language": "ko",
+    "kind": "word",
+    "text": "학생",
+    "meaning_zh": "學生",
+    "reading": null,
+    "romaji": "haksaeng",
+    "personal_mnemonic": "hag seong",
+    "examples": [],
+    "notes": "2026-12-28 使用者提供；朋友原始記音 hag seong，原釋義 学生。漢字：學生。",
+    "review_status": "needs_review",
+    "audio": null
   }
 ]
