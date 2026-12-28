@@ -1062,5 +1062,19 @@
     "notes": "2026-12-26 Gary 指定。み＝mi、る＝ru，輸入 miru。實際教授日期未確認。",
     "review_status": "needs_review",
     "audio": null
+  },
+  {
+    "id": "ja-yume",
+    "language": "ja",
+    "kind": "word",
+    "text": "夢",
+    "meaning_zh": "夢、夢想",
+    "reading": "ゆめ",
+    "romaji": "yume",
+    "personal_mnemonic": null,
+    "examples": [],
+    "notes": "2026-12-28 每日 AI 推薦。ゆ＝yu（教學歷史未找到教授證據，本次作新接觸）；め＝me（つめ 具既有教學證據）。兩假名，輸入 yume。依 12/10 常態授權預設已教，實際教授日期未核實。",
+    "review_status": "needs_review",
+    "audio": null
   }
 ]
