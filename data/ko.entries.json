@@ -1888,5 +1888,25 @@
     "notes": "2026-12-28 使用者提供；朋友原始記音 hag seong，原釋義 学生。漢字：學生。",
     "review_status": "needs_review",
     "audio": null
+  },
+  {
+    "id": "ko-rosyeon",
+    "language": "ko",
+    "kind": "word",
+    "text": "로션",
+    "meaning_zh": "乳液",
+    "reading": null,
+    "romaji": "rosyeon",
+    "personal_mnemonic": null,
+    "examples": [
+      {
+        "text": "로션을 발라요.",
+        "meaning_zh": "擦乳液。",
+        "reading": null
+      }
+    ],
+    "notes": "2026-12-29 Gary 提供韓文詞。로＝ro、션＝syeon，標準羅馬字 rosyeon；未提供朋友原始記音，不代為補寫。",
+    "review_status": "needs_review",
+    "audio": null
   }
 ]

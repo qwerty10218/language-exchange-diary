@@ -1076,5 +1076,25 @@
     "notes": "2026-12-28 每日 AI 推薦。ゆ＝yu（教學歷史未找到教授證據，本次作新接觸）；め＝me（つめ 具既有教學證據）。兩假名，輸入 yume。依 12/10 常態授權預設已教，實際教授日期未核實。",
     "review_status": "needs_review",
     "audio": null
+  },
+  {
+    "id": "ja-tomodachi",
+    "language": "ja",
+    "kind": "word",
+    "text": "友達",
+    "meaning_zh": "朋友",
+    "reading": "ともだち",
+    "romaji": "tomodachi",
+    "personal_mnemonic": null,
+    "examples": [
+      {
+        "text": "友達と話す。",
+        "meaning_zh": "和朋友聊天。",
+        "reading": "ともだちとはなす。"
+      }
+    ],
+    "notes": "2026-12-29 Gary 指定當日日文搭配詞，取代 AI 候選。と（to）＋も（mo）＋だ（da，た的濁音）＋ち（chi），輸入 tomodachi；實際教授未確認。",
+    "review_status": "needs_review",
+    "audio": null
   }
 ]

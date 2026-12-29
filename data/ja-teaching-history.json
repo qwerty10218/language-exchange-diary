@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "last_updated_on": "2026-12-28",
+  "last_updated_on": "2026-12-29",
   "scope": "使用者每日教朋友的日文單字；不是朋友所有已知日文的完整清單。",
   "status_definitions": {
     "friend_knows": "朋友已經學過，使用者明確轉述；不能因此推定是使用者教的。",
@@ -653,6 +653,16 @@
       "confirmed_on": "2026-12-28",
       "actually_taught_on": null,
       "evidence": "2026-12-28 使用者給韓文原記音 hag seong、中文 学生，按每日規則收錄 학생 並選定 AI 推薦 夢（ゆめ／yume）。ゆ 無既有教學歷史教授證據；め 有 つめ 的教學證據。依 12/10 常態授權預設已教，未逐詞核實實際教授日。",
+      "in_ja_word_bank": true
+    },
+    {
+      "kana": "ともだち",
+      "meaning_zh": "朋友",
+      "status": "recommended_only",
+      "recommendation_dates": [],
+      "confirmed_on": null,
+      "actually_taught_on": null,
+      "evidence": "2026-12-29 Gary 提供韓文 로션，並明確改指定日文 友達（ともだち／tomodachi）。為使用者指定詞，不套用 AI 推薦預設已教；收錄與排重，實際教授未確認。",
       "in_ja_word_bank": true
     }
   ]
