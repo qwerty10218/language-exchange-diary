@@ -32,3 +32,6 @@
 .writing[data-demo="false"] .completed-ink{stroke-width:6px;vector-effect:non-scaling-stroke}
 .writing-head{pointer-events:none}.writing-head circle{fill:var(--canvas);stroke:var(--focus);stroke-width:2}.writing-head path{fill:none;stroke:var(--focus);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media(forced-colors:active){.active-route{stroke:CanvasText}.writing[data-demo="false"] .live-ink{stroke:Highlight}.writing-head circle{fill:Canvas;stroke:Highlight}.writing-head path{stroke:Highlight}}
+
+/* Real touch ink follows the finger; only completed strokes snap to the model. */
+.writing[data-demo="false"] .finger-ink{stroke:var(--focus);pointer-events:none}
