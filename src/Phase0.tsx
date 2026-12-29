@@ -13,6 +13,7 @@ import {createTracingStroke,tracingOptions,HANGUL_SETTINGS} from './tracing-engi
 import {playStroke,playCharacterComplete,playWrong,playRecovering} from './sound-fx.mjs';
 import './style.css';
 import SpeechButton from './SpeechButton';
+import WholeCharacterWriting from './WholeCharacterWriting';
 
 type Point = { x: number; y: number; time?:number };
 type Mode = 'guided' | 'free';
@@ -27,7 +28,13 @@ const tuningFields: { key: TuningKey; label: string; min: number; max: number }[
   { key: 'closeRatio', label: '原始軌跡貼近比例', min: .60, max: 1 },
 ];
 const pathFrom = (points: Point[]) => points.map((p, i) => `${i ? 'L' : 'M'}${p.x},${p.y}`).join(' ');
-export default function Phase0({initialCharacterId, qa = false, config = WRITING_SETTINGS,visible=true,snapshot,onSnapshot,onCharacterChange,onComplete,practiceCharacter}: {initialCharacterId?: string; practiceCharacter?:WritingCharacter; qa?: boolean; config?: typeof WRITING_SETTINGS;visible?:boolean;snapshot?:WritingSnapshot;onSnapshot?:(value:WritingSnapshot)=>void;onCharacterChange?:(id:string)=>void;onComplete?:()=>void}) {
+type Phase0Props={initialCharacterId?: string; practiceCharacter?:WritingCharacter; qa?: boolean; config?: typeof WRITING_SETTINGS;visible?:boolean;snapshot?:WritingSnapshot;onSnapshot?:(value:WritingSnapshot)=>void;onCharacterChange?:(id:string)=>void;onComplete?:()=>void};
+export default function Phase0(props:Phase0Props){
+  if(props.qa)return <LegacyTracingQA {...props}/>;
+  const character=props.practiceCharacter??writingCharacters.find(c=>c.id===props.initialCharacterId&&canPractice(c))??writingCharacters.find(canPractice);
+  return character?<WholeCharacterWriting character={character} visible={props.visible??true} snapshot={props.snapshot} onSnapshot={props.onSnapshot} onComplete={props.onComplete}/>:null;
+}
+function LegacyTracingQA({initialCharacterId, qa = true, config = WRITING_SETTINGS,visible=true,snapshot,onSnapshot,onCharacterChange,onComplete,practiceCharacter}: Phase0Props) {
   const {t}=useChinese();
   const heading=useRef<HTMLHeadingElement>(null);
   useEffect(()=>{if(visible&&qa)heading.current?.focus({preventScroll:true});},[visible]);
