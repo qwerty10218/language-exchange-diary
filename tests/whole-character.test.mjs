@@ -49,3 +49,28 @@ test('sloppy wrong glyphs stay distinguishable from the expected character',()=>
    }
   }
 });
+test('length is categorical: clearly directional straight strokes at 30–40% length pass',()=>{
+ for(const [glyph,index] of [['ㅗ',1],['ㅏ',0],['ㅜ',0],['ㅓ',0]]){
+   const c=lookup(glyph),target=c.paths[index],first=target[0];
+   for(const scale of [.30,.40]){
+     const shortened=target.map(p=>({x:first.x+(p.x-first.x)*scale,y:first.y+(p.y-first.y)*scale}));
+     const ink=c.paths.map((p,i)=>i===index?shortened:p);
+     const correct=judge(c,ink);
+     assert.ok(correct.ok,`${glyph} shortened ${scale}: ${JSON.stringify(correct)}`);
+     const reverse=judge(c,ink.map((p,i)=>i===index?[...p].reverse():p));
+     assert.equal(reverse.code,'direction',`${glyph} reversed short ${scale}: ${JSON.stringify(reverse)}`);
+   }
+   const tap=judge(c,c.paths.map((p,i)=>i===index?[first,{x:first.x+1,y:first.y+1}]:p));
+   assert.equal(tap.ok,false,`${glyph} tap`);
+ }
+});
+test('short and long stroke categories still reject swapped dot/long strokes, a tap, and opposing direction',()=>{
+ const c=lookup('シ'),start=c.paths[0][0],longStroke=c.paths[2],longStart=longStroke[0];
+ const substituted=c.paths.map((p,i)=>i===0?longStroke.map(q=>({x:start.x+q.x-longStart.x,y:start.y+q.y-longStart.y})):p);
+ assert.equal(judge(c,substituted).ok,false,'long curved stroke substituted for short mark');
+ const tiny=c.paths.map((p,i)=>i===2?[p[0],{x:p[0].x+2,y:p[0].y+3}]:p);
+ assert.equal(judge(c,tiny).code,'short','long stroke replaced with a tiny dot');
+ const single=lookup('ㅣ'),first=single.paths[0][0];
+ assert.equal(judge(single,[[first,{x:first.x,y:first.y+12}]]).ok,false,'single-stroke tap');
+ assert.equal(judge(single,[single.paths[0].slice().reverse()]).code,'direction');
+});

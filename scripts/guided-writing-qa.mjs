@@ -46,18 +46,16 @@ export async function guidedWritingQA(page,base,name,output){
   const canvas=()=>page.locator('.writing:visible');
   const current=()=>canvas().getAttribute('aria-label');
   const stroke=async(index,options={})=>drawWholeStroke(page,canvas(),index,options);
-  const check=()=>page.locator('.whole-controls:visible').getByRole('button',{name:'檢查',exact:true}).click();
   const clear=()=>page.locator('.whole-controls:visible').getByRole('button',{name:'清除',exact:true}).click();
   const finish=async()=>{
     const step=await page.locator('.guided-session:visible .guided-progress').innerText();
     const count=await canvas().locator('.guide').count(),written=await canvas().locator('.completed-ink').count();
     for(let i=written;i<count;i++)await stroke(i);
-    await check();
     await page.waitForFunction(step=>document.querySelector('[data-active-writing] .guided-progress')?.innerText!==step,step);
   };
   await page.goto(base+'#library');await open('なに');assert.match(await current(),/^な /);
   await stroke(0,{cancel:true});assert.equal(await canvas().locator('.completed-ink').count(),0);
-  await stroke(0);await check();assert.match(await page.locator('.whole-feedback:visible').innerText(),/少了/);await clear();
+  await stroke(0);await page.locator('.whole-feedback:visible').filter({hasText:'少了'}).waitFor();await clear();
   await stroke(0);await canvas().locator('.completed-ink').first().waitFor({state:'attached'});
   await nav('alphabet');await page.locator('.alphabet-grid button').filter({hasText:'あ'}).first().click();await page.getByRole('button',{name:'進入書寫練習',exact:true}).click();await open('なに');assert.equal(await canvas().locator('.completed-ink').count(),1);
   await finish();assert.match(await current(),/^に /);
