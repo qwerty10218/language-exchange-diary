@@ -36,16 +36,18 @@
 /* Real touch ink follows the finger; only completed strokes snap to the model. */
 .writing[data-demo="false"] .finger-ink{stroke:var(--focus);pointer-events:none}
 
-/* Whole-glyph practice: no per-stroke guide, progress, snap or start marker. */
-.whole-writing .whole-reference{opacity:.2;pointer-events:none}
-.whole-writing .whole-reference .guide{stroke:var(--ink);stroke-width:22}
+/* Whole-glyph hollow silhouette: all interior paths are removed together, with no centreline or crossing seams. */
+.whole-writing .whole-reference{opacity:.48;pointer-events:none}
+.whole-outline-mask{mask-type:luminance}
+.whole-writing .whole-reference .guide{stroke:var(--ink)}
+.guided-letter .whole-writing[data-phase="drawing"]{box-shadow:none}
 .whole-writing .whole-user-ink{pointer-events:none}
 .whole-writing[data-demo="true"] .whole-user-ink{opacity:.08}
-.whole-writing .whole-user-ink .ink{stroke-width:7px;vector-effect:non-scaling-stroke;stroke:var(--ink)}
+.whole-writing .whole-user-ink .live-ink{stroke-width:8px;vector-effect:non-scaling-stroke;stroke:var(--focus)}
+.whole-writing .whole-user-ink .completed-ink{stroke-width:6px;vector-effect:non-scaling-stroke;stroke:var(--ink)}
 .whole-character .whole-controls{display:flex;flex-wrap:nowrap;gap:6px;margin:.55rem 0 .15rem}
 .whole-character .whole-controls button{flex:1 1 auto;padding-inline:.45rem;white-space:nowrap;min-height:44px}
-.whole-character .whole-controls .primary-button{flex:2 1 auto;background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 .guided-letter.whole-character .whole-feedback{min-height:3.4em;margin:.35rem 0 0;line-height:1.45}
 .whole-character .whole-feedback[data-result="incorrect"]{color:var(--error)}
 .whole-character .whole-feedback[data-result="correct"]{color:var(--success)}
-@media(forced-colors:active){.whole-writing .whole-reference{opacity:.28}.whole-writing .whole-reference .guide,.whole-writing .whole-user-ink .ink{stroke:CanvasText}}
+@media(forced-colors:active){.whole-writing .whole-reference{opacity:.65}.whole-writing .whole-reference .guide,.whole-writing .whole-user-ink .completed-ink{stroke:CanvasText}.whole-writing .whole-user-ink .live-ink{stroke:Highlight}}

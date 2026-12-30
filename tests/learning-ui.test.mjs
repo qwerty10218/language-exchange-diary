@@ -30,9 +30,10 @@ test('實際 React 標記：獨立功能頁、完整字母表及不遺失的測�
       assert.ok(html.includes(`<span lang="${language}">${text}</span>`));
     }
     const japanesePractice=renderToStaticMarkup(createElement(Phase0,{initialCharacterId:'ja-a-hiragana'}));
-    assert.match(japanesePractice,/自由寫整個字，寫完再檢查/);
+    assert.match(japanesePractice,/沿空心字書寫，寫完自動前進/);
     assert.match(japanesePractice,/>看筆順<\/button>/);
-    assert.match(japanesePractice,/>檢查<\/button>/);
+    assert.doesNotMatch(japanesePractice,/>檢查<\/button>/);
+    assert.match(japanesePractice,/<mask[^>]+outline-mask/);
     assert.doesNotMatch(japanesePractice,/writing-track|writing-start|active-route|writing-live-bar/);
     assert.doesNotMatch(japanesePractice,/方向正確就自動補完|起拉觸發距離/);
     // Main practice remains mounted while the lab mounts a second canvas.
@@ -40,7 +41,7 @@ test('實際 React 標記：獨立功能頁、完整字母表及不遺失的測�
       createElement('div',{hidden:true},createElement(Phase0,{initialCharacterId:'ko-a'})),
       createElement(Phase0,{initialCharacterId:'ja-a-hiragana',qa:true})));
     const ids=[...canvases.matchAll(/\sid="([^"]+)"/g)].map(match=>match[1]);
-    assert.equal(ids.length,6);
+    assert.equal(ids.length,7);
     assert.equal(new Set(ids).size,ids.length,'Each canvas owns its SVG definitions and help text');
     for(const canvas of canvases.matchAll(/<svg\b[\s\S]*?<\/svg>/g)) {
       const html=canvas[0];
@@ -105,7 +106,7 @@ test('實際 React 標記：獨立功能頁、完整字母表及不遺失的測�
       const html=renderToStaticMarkup(createElement(Phase0,{initialCharacterId:character.id}));
       assert.ok(html.includes(`aria-label="${character.display} 書寫區"`));
       assert.equal((html.match(/class="guide"/g)??[]).length,character.strokeCount);
-      assert.match(html,/自由寫整個字/);assert.doesNotMatch(html,/方向正確就自動補完/);
+      assert.match(html,/沿空心字書寫/);assert.doesNotMatch(html,/方向正確就自動補完/);
     }
     const mieum=writingCharacters.find(c=>c.display==='ㅁ');
     const snapshot={ink:[mieum.paths[0]],rawInk:[[{x:100,y:100},{x:200,y:500}]],mode:'free',phase:'waiting',message:'已保留第一筆',demo:false,step:0,paused:true,showAnswer:false};
