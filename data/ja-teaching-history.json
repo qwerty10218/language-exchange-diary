@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "last_updated_on": "2026-12-29",
+  "last_updated_on": "2026-12-30",
   "scope": "使用者每日教朋友的日文單字；不是朋友所有已知日文的完整清單。",
   "status_definitions": {
     "friend_knows": "朋友已經學過，使用者明確轉述；不能因此推定是使用者教的。",
@@ -663,6 +663,18 @@
       "confirmed_on": null,
       "actually_taught_on": null,
       "evidence": "2026-12-29 Gary 提供韓文 로션，並明確改指定日文 友達（ともだち／tomodachi）。為使用者指定詞，不套用 AI 推薦預設已教；收錄與排重，實際教授未確認。",
+      "in_ja_word_bank": true
+    },
+    {
+      "kana": "ひも",
+      "meaning_zh": "細繩、繩帶",
+      "status": "taught_confirmed",
+      "recommendation_dates": [
+        "2026-12-30"
+      ],
+      "confirmed_on": "2026-12-30",
+      "actually_taught_on": null,
+      "evidence": "2026-12-30 Gary 提供韓文 수단（手段、方法），依每日規則查最新 main、Draft PR #16 詞庫原文／reading 與全部教學歷史，未收錄紐（ひも／himo）。ひ 無既有確認教授證據，も 具 くも 教學證據；兩假名生活實物詞。依 12/10 常態授權預設已教，非逐詞核實，實際教授日期未確認。",
       "in_ja_word_bank": true
     }
   ]

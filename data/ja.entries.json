@@ -1096,5 +1096,25 @@
     "notes": "2026-12-29 Gary 指定當日日文搭配詞，取代 AI 候選。と（to）＋も（mo）＋だ（da，た的濁音）＋ち（chi），輸入 tomodachi；實際教授未確認。",
     "review_status": "needs_review",
     "audio": null
+  },
+  {
+    "id": "ja-himo",
+    "language": "ja",
+    "kind": "word",
+    "text": "紐",
+    "meaning_zh": "細繩、繩帶",
+    "reading": "ひも",
+    "romaji": "himo",
+    "personal_mnemonic": null,
+    "examples": [
+      {
+        "text": "ひもを結ぶ。",
+        "meaning_zh": "綁繩子。",
+        "reading": "ひもをむすぶ。"
+      }
+    ],
+    "notes": "2026-12-30 每日 AI 推薦。ひ＝hi（教學歷史無確認教授證據，補一個新假名）；も＝mo（くも 已有教授證據）；兩假名，輸入 himo。依 12/10 常態授權預設已教，實際教授日未核實。釋義核對國際交流基金詞表及漢字ペディア。",
+    "review_status": "needs_review",
+    "audio": null
   }
 ]

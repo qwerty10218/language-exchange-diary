@@ -1908,5 +1908,25 @@
     "notes": "2026-12-29 Gary 提供韓文詞。로＝ro、션＝syeon，標準羅馬字 rosyeon；未提供朋友原始記音，不代為補寫。",
     "review_status": "needs_review",
     "audio": null
+  },
+  {
+    "id": "ko-sudan",
+    "language": "ko",
+    "kind": "word",
+    "text": "수단",
+    "meaning_zh": "手段、方法",
+    "reading": null,
+    "romaji": "sudan",
+    "personal_mnemonic": null,
+    "examples": [
+      {
+        "text": "카드는 결제 수단이에요.",
+        "meaning_zh": "卡片是一種付款方式。",
+        "reading": null
+      }
+    ],
+    "notes": "2026-12-30 Gary 提供韓文詞。수＝su、단＝dan；漢字「手段」，為達成目的採取的方法、工具。標準羅馬字 sudan。未提供朋友原始記音，不代為補寫。釋義核對韓國國立國語院《韓國語基礎詞典》https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=15621",
+    "review_status": "needs_review",
+    "audio": null
   }
 ]
