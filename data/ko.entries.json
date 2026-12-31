@@ -1928,5 +1928,25 @@
     "notes": "2026-12-30 Gary 提供韓文詞。수＝su、단＝dan；漢字「手段」，為達成目的採取的方法、工具。標準羅馬字 sudan。未提供朋友原始記音，不代為補寫。釋義核對韓國國立國語院《韓國語基礎詞典》https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=15621",
     "review_status": "needs_review",
     "audio": null
+  },
+  {
+    "id": "ko-saehae",
+    "language": "ko",
+    "kind": "word",
+    "text": "새해",
+    "meaning_zh": "新年",
+    "reading": null,
+    "romaji": "saehae",
+    "personal_mnemonic": "sei hei",
+    "examples": [
+      {
+        "text": "새해 복 많이 받으세요!",
+        "meaning_zh": "新年快樂！",
+        "reading": null
+      }
+    ],
+    "notes": "2026-12-31 Gary 提供原字、原始記音 sei hei、中文 新年；새＝sae、해＝hae，標準羅馬字 saehae。",
+    "review_status": "needs_review",
+    "audio": null
   }
 ]

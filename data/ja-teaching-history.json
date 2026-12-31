@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "last_updated_on": "2026-12-30",
+  "last_updated_on": "2026-12-31",
   "scope": "使用者每日教朋友的日文單字；不是朋友所有已知日文的完整清單。",
   "status_definitions": {
     "friend_knows": "朋友已經學過，使用者明確轉述；不能因此推定是使用者教的。",
@@ -675,6 +675,18 @@
       "confirmed_on": "2026-12-30",
       "actually_taught_on": null,
       "evidence": "2026-12-30 Gary 提供韓文 수단（手段、方法），依每日規則查最新 main、Draft PR #16 詞庫原文／reading 與全部教學歷史，未收錄紐（ひも／himo）。ひ 無既有確認教授證據，も 具 くも 教學證據；兩假名生活實物詞。依 12/10 常態授權預設已教，非逐詞核實，實際教授日期未確認。",
+      "in_ja_word_bank": true
+    },
+    {
+      "kana": "もち",
+      "meaning_zh": "年糕、麻糬",
+      "status": "taught_confirmed",
+      "recommendation_dates": [
+        "2026-12-31"
+      ],
+      "confirmed_on": "2026-12-31",
+      "actually_taught_on": null,
+      "evidence": "2026-12-31 Gary 提供 새해／sei hei／新年；查 main、Draft PR #16 及教學歷史未有 もち。節慶應景實物詞；も、ち 具 くも、みち 教學證據；依 12/10 常態授權預設已教，未逐詞核實實際教授日。",
       "in_ja_word_bank": true
     }
   ]

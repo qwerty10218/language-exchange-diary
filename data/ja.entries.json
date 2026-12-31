@@ -1116,5 +1116,25 @@
     "notes": "2026-12-30 每日 AI 推薦。ひ＝hi（教學歷史無確認教授證據，補一個新假名）；も＝mo（くも 已有教授證據）；兩假名，輸入 himo。依 12/10 常態授權預設已教，實際教授日未核實。釋義核對國際交流基金詞表及漢字ペディア。",
     "review_status": "needs_review",
     "audio": null
+  },
+  {
+    "id": "ja-mochi",
+    "language": "ja",
+    "kind": "word",
+    "text": "餅",
+    "meaning_zh": "年糕、麻糬",
+    "reading": "もち",
+    "romaji": "mochi",
+    "personal_mnemonic": null,
+    "examples": [
+      {
+        "text": "お餅を食べます。",
+        "meaning_zh": "吃年糕。",
+        "reading": "おもちをたべます。"
+      }
+    ],
+    "notes": "2026-12-31 每日 AI 推薦。新年應景實物詞；も＝mo、ち＝chi，兩假名，輸入 mochi。兩者具 くも、みち 教學證據；依 12/10 常態授權預設已教，實際教授日期未核實。",
+    "review_status": "needs_review",
+    "audio": null
   }
 ]

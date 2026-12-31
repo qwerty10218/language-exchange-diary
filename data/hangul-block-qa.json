@@ -916,6 +916,18 @@
       }
     },
     {
+      "display": "새",
+      "technicalStatus": "passed",
+      "checks": {
+        "forward": true,
+        "reverse": true,
+        "short": true,
+        "cancel": true,
+        "bounds": true,
+        "order": true
+      }
+    },
+    {
       "display": "생",
       "technicalStatus": "passed",
       "checks": {

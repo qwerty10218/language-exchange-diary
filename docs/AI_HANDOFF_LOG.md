@@ -222,3 +222,8 @@
 - 接續同一 Draft PR #16（head ab025e0）。收錄 Gary 提供的 수단（手段、方法；sudan；카드는 결제 수단이에요.）及全新兩假名日文 紐（ひも／himo，細繩、繩帶；ひもを結ぶ。）。ひ 無確認教授證據，も 具 くも 教學證據；兩語最新 main 與草稿詞庫、教學歷史均無重複。韓文 137、日文 79，保留先前所有詞條及原始記音。日文依 12/10 常態授權記為已教，實際教授日仍待核實。釋義據[韓國國立國語院](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=15621)、[國際交流基金詞表](https://www.jpf.go.jp/j/project/japanese/survey/area/country/syllabus/pdf/03sy_honyaku_1china.pdf#page=45)及[漢字ペディア](https://www.kanjipedia.jp/kotoba/0004748400)核對。
 - 수、단 均已有通過的字塊，原生成器重跑 156/156 通過，QA JSON 不變。備用語音 293/299；新缺 수단，加上先前 학생、로션、로、션、학，共6項。此環境缺原本固定 Supertonic 模型及套件，不造假、不改音訊資產；有韓文裝置聲音時仍可使用。
 - **Next Handoff**：僅既有 Draft PR，未合併／部署；補齊既有6個韓文備用音檔及實聽後，整合最新 main 再跑 CI；不改手寫、練習或其他功能。
+
+## 2026-12-31 vocabulary draft
+- Gary: 새해 (saehae), raw mnemonic sei hei, 新年. Japanese 餅（もち／mochi）, 年糕、麻糬; two previously taught kana も・ち. No duplicates on main or Draft PR #16.
+- Data counts: KO 138, JA 80; Hangul QA 157/157; npm run check 571/571 and build passed in isolated checkout after restoring original tracked source line endings. No asset or handwriting changes committed. New audio remains null, not fabricated.
+- Continue Draft PR #16 only; main V5 already deployed separately via PR #20. Integrate main and recheck before any approved vocabulary release.
