@@ -129,7 +129,7 @@ test('all 330 available basic strokes reject reverse, half and wrong next stroke
  assert.equal(count,330);
 });
 
-test('all 153 available Hangul syllable blocks accept 822 genuine strokes and reject half, reversed and wrong order',()=>{
+test('all 159 available Hangul syllable blocks accept 853 genuine strokes and reject half, reversed and wrong order',()=>{
  const report=JSON.parse(fs.readFileSync(new URL('../data/hangul-block-qa.json',import.meta.url))).characters;
  let count=0;
  for(const block of report){
@@ -142,5 +142,5 @@ test('all 153 available Hangul syllable blocks accept 822 genuine strokes and re
    if(paths.length>1)assert.equal(gesture(paths,i,paths[(i+1)%paths.length],338).ok,false,`${block.display}/${i} wrong order`);
   }
  }
- assert.equal(report.length,153);assert.equal(count,822);
+ assert.equal(report.length,159);assert.equal(count,853);
 });

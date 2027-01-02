@@ -52,6 +52,18 @@
       }
     },
     {
+      "display": "거",
+      "technicalStatus": "passed",
+      "checks": {
+        "forward": true,
+        "reverse": true,
+        "short": true,
+        "cancel": true,
+        "bounds": true,
+        "order": true
+      }
+    },
+    {
       "display": "고",
       "technicalStatus": "passed",
       "checks": {
@@ -580,6 +592,18 @@
       }
     },
     {
+      "display": "로",
+      "technicalStatus": "passed",
+      "checks": {
+        "forward": true,
+        "reverse": true,
+        "short": true,
+        "cancel": true,
+        "bounds": true,
+        "order": true
+      }
+    },
+    {
       "display": "료",
       "technicalStatus": "passed",
       "checks": {
@@ -904,6 +928,18 @@
       }
     },
     {
+      "display": "새",
+      "technicalStatus": "passed",
+      "checks": {
+        "forward": true,
+        "reverse": true,
+        "short": true,
+        "cancel": true,
+        "bounds": true,
+        "order": true
+      }
+    },
+    {
       "display": "생",
       "technicalStatus": "passed",
       "checks": {
@@ -953,6 +989,18 @@
     },
     {
       "display": "셔",
+      "technicalStatus": "passed",
+      "checks": {
+        "forward": true,
+        "reverse": true,
+        "short": true,
+        "cancel": true,
+        "bounds": true,
+        "order": true
+      }
+    },
+    {
+      "display": "션",
       "technicalStatus": "passed",
       "checks": {
         "forward": true,
@@ -1229,6 +1277,18 @@
     },
     {
       "display": "우",
+      "technicalStatus": "passed",
+      "checks": {
+        "forward": true,
+        "reverse": true,
+        "short": true,
+        "cancel": true,
+        "bounds": true,
+        "order": true
+      }
+    },
+    {
+      "display": "울",
       "technicalStatus": "passed",
       "checks": {
         "forward": true,
@@ -1721,6 +1781,18 @@
     },
     {
       "display": "하",
+      "technicalStatus": "passed",
+      "checks": {
+        "forward": true,
+        "reverse": true,
+        "short": true,
+        "cancel": true,
+        "bounds": true,
+        "order": true
+      }
+    },
+    {
+      "display": "학",
       "technicalStatus": "passed",
       "checks": {
         "forward": true,

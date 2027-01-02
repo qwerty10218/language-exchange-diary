@@ -155,7 +155,7 @@ test('restored V5 matches published reference on all supported stroke paths and 
   const a=ref[0];const raw=ref.filter((_,j)=>j%3===0||j===ref.length-1).map(q=>({x:a.x+77+(q.x-a.x+shear*(q.y-a.y))*scale,y:a.y-35+(q.y-a.y)*scale}));
   compareV5(ref,raw,c.display+'/'+i+'/'+scale+'/'+shear);n++;
  }
- assert.equal(n,6912);
+ assert.equal(n,7098);
 });
 test('V5 equivalence on dense bends, circles, crossings and stationary events',()=>{
  for(const [glyph,index] of [['ㅁ',0],['ㄴ',0],['ㄹ',0],['ㅉ',0],['ㅇ',0],['お',1],['ㅎ',0]]){

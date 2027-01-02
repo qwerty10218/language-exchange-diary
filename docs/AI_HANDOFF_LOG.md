@@ -232,3 +232,30 @@
 - Gary 20:33 明確核准正式上線。基準 main 2d38cec，僅手寫五檔；現行 V4 本機 595/595，核對私人驗收版 V5 source 80549e2（Phase0-CnIajwKD.js）後，從已核准發布成品還原完全相同視覺追蹤函數，不改放手判定、字庫、學習／同步與其他功能。所有字形及 hangul-block-qa 僅原本換行差異，不納入提交。
 - 原 V5 編譯函數作測試 oracle，1,152 筆 × 六種尺寸／剪切，共 6,912 次逐樣本等價驗證；額外方向、折角、迴圈、停筆與跨越行為。正式同步環境 npm run check 598/598，build 成功；未驗證實體手機。
 - Next Handoff：獨立 PR、CI 正常通過才合併，Pages 實際讀回入口及手寫資產；若需回退以 2d38cec 為基準。詞庫 draft PR #16 不動。
+### 2026-12-28｜ChatGPT｜每日詞彙 학생／夢
+- 最新 main 639bd94；前份草稿已合併，接續原會話新建累積 Draft PR。韓文 학생（學生；原始記音 hag seong、標準羅馬字 haksaeng）與日文 夢（ゆめ／yume）各新增一筆；め 具 つめ 教學證據，ゆ 無教授證據。保留原始記音與原釋義；查重無重複，累計韓文 135、日文 77；日文依常態授權預設已教，實際日未核實。
+- **Next Handoff**：新增 학 字塊 QA、韓文備用發音涵蓋待核對，發布前重跑原 QA／check／build；本次僅草稿，不合併、不部署、不改發音資產，不接觸本機變更。
+
+### 2026-12-29｜Dot｜每日詞彙 로션／友達
+- 依 Gary 最新指定，接續 Draft PR #16（data/vocab-2026-12-28，原 head 9a20b88）。新增韓文 로션（乳液，rosyeon；例句 로션을 발라요.），日文 友達（ともだち／tomodachi，朋友；例句 友達と話す。）。櫛為撤換的候選，未加入詞庫。兩語詞庫與日文教學歷史精確查重，保留前日 학생／夢，累計韓文 136、日文 78。日文由 Gary 指定，實際教授未確認，不自動視為已教。
+- 以既有產生器完成 로、션、學習詞學生的 학 三個字塊技術 QA；156/156 通過、無失敗，原來源及人工驗證狀態不變。既有韓文備用合成聲音清單 293/298 可用；待補 로、로션、션、학、학생。此環境未安裝 Supertonic 1.3.1 且缺固定版本本機模型，不改音訊資產、不填假檔名；裝置韓文語音仍可用於這些詞。
+- **Next Handoff**：僅既有 Draft PR #16，不合併、不部署；正式發布前以既有本機模型渲染 5 個缺音並實聽，確認與最新 main 合併後 CI 通過，再另行核准部署。
+
+### 2026-12-30｜Dot｜每日詞彙 수단／紐
+- 接續同一 Draft PR #16（head ab025e0）。收錄 Gary 提供的 수단（手段、方法；sudan；카드는 결제 수단이에요.）及全新兩假名日文 紐（ひも／himo，細繩、繩帶；ひもを結ぶ。）。ひ 無確認教授證據，も 具 くも 教學證據；兩語最新 main 與草稿詞庫、教學歷史均無重複。韓文 137、日文 79，保留先前所有詞條及原始記音。日文依 12/10 常態授權記為已教，實際教授日仍待核實。釋義據[韓國國立國語院](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=15621)、[國際交流基金詞表](https://www.jpf.go.jp/j/project/japanese/survey/area/country/syllabus/pdf/03sy_honyaku_1china.pdf#page=45)及[漢字ペディア](https://www.kanjipedia.jp/kotoba/0004748400)核對。
+- 수、단 均已有通過的字塊，原生成器重跑 156/156 通過，QA JSON 不變。備用語音 293/299；新缺 수단，加上先前 학생、로션、로、션、학，共6項。此環境缺原本固定 Supertonic 模型及套件，不造假、不改音訊資產；有韓文裝置聲音時仍可使用。
+- **Next Handoff**：僅既有 Draft PR，未合併／部署；補齊既有6個韓文備用音檔及實聽後，整合最新 main 再跑 CI；不改手寫、練習或其他功能。
+
+## 2026-12-31 vocabulary draft
+- Gary: 새해 (saehae), raw mnemonic sei hei, 新年. Japanese 餅（もち／mochi）, 年糕、麻糬; two previously taught kana も・ち. No duplicates on main or Draft PR #16.
+- Data counts: KO 138, JA 80; Hangul QA 157/157; npm run check 571/571 and build passed in isolated checkout after restoring original tracked source line endings. No asset or handwriting changes committed. New audio remains null, not fabricated.
+- Continue Draft PR #16 only; main V5 already deployed separately via PR #20. Integrate main and recheck before any approved vocabulary release.
+
+### 2027-01-02｜Dot｜每日詞彙 거울／鍵
+- 沿用既有 Draft PR #16，原 head 85d69b9；新增 거울（鏡子，geoul，保留原始記音 Kou wuer；거울을 봐요.），及每日推薦 鍵（かぎ／kagi，鑰匙，兩假名，かに／ぎょうざ具教學紀錄）。主分支及草稿的韓、日、教學歷史查重無重複；KO 139、JA 81、教學歷史 59。未逐詞核實日文實際教授日期，依12/10常態授權記已教。
+- 韓文字塊新增至159/159通過；npm run check 571/571、build通過。隔離工作樹原來源換行校正逐檔SHA相符，未提交任何圖像、手寫、發音或其他功能。音訊欄維持null。
+- **Next Handoff**：僅原詞庫草稿累積；正式發布前須整合最新main、補缺音及原CI驗收，不擅自合併或部署。
+
+### 2027-01-02 | Dot | Draft sync
+- Integrated main c17a007 into vocabulary draft PR #16; preserved both append-only handoff histories. No production merge or deployment.
+- Next Handoff: keep pronunciation and UI candidates separate from the vocabulary draft.
