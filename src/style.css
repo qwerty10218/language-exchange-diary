@@ -32,3 +32,30 @@
 .writing[data-demo="false"] .completed-ink{stroke-width:6px;vector-effect:non-scaling-stroke}
 .writing-head{pointer-events:none}.writing-head circle{fill:var(--canvas);stroke:var(--focus);stroke-width:2}.writing-head path{fill:none;stroke:var(--focus);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media(forced-colors:active){.active-route{stroke:CanvasText}.writing[data-demo="false"] .live-ink{stroke:Highlight}.writing-head circle{fill:Canvas;stroke:Highlight}.writing-head path{stroke:Highlight}}
+
+/* Real touch ink follows the finger; only completed strokes snap to the model. */
+.writing[data-demo="false"] .finger-ink{stroke:var(--focus);pointer-events:none}
+
+/* Whole-glyph hollow silhouette: all interior paths are removed together, with no centreline or crossing seams. */
+.whole-writing .whole-reference{opacity:.48;pointer-events:none}
+.whole-outline-mask{mask-type:luminance}
+.whole-writing .whole-reference .guide{stroke:var(--ink)}
+.guided-letter .whole-writing[data-phase="drawing"]{box-shadow:none}
+.whole-writing .whole-user-ink{pointer-events:none}
+.whole-writing[data-demo="true"] .whole-user-ink{opacity:.08}
+.whole-writing .whole-user-ink .live-ink{stroke-width:8px;vector-effect:non-scaling-stroke;stroke:var(--focus)}
+.whole-writing .whole-user-ink .completed-ink{stroke-width:6px;vector-effect:non-scaling-stroke;stroke:var(--ink)}
+.whole-character .whole-controls{display:flex;flex-wrap:nowrap;gap:6px;margin:.55rem 0 .15rem}
+.whole-character .whole-controls button{flex:1 1 auto;padding-inline:.45rem;white-space:nowrap;min-height:44px}
+.guided-letter.whole-character .whole-feedback{min-height:3.4em;margin:.35rem 0 0;line-height:1.45}
+.whole-character .whole-feedback[data-result="incorrect"]{color:var(--error)}
+.whole-character .whole-feedback[data-result="correct"]{color:var(--success)}
+@media(forced-colors:active){.whole-writing .whole-reference{opacity:.65}.whole-writing .whole-reference .guide,.whole-writing .whole-user-ink .completed-ink{stroke:CanvasText}.whole-writing .whole-user-ink .live-ink{stroke:Highlight}}
+
+/* 9d29689 fixed-path renderer: both live and accepted ink retain original SVG-unit widths and ink color. */
+.guided-letter{overflow-anchor:none}
+.fixed-touch-surface{width:100%;max-width:min(28rem,max(180px,calc(100svh - 21rem)));margin:auto;touch-action:none;overscroll-behavior:contain;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.guided-letter .fixed-touch-surface .fixed-writing{max-width:none;touch-action:none}
+.writing.fixed-writing[data-demo="false"] .live-ink,.writing.fixed-writing[data-demo="false"] .completed-ink{stroke:var(--ink);stroke-width:18;vector-effect:none}
+.writing.fixed-writing[data-demo="true"] .demo{stroke:var(--accent);stroke-width:22}
+.writing.fixed-writing[data-demo="true"] .completed-ink{opacity:1}
