@@ -1948,5 +1948,25 @@
     "notes": "2026-12-31 Gary 提供原字、原始記音 sei hei、中文 新年；새＝sae、해＝hae，標準羅馬字 saehae。",
     "review_status": "needs_review",
     "audio": null
+  },
+  {
+    "id": "ko-geoul",
+    "language": "ko",
+    "kind": "word",
+    "text": "거울",
+    "meaning_zh": "鏡子",
+    "reading": null,
+    "romaji": "geoul",
+    "personal_mnemonic": "Kou wuer",
+    "examples": [
+      {
+        "text": "거울을 봐요.",
+        "meaning_zh": "照鏡子。",
+        "reading": null
+      }
+    ],
+    "notes": "2027-01-02 Gary 提供：거울／Kou wuer／镜子；保留朋友原始記音。거＝geo、울＝ul，標準羅馬字 geoul。",
+    "review_status": "needs_review",
+    "audio": null
   }
 ]

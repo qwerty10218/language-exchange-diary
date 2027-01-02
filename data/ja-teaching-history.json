@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "last_updated_on": "2026-12-31",
+  "last_updated_on": "2027-01-02",
   "scope": "使用者每日教朋友的日文單字；不是朋友所有已知日文的完整清單。",
   "status_definitions": {
     "friend_knows": "朋友已經學過，使用者明確轉述；不能因此推定是使用者教的。",
@@ -687,6 +687,18 @@
       "confirmed_on": "2026-12-31",
       "actually_taught_on": null,
       "evidence": "2026-12-31 Gary 提供 새해／sei hei／新年；查 main、Draft PR #16 及教學歷史未有 もち。節慶應景實物詞；も、ち 具 くも、みち 教學證據；依 12/10 常態授權預設已教，未逐詞核實實際教授日。",
+      "in_ja_word_bank": true
+    },
+    {
+      "kana": "かぎ",
+      "meaning_zh": "鑰匙",
+      "status": "taught_confirmed",
+      "recommendation_dates": [
+        "2027-01-02"
+      ],
+      "confirmed_on": "2027-01-02",
+      "actually_taught_on": null,
+      "evidence": "2027-01-02 Gary 提供韓文 거울／Kou wuer／镜子；依每日規則查主分支與 Draft PR #16 詞庫及全部教學歷史無重複，推薦 鍵（かぎ／kagi）。かに、ぎょうざ具既有教學紀錄。依12/10常態授權預設已教，非逐詞核實，實際教授日未確認。",
       "in_ja_word_bank": true
     }
   ]

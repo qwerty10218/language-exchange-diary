@@ -227,3 +227,8 @@
 - Gary: 새해 (saehae), raw mnemonic sei hei, 新年. Japanese 餅（もち／mochi）, 年糕、麻糬; two previously taught kana も・ち. No duplicates on main or Draft PR #16.
 - Data counts: KO 138, JA 80; Hangul QA 157/157; npm run check 571/571 and build passed in isolated checkout after restoring original tracked source line endings. No asset or handwriting changes committed. New audio remains null, not fabricated.
 - Continue Draft PR #16 only; main V5 already deployed separately via PR #20. Integrate main and recheck before any approved vocabulary release.
+
+### 2027-01-02｜Dot｜每日詞彙 거울／鍵
+- 沿用既有 Draft PR #16，原 head 85d69b9；新增 거울（鏡子，geoul，保留原始記音 Kou wuer；거울을 봐요.），及每日推薦 鍵（かぎ／kagi，鑰匙，兩假名，かに／ぎょうざ具教學紀錄）。主分支及草稿的韓、日、教學歷史查重無重複；KO 139、JA 81、教學歷史 59。未逐詞核實日文實際教授日期，依12/10常態授權記已教。
+- 韓文字塊新增至159/159通過；npm run check 571/571、build通過。隔離工作樹原來源換行校正逐檔SHA相符，未提交任何圖像、手寫、發音或其他功能。音訊欄維持null。
+- **Next Handoff**：僅原詞庫草稿累積；正式發布前須整合最新main、補缺音及原CI驗收，不擅自合併或部署。

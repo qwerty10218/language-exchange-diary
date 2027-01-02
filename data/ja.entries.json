@@ -1136,5 +1136,25 @@
     "notes": "2026-12-31 每日 AI 推薦。新年應景實物詞；も＝mo、ち＝chi，兩假名，輸入 mochi。兩者具 くも、みち 教學證據；依 12/10 常態授權預設已教，實際教授日期未核實。",
     "review_status": "needs_review",
     "audio": null
+  },
+  {
+    "id": "ja-kagi",
+    "language": "ja",
+    "kind": "word",
+    "text": "鍵",
+    "meaning_zh": "鑰匙",
+    "reading": "かぎ",
+    "romaji": "kagi",
+    "personal_mnemonic": null,
+    "examples": [
+      {
+        "text": "鍵を開けます。",
+        "meaning_zh": "開鎖。",
+        "reading": "かぎをあけます。"
+      }
+    ],
+    "notes": "2027-01-02 每日 AI 推薦生活實物詞。か＝ka、ぎ＝gi（か的濁音）；かに及ぎょうざ具既有教學紀錄。兩假名，輸入 kagi。依 12/10 常態授權預設已教，實際教授日未核實。",
+    "review_status": "needs_review",
+    "audio": null
   }
 ]

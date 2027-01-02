@@ -52,6 +52,18 @@
       }
     },
     {
+      "display": "거",
+      "technicalStatus": "passed",
+      "checks": {
+        "forward": true,
+        "reverse": true,
+        "short": true,
+        "cancel": true,
+        "bounds": true,
+        "order": true
+      }
+    },
+    {
       "display": "고",
       "technicalStatus": "passed",
       "checks": {
@@ -1265,6 +1277,18 @@
     },
     {
       "display": "우",
+      "technicalStatus": "passed",
+      "checks": {
+        "forward": true,
+        "reverse": true,
+        "short": true,
+        "cancel": true,
+        "bounds": true,
+        "order": true
+      }
+    },
+    {
+      "display": "울",
       "technicalStatus": "passed",
       "checks": {
         "forward": true,
